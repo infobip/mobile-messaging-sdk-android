@@ -18,6 +18,12 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
 /**
+ * Holds the last native (mirror) in-app received in background, optionally persisted on disk.
+ * <p>
+ * Earlier versions also stored Full Featured in-apps here, so an FF message could replace a pending
+ * mirror (and vice versa) and replay after a process restart. FF pending state is now memory-only and
+ * owned by {@code InAppNotificationHandlerImpl}; legacy FF entries read from this cache are dropped.
+ *
  * @author sslavin
  * @since 16/04/2018.
  */

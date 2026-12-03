@@ -75,7 +75,11 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
     private final ActivityWrapper activityWrapper;
     private InAppWebViewMessage message;
     private static int PAGE_LOAD_PROGRESS = 0;
-    private boolean shown = false;
+    private volatile boolean shown = false;
+    private volatile boolean finished = false;
+    private boolean started = false;
+    private boolean retryable = true;
+    private Handler dialogTimeoutHandler;
     ConnectionTimeoutHandler timeoutHandler = null;
     View dialogView;
     CardView cardView;
@@ -93,9 +97,8 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
 
     @Override
     public void onActivityStopped(Activity activity) {
-        if (popupWindow != null) {
-            popupWindow.dismiss();
-            setActivityLifecycleListener(null);
+        if (activity == getActivity() && release(false)) {
+            callback.activityStopped(this);
         }
     }
 
@@ -128,11 +131,9 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
         public void close(String closing) {
             MobileMessagingLogger.d(TAG, "close()");
             new Handler(Looper.getMainLooper()).post(() -> {
+                if (finished) return;
                 doCallbacks(ACTION_TYPE_CLOSE);
-                popupWindow.dismiss();
-                callback.dismissed(InAppWebViewDialog.this);
-                setActivityLifecycleListener(null);
-                webView.destroy();
+                finishPresentation(false);
             });
         }
 
@@ -176,6 +177,7 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
         }
 
         private void doCallbacks(int actionType) {
+            if (finished || !shown) return;
             if (isBanner()) {
                 coreBroadcaster.notificationTapped(message);
                 callback.notificationPressedFor(InAppWebViewDialog.this, message, action[actionType], getActivity());
@@ -202,6 +204,8 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
 
     @Override
     public void show(@NonNull final InAppWebViewMessage message, @NonNull NotificationAction... actions) {
+        if (finished || started) return;
+        started = true;
         this.message = message;
         this.action = actions;
 
@@ -209,12 +213,19 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
 
         if (!PreferenceHelper.findBoolean(getActivity(), MobileMessagingProperty.FULL_FEATURE_IN_APPS_ENABLED)) {
             MobileMessagingLogger.w(TAG, "InApp WebView dialog cannot be displayed because Full-featured In-Apps not enabled!");
+            retryable = false; // Permanent: the rendering opt-in won't change between retries.
+            finishPresentation(false);
         } else {
             try {
                 getActivity().runOnUiThread(() -> {
+                    if (finished) return;
+                    if (!callback.canPresent(this)) {
+                        finishPresentation(true);
+                        return;
+                    }
                     if (getActivity().isFinishing() || getActivity().isDestroyed()) {
                         MobileMessagingLogger.w(TAG, "Activity is finishing/destroyed when trying to show WebView dialog. Dismissing.");
-                        callback.dismissed(InAppWebViewDialog.this);
+                        finishPresentation(false);
                         return;
                     }
                     LayoutInflater inflater = getActivity().getLayoutInflater();
@@ -238,6 +249,11 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
                     }
 
                     popupWindow.setContentView(dialogView);
+                    // The system dismisses non-banner popups on an outside tap; release the queue then too.
+                    popupWindow.setOnDismissListener(() -> {
+                        if (dialogTimeoutHandler != null) dialogTimeoutHandler.removeCallbacksAndMessages(null);
+                        finishPresentation(false);
+                    });
 
                     if (message.type == InAppWebViewMessage.InAppWebViewType.BANNER) {
                         setDialogAnimations(message.position);
@@ -259,6 +275,7 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
                 });
             } catch (Exception e) {
                 MobileMessagingLogger.e(TAG, "Failed to display webview for message with ID " + message.getMessageId() + " due to: " + e.getMessage(), e);
+                finishPresentation(false);
             }
         }
     }
@@ -303,6 +320,7 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
 
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                if (finished) return;
                 timeoutHandler = new ConnectionTimeoutHandler();
                 timeoutHandler.execute();
                 super.onPageStarted(view, url, favicon);
@@ -324,6 +342,7 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
             @Override
             public void onPageCommitVisible(WebView view, String url) {
                 MobileMessagingLogger.d(TAG, "onPageCommitVisible()");
+                if (finished || shown) return;
                 if (getActivity().isFinishing() || getActivity().isDestroyed()) {
                     MobileMessagingLogger.w(TAG, "Activity is finishing/destroyed in onPageCommitVisible. Cleaning up.");
                     cleanupOnShowFailure();
@@ -357,17 +376,7 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
         try {
             Handler handler = new Handler(Looper.getMainLooper());
             handler.post(() -> {
-                if (webView != null) {
-                    callback.dismissed(this);
-                    webView.clearHistory();
-                    webView.clearCache(true);
-                    webView.clearFormData();
-                    webView.clearMatches();
-                    webView.destroy();
-                    webView.setVisibility(View.GONE);
-                    if (popupWindow.isShowing())
-                        popupWindow.dismiss();
-                }
+                finishPresentation(false, true);
                 MobileMessagingLogger.d(TAG, "Deleted local history");
             });
         } catch (Exception e) {
@@ -377,15 +386,13 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
 
     // Dismiss after some seconds
     public void setDialogTimeout(int dialogTimeout) {
-        final Handler handler = new Handler();
-        final Runnable runnable = () -> {
-            if (popupWindow.isShowing()) {
-                popupWindow.dismiss();
-                callback.dismissed(this);
+        dialogTimeoutHandler = new Handler(Looper.getMainLooper());
+        // Cancelled by the popup's dismiss listener.
+        dialogTimeoutHandler.postDelayed(() -> {
+            if (!finished && popupWindow != null && popupWindow.isShowing()) {
+                finishPresentation(false);
             }
-        };
-        popupWindow.setOnDismissListener(() -> handler.removeCallbacks(runnable));
-        handler.postDelayed(runnable, dialogTimeout);
+        }, dialogTimeout);
     }
 
     private void setDialogAnimations(InAppWebViewPosition position) {
@@ -432,6 +439,12 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
     }
 
     private void showWebViewDialog(View dialogView, InAppWebViewPosition position, InAppWebViewMessage.InAppWebViewType type) {
+        if (finished || shown) return;
+        // Loading can outlive a pause, expiry, or an Activity transition.
+        if (!callback.canPresent(this)) {
+            finishPresentation(true);
+            return;
+        }
         Activity activity = getActivity();
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             MobileMessagingLogger.w(TAG, "Cannot show in-app dialog - activity is not in a valid state");
@@ -465,14 +478,61 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
     }
 
     private void cleanupOnShowFailure() {
-        setActivityLifecycleListener(null);
+        finishPresentation(false);
+    }
+
+    @Override
+    public boolean canRetryPresentation() {
+        return retryable;
+    }
+
+    @Override
+    public void cancelPendingPresentation() {
+        if (!shown) finishPresentation(true);
+    }
+
+    private void finishPresentation(boolean deferred) {
+        finishPresentation(deferred, false);
+    }
+
+    /**
+     * @param clearDiskCache also wipe the WebView disk cache. It is app-wide (other WebViews of the host app
+     *                       lose their cached resources too) and does disk I/O, so as before it's only done on
+     *                       the error/action paths, not on every close.
+     */
+    private void finishPresentation(boolean deferred, boolean clearDiskCache) {
+        if (!release(clearDiskCache)) return;
+        if (deferred) callback.deferred(this);
+        else callback.dismissed(this);
+    }
+
+    /** Tears the dialog down once; returns false if it was already finished. */
+    private boolean release(boolean clearDiskCache) {
+        if (finished) return false;
+        finished = true;
+        if (timeoutHandler != null) {
+            timeoutHandler.cancel(true);
+            timeoutHandler = null;
+        }
+        // A queued view may not yet have installed a lifecycle listener.
+        Activity activity = getActivity();
+        if (activity != null) {
+            ActivityLifecycleMonitor monitor = MobileMessagingCore.getInstance(activity).getActivityLifecycleMonitor();
+            if (monitor != null && monitor.activityListener == this) monitor.activityListener = null;
+        }
+        if (popupWindow != null && popupWindow.isShowing()) popupWindow.dismiss();
         if (webView != null) {
+            webView.stopLoading();
+            // Don't let (possibly personalized) FF content outlive the dialog.
+            webView.clearHistory();
+            if (clearDiskCache) webView.clearCache(true);
+            webView.clearFormData();
+            webView.clearMatches();
+            webView.setWebViewClient(null);
+            webView.setWebChromeClient(null);
             webView.destroy();
         }
-        if (popupWindow != null && popupWindow.isShowing()) {
-            popupWindow.dismiss();
-        }
-        callback.dismissed(this);
+        return true;
     }
 
     private void setMessageSeen() {
@@ -603,6 +663,7 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
         private static final String CONNECTION_TIMEOUT = "CONNECTION_TIMEOUT";
         private static final long CONNECTION_TIMEOUT_UNIT = 20000L; //20 seconds
         private static final int PAGE_LOAD_MAX_PROGRESS = 100;
+        private static final long LOAD_POLL_INTERVAL_MS = 100L;
 
         private final long startTime;
         private Boolean loaded = false;
@@ -622,12 +683,19 @@ public class InAppWebViewDialog implements InAppWebView, ActivityLifecycleListen
 
         @Override
         protected String doInBackground(Void... params) {
-            while (!loaded) {
+            while (!loaded && !isCancelled()) {
                 if (InAppWebViewDialog.PAGE_LOAD_PROGRESS != PAGE_LOAD_MAX_PROGRESS
                         && (Time.now() - startTime) > CONNECTION_TIMEOUT_UNIT) {
                     return CONNECTION_TIMEOUT;
                 } else if (InAppWebViewDialog.PAGE_LOAD_PROGRESS == PAGE_LOAD_MAX_PROGRESS) {
                     loaded = true;
+                } else {
+                    try {
+                        Thread.sleep(LOAD_POLL_INTERVAL_MS); // Don't spin a core while waiting for load callbacks.
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        break; // cancel(true): the result is ignored anyway.
+                    }
                 }
             }
             return PAGE_LOADED;

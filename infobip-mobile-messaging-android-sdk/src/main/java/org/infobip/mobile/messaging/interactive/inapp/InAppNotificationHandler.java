@@ -20,4 +20,6 @@ public interface InAppNotificationHandler {
     void userTappedNotificationForMessage(Message message);
     void appWentToForeground();
     void displayDialogFor(Message message);
+    default void fullFeaturedInAppDisplayChanged(boolean enabled) {}
+    default void clearPendingInApps() {}
 }

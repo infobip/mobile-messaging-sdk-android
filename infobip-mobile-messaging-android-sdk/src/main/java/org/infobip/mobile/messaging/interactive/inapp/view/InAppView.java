@@ -28,6 +28,17 @@ public interface InAppView {
         void notificationPressedFor(@NonNull InAppWebView inAppView, @NonNull Message message, @NonNull NotificationAction action, Context context);
 
         void dismissed(@NonNull InAppView inAppView);
+
+        default boolean canPresent(@NonNull InAppWebView view) { return true; }
+
+        /** Deliberately deferred, not a user dismissal or a retryable load failure. */
+        default void deferred(@NonNull InAppWebView view) { dismissed(view); }
+
+        /** The dialog's Activity stopped. Unlike a dismissal, this must not start the next queued dialog. */
+        default void activityStopped(@NonNull InAppWebView view) {
+            if (view.wasShown()) dismissed(view);
+            else deferred(view);
+        }
     }
 }
 

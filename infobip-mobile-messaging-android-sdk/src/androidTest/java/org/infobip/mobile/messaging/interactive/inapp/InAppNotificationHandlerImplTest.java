@@ -78,6 +78,7 @@ public class InAppNotificationHandlerImplTest extends MobileMessagingTestCase {
         inAppView        = Mockito.mock(InAppView.class);
         inAppNativeView  = Mockito.mock(InAppNativeView.class);
         inAppWebView     = Mockito.mock(InAppWebView.class);
+        when(inAppWebView.canRetryPresentation()).thenReturn(true); // Mocks don't run interface defaults.
         dialogStack      = Mockito.mock(DialogStack.class);
         mobileMessagingCore = Mockito.mock(MobileMessagingCore.class);
         mobileInteractive = Mockito.mock(MobileInteractiveImpl.class);
@@ -181,16 +182,20 @@ public class InAppNotificationHandlerImplTest extends MobileMessagingTestCase {
         InAppWebViewMessage webViewMessage = inAppWebViewMessage(InAppWebViewMessage.InAppWebViewPosition.TOP, InAppWebViewMessage.InAppWebViewType.BANNER);
         NotificationAction[] actions = actions();
         ShowOrNot showOrNot = ShowOrNot.showNow(null, actions, activity);
-        when(oneMessageCache.getAndRemove()).thenReturn(webViewMessage).thenReturn(null);
+        when(oneMessageCache.getAndRemove()).thenReturn(null);
         when(inAppRules.shouldDisplayDialogFor(any(InAppWebViewMessage.class))).thenReturn(showOrNot);
         when(inAppRules.areModalInAppNotificationsEnabled()).thenReturn(true);
         when(inAppViewFactory.create(eq(activity), any(InAppView.Callback.class), eq(webViewMessage))).thenReturn(inAppWebView);
 
 
+        when(inAppRules.shouldDisplayDialogFor(webViewMessage)).thenReturn(ShowOrNot.showWhenInForeground());
+        inAppNotificationHandler.handleMessage(webViewMessage);
+        when(inAppRules.shouldDisplayDialogFor(webViewMessage)).thenReturn(showOrNot);
         inAppNotificationHandler.appWentToForeground();
         inAppNotificationHandler.appWentToForeground();
 
         verify(oneMessageCache, times(2)).getAndRemove();
+        verify(oneMessageCache, never()).save(any(Message.class));
         verify(dialogStack, times(1)).add(any(InAppWebCtx.class));
     }
 
@@ -344,7 +349,9 @@ public class InAppNotificationHandlerImplTest extends MobileMessagingTestCase {
         inAppNotificationHandler.handleMessage(webViewMessage);
         inAppNotificationHandler.dismissed(inAppWebView);
 
-        verify(oneMessageCache, times(1)).save(eq(webViewMessage));
+        verify(oneMessageCache, never()).save(any(Message.class));
+        inAppNotificationHandler.fullFeaturedInAppDisplayChanged(true);
+        verify(dialogStack, times(2)).add(any(InAppWebCtx.class));
     }
 
     @Test
@@ -383,6 +390,89 @@ public class InAppNotificationHandlerImplTest extends MobileMessagingTestCase {
         inAppNotificationHandler.handleMessage(message);
 
         verify(interactiveBroadcaster, times(1)).inAppNotificationIsReadyToDisplay(message);
+    }
+
+    @Test
+    public void pausedKeepsLatestWithoutBlockingNativeMirrors() {
+        InAppWebViewMessage first = inAppWebViewMessage(InAppWebViewMessage.InAppWebViewPosition.TOP, InAppWebViewMessage.InAppWebViewType.BANNER);
+        InAppWebViewMessage latest = inAppWebViewMessage(InAppWebViewMessage.InAppWebViewPosition.TOP, InAppWebViewMessage.InAppWebViewType.POPUP);
+        ShowOrNot showNow = ShowOrNot.showNow(null, actions(), activity);
+        when(inAppRules.shouldDisplayDialogFor(any(InAppWebViewMessage.class))).thenReturn(showNow);
+        when(inAppRules.areModalInAppNotificationsEnabled()).thenReturn(true);
+        when(inAppViewFactory.create(eq(activity), any(InAppView.Callback.class), eq(latest))).thenReturn(inAppWebView);
+        inAppNotificationHandler.fullFeaturedInAppDisplayChanged(false);
+        inAppNotificationHandler.handleMessage(first);
+        inAppNotificationHandler.handleMessage(latest);
+        inAppNotificationHandler.appWentToForeground();
+        verify(dialogStack, never()).add(any(InAppWebCtx.class));
+
+        Message mirror = message();
+        when(inAppRules.shouldDisplayDialogFor(mirror)).thenReturn(showNow);
+        when(inAppViewFactory.create(eq(activity), any(InAppView.Callback.class), eq(mirror))).thenReturn(inAppNativeView);
+        inAppNotificationHandler.handleMessage(mirror);
+        verify(dialogStack).add(any(InAppNativeCtx.class));
+
+        inAppNotificationHandler.fullFeaturedInAppDisplayChanged(true);
+        inAppNotificationHandler.fullFeaturedInAppDisplayChanged(true);
+        verify(dialogStack, times(1)).add(any(InAppWebCtx.class));
+        verify(inAppViewFactory, never()).create(eq(activity), any(InAppView.Callback.class), eq(first));
+        verify(oneMessageCache, never()).save(any(InAppWebViewMessage.class));
+    }
+
+    @Test
+    public void enablingInBackgroundWaitsAndExpiryDoesNotFallBack() {
+        InAppWebViewMessage latest = inAppWebViewMessage(InAppWebViewMessage.InAppWebViewPosition.TOP, InAppWebViewMessage.InAppWebViewType.POPUP);
+        when(inAppRules.shouldDisplayDialogFor(latest)).thenReturn(ShowOrNot.showWhenInForeground());
+        inAppNotificationHandler.fullFeaturedInAppDisplayChanged(false);
+        inAppNotificationHandler.handleMessage(latest);
+        inAppNotificationHandler.fullFeaturedInAppDisplayChanged(true);
+        verify(dialogStack, never()).add(any(InAppWebCtx.class));
+        when(inAppRules.shouldDisplayDialogFor(latest)).thenReturn(ShowOrNot.not());
+        inAppNotificationHandler.appWentToForeground();
+        when(inAppRules.shouldDisplayDialogFor(latest)).thenReturn(ShowOrNot.showNow(null, actions(), activity));
+        inAppNotificationHandler.fullFeaturedInAppDisplayChanged(true);
+        verify(dialogStack, never()).add(any(InAppWebCtx.class));
+    }
+
+    @Test
+    public void pausingUnshownPresentationDefersWithoutRetryAndRechecksBeforeShowing() {
+        InAppWebViewMessage message = inAppWebViewMessage(InAppWebViewMessage.InAppWebViewPosition.TOP, InAppWebViewMessage.InAppWebViewType.FULLSCREEN);
+        when(inAppRules.shouldDisplayDialogFor(message)).thenReturn(ShowOrNot.showNow(null, actions(), activity));
+        when(inAppRules.areModalInAppNotificationsEnabled()).thenReturn(true);
+        when(inAppViewFactory.create(eq(activity), any(InAppView.Callback.class), eq(message))).thenReturn(inAppWebView);
+        Mockito.doAnswer(invocation -> {
+            inAppNotificationHandler.deferred(inAppWebView);
+            return null;
+        }).when(inAppWebView).cancelPendingPresentation();
+        inAppNotificationHandler.handleMessage(message);
+        assertTrue(inAppNotificationHandler.canPresent(inAppWebView));
+        inAppNotificationHandler.fullFeaturedInAppDisplayChanged(false);
+        assertFalse(inAppNotificationHandler.canPresent(inAppWebView));
+        verify(inAppWebView).cancelPendingPresentation();
+        verify(oneMessageCache, never()).save(any(Message.class));
+        inAppNotificationHandler.fullFeaturedInAppDisplayChanged(true);
+        verify(dialogStack, times(2)).add(any(InAppWebCtx.class));
+    }
+
+    @Test
+    public void generalModalPreferenceStillVetoesAutomaticDisplayAfterResume() {
+        InAppWebViewMessage message = inAppWebViewMessage(InAppWebViewMessage.InAppWebViewPosition.TOP, InAppWebViewMessage.InAppWebViewType.POPUP);
+        when(inAppRules.shouldDisplayDialogFor(message)).thenReturn(ShowOrNot.showNow(null, actions(), activity));
+        when(inAppRules.areModalInAppNotificationsEnabled()).thenReturn(false);
+        inAppNotificationHandler.fullFeaturedInAppDisplayChanged(false);
+        inAppNotificationHandler.handleMessage(message);
+        verifyNoMoreInteractions(interactiveBroadcaster);
+        inAppNotificationHandler.fullFeaturedInAppDisplayChanged(true);
+        verify(interactiveBroadcaster).inAppNotificationIsReadyToDisplay(message);
+        verify(dialogStack, never()).add(any(InAppWebCtx.class));
+    }
+
+    @Test
+    public void legacySharedCacheCannotReplayOldFullFeaturedMessage() {
+        InAppWebViewMessage old = inAppWebViewMessage(InAppWebViewMessage.InAppWebViewPosition.TOP, InAppWebViewMessage.InAppWebViewType.POPUP);
+        when(oneMessageCache.getAndRemove()).thenReturn(old);
+        inAppNotificationHandler.appWentToForeground();
+        verify(dialogStack, never()).add(any(InAppWebCtx.class));
     }
 
     private NotificationCategory category(String categoryId, NotificationAction... actions) {

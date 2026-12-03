@@ -36,13 +36,15 @@ public class QueuedDialogStack implements DialogStack, InAppCtxVisitor {
 
     @Override
     public void remove(InAppView view) {
+        InAppCtx head = queue.peek();
         for (InAppCtx ctx : queue) {
             if (ctx.getInAppView().equals(view)) {
                 queue.remove(ctx);
+                // Cancelling a queued FF must not re-show the active mirror/FF.
+                if (ctx == head) show(queue.peek());
                 break;
             }
         }
-        show(queue.peek());
     }
 
     @Override

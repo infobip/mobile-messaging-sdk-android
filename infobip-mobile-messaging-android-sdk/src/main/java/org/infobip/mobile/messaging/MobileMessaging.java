@@ -516,6 +516,20 @@ public abstract class MobileMessaging {
     public abstract void cleanup();
 
     /**
+     * Allows or pauses Full Featured in-app presentation, independently of personalization.
+     * While paused, only the latest unshown FF message is retained in memory. Enabling
+     * reevaluates it without another received/delivery event; foreground and expiry rules apply.
+     * Native/mirror notifications are unaffected. Already visible FF content is not dismissed.
+     * The new value is returned by {@link #isFullFeaturedInAppDisplayEnabled()} immediately; presentation
+     * changes are applied on the main thread. The runtime value is not persisted: each process starts from
+     * {@link Builder#withFullFeaturedInAppDisplayEnabled(boolean)}.
+     */
+    public abstract void setFullFeaturedInAppDisplayEnabled(boolean enabled);
+
+    /** Current FF display permission. Does not imply the FF feature itself is opted in. */
+    public abstract boolean isFullFeaturedInAppDisplayEnabled();
+
+    /**
      * Sets or replaces the {@link JwtSupplier} used for API authorization.
      * <p>
      * The provided {@link JwtSupplier} will be called to obtain JWT tokens
@@ -653,6 +667,7 @@ public abstract class MobileMessaging {
         private boolean usePrivateSharedPrefs = true;
         private boolean postNotificationPermissionRequest = true;
         private boolean fullFeaturedInApps = false;
+        private boolean fullFeaturedInAppDisplayEnabled = true;
         private String channelId;
         private String channelName;
         private String notificationAudio;
@@ -895,6 +910,16 @@ public abstract class MobileMessaging {
          */
         public Builder withFullFeaturedInApps() {
             this.fullFeaturedInApps = true;
+            return this;
+        }
+
+        /**
+         * Initial FF presentation permission (default true). This does not enable the
+         * feature: also call {@link #withFullFeaturedInApps()}. Use false at each cold
+         * start when the app must wait for login. Pending FF content is memory-only.
+         */
+        public Builder withFullFeaturedInAppDisplayEnabled(boolean enabled) {
+            this.fullFeaturedInAppDisplayEnabled = enabled;
             return this;
         }
 
@@ -1311,7 +1336,8 @@ public abstract class MobileMessaging {
                     .withDisplayNotification(notificationSettings)
                     .withFirebaseOptions(firebaseOptions)
                     .withJwtSupplier(jwtSupplier)
-                    .withTrustedDomains(trustedDomains);
+                    .withTrustedDomains(trustedDomains)
+                    .withFullFeaturedInAppDisplayEnabled(fullFeaturedInAppDisplayEnabled);
 
             if (oldCryptor != null) {
                 mobileMessagingCoreBuilder.withCryptorMigration(oldCryptor);

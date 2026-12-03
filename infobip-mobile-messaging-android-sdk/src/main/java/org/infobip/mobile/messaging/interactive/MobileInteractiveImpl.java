@@ -9,6 +9,8 @@ package org.infobip.mobile.messaging.interactive;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 
 import org.infobip.mobile.messaging.Message;
 import org.infobip.mobile.messaging.MessageHandlerModule;
@@ -21,6 +23,7 @@ import org.infobip.mobile.messaging.interactive.inapp.InAppNotificationHandler;
 import org.infobip.mobile.messaging.interactive.inapp.InAppNotificationHandlerImpl;
 import org.infobip.mobile.messaging.interactive.inapp.InAppWebViewMessage;
 import org.infobip.mobile.messaging.interactive.predefined.PredefinedActionsProvider;
+import org.infobip.mobile.messaging.logging.MobileMessagingLogger;
 import org.infobip.mobile.messaging.util.PreferenceHelper;
 import org.infobip.mobile.messaging.util.StringUtils;
 
@@ -114,7 +117,7 @@ public class MobileInteractiveImpl extends MobileInteractive implements MessageH
     public void triggerSdkActionsFor(NotificationAction action, Message message) {
         markAsSeen(context, message.getMessageId());
         sendMo(context, message.getCategory(), action, message);
-        inAppNotificationHandler(context).userPressedNotificationButtonForMessage(message);
+        onMain(() -> inAppNotificationHandler(context).userPressedNotificationButtonForMessage(message));
     }
 
     private void markAsSeen(Context context, String messageId) {
@@ -213,38 +216,63 @@ public class MobileInteractiveImpl extends MobileInteractive implements MessageH
     @Override
     public boolean handleMessage(Message message) {
         InAppWebViewMessage wvMessage = InAppWebViewMessage.createInAppWebViewMessage(message);
-        if (wvMessage != null)
-            inAppNotificationHandler(context).handleMessage(wvMessage);
-        else
-            inAppNotificationHandler(context).handleMessage(message);
+        if (wvMessage != null && !isFullFeaturedInAppsOptedIn(wvMessage)) return false;
+        onMain(() -> {
+            if (wvMessage != null) inAppNotificationHandler(context).handleMessage(wvMessage);
+            else inAppNotificationHandler(context).handleMessage(message);
+        });
+        return false;
+    }
+
+    // Rendering opt-in (withFullFeaturedInApps) is separate from the runtime display permission.
+    private boolean isFullFeaturedInAppsOptedIn(Message message) {
+        if (PreferenceHelper.findBoolean(context, MobileMessagingProperty.FULL_FEATURE_IN_APPS_ENABLED)) return true;
+        MobileMessagingLogger.w("Full-featured in-app " + message.getMessageId() + " ignored: Full-featured In-Apps not enabled");
         return false;
     }
 
     @Override
     public boolean messageTapped(Message message) {
-        inAppNotificationHandler(context).userTappedNotificationForMessage(message);
+        onMain(() -> inAppNotificationHandler(context).userTappedNotificationForMessage(message));
         return false;
     }
 
     @Override
     public void applicationInForeground() {
-        inAppNotificationHandler(context).appWentToForeground();
+        onMain(() -> inAppNotificationHandler(context).appWentToForeground());
     }
 
     @Override
     public void cleanup() {
+        onMain(() -> { if (inAppNotificationHandler != null) inAppNotificationHandler.clearPendingInApps(); });
         PreferenceHelper.remove(context, MobileMessagingProperty.INTERACTIVE_CATEGORIES.getKey());
     }
 
     @Override
     public void displayInAppDialogFor(@NonNull Message message) {
-        inAppNotificationHandler(context).displayDialogFor(message);
+        if (InAppWebViewMessage.createInAppWebViewMessage(message) != null && !isFullFeaturedInAppsOptedIn(message)) return;
+        onMain(() -> inAppNotificationHandler(context).displayDialogFor(message));
     }
 
+    public void fullFeaturedInAppDisplayChanged() {
+        onMain(() -> {
+            // Read on main so racing calls converge on the last written value. A handler created
+            // later reads the current value in its constructor.
+            if (inAppNotificationHandler != null) {
+                inAppNotificationHandler.fullFeaturedInAppDisplayChanged(mobileMessagingCore(context).isFullFeaturedInAppDisplayEnabled());
+            }
+        });
+    }
+
+    private static void onMain(Runnable action) {
+        if (Looper.myLooper() == Looper.getMainLooper()) action.run();
+        else new Handler(Looper.getMainLooper()).post(action);
+    }
 
     @Override
     public void depersonalize() {
-        //do nothing
+        // Do not gate on identity, but discard installation data during an explicit reset.
+        onMain(() -> { if (inAppNotificationHandler != null) inAppNotificationHandler.clearPendingInApps(); });
     }
 
     @Override

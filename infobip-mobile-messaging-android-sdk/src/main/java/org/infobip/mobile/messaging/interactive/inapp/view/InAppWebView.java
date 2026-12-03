@@ -16,4 +16,10 @@ public interface InAppWebView extends InAppView {
     void show(@NonNull InAppWebViewMessage message, @NonNull NotificationAction... actions);
 
     boolean wasShown();
+
+    /** Cancels only an unshown presentation; does not dismiss visible content. */
+    default void cancelPendingPresentation() {}
+
+    /** False when an unshown presentation ended for a permanent reason, so retrying it is pointless. */
+    default boolean canRetryPresentation() { return true; }
 }

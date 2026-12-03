@@ -84,6 +84,46 @@ public class MobileMessagingBuilderTest extends MobileMessagingTestCase {
     }
 
     @Test
+    public void test_full_featured_in_app_display_is_enabled_by_default() {
+        MobileMessagingCore core = build(givenBuilder());
+
+        assertTrue(core.isFullFeaturedInAppDisplayEnabled());
+    }
+
+    @Test
+    public void test_full_featured_in_app_display_initial_policy_survives_runtime_changes() {
+        MobileMessagingCore core = build(givenBuilder().withFullFeaturedInAppDisplayEnabled(false));
+        assertFalse(core.isFullFeaturedInAppDisplayEnabled());
+
+        getInstrumentation().runOnMainSync(() -> core.setFullFeaturedInAppDisplayEnabled(true));
+
+        assertTrue(core.isFullFeaturedInAppDisplayEnabled());
+        // Only the builder's initial policy is persisted, so a new process starts paused again.
+        assertFalse(PreferenceHelper.findBoolean(context, MobileMessagingProperty.FULL_FEATURE_IN_APP_DISPLAY_ENABLED));
+    }
+
+    @Test
+    public void test_full_featured_in_app_display_initial_policy_survives_cleanup() {
+        MobileMessagingCore core = build(givenBuilder().withFullFeaturedInAppDisplayEnabled(false));
+
+        core.cleanup();
+
+        // A process started in background before the next build() must not fall back to "enabled".
+        assertFalse(PreferenceHelper.findBoolean(context, MobileMessagingProperty.FULL_FEATURE_IN_APP_DISPLAY_ENABLED));
+    }
+
+    @Test
+    public void test_full_featured_in_app_display_is_reset_to_initial_policy_on_subsequent_build() {
+        MobileMessagingCore core = build(givenBuilder().withFullFeaturedInAppDisplayEnabled(false));
+        getInstrumentation().runOnMainSync(() -> core.setFullFeaturedInAppDisplayEnabled(true));
+
+        MobileMessagingCore rebuilt = build(givenBuilder().withFullFeaturedInAppDisplayEnabled(false));
+
+        assertFalse(rebuilt.isFullFeaturedInAppDisplayEnabled());
+        build(givenBuilder()); // Restore the default for other tests.
+    }
+
+    @Test
     public void test_trusted_domains_from_builder_are_applied_after_process_restart() {
         HashSet<String> trustedDomains = new HashSet<>();
         trustedDomains.add("example.com");
