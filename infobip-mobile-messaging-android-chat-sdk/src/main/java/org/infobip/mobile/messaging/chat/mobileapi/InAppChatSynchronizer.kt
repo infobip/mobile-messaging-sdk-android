@@ -10,6 +10,7 @@ package org.infobip.mobile.messaging.chat.mobileapi
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import org.infobip.mobile.messaging.MobileMessaging
 import org.infobip.mobile.messaging.api.chat.WidgetInfo
 import org.infobip.mobile.messaging.chat.core.SessionStorage
@@ -20,6 +21,7 @@ import org.infobip.mobile.messaging.logging.MobileMessagingLogger
 import org.infobip.mobile.messaging.mobileapi.MobileMessagingError
 import org.infobip.mobile.messaging.mobileapi.Result
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.time.Duration.Companion.hours
 
 /**
  * Synchronizes all in-app chat related data, such as widget configuration - [WidgetInfo] and livechat registration ID.
@@ -31,9 +33,9 @@ internal class InAppChatSynchronizer(
     private val lcWidgetInfoSynchronizer: LivechatWidgetConfigSynchronizer,
     private val lcRegistrationChecker: LivechatRegistrationChecker,
 ) {
-
     companion object {
         private const val TAG = "InAppChatSynchronizer"
+        private val widgetConfigRefreshIntervalMillis = 24.hours.inWholeMilliseconds
         private val isSyncInProgress: AtomicBoolean = AtomicBoolean(false)
     }
 
@@ -48,34 +50,62 @@ internal class InAppChatSynchronizer(
     @JvmOverloads
     fun sync(
         pushRegistrationId: String?,
-        delay: Long = 0L
+        delay: Long = 0L,
     ) {
-        if (isSyncInProgress.get()) {
+        if (pushRegistrationId.isNullOrBlank()) {
+            MobileMessagingLogger.d(
+                LivechatWidgetConfigSynchronizer.TAG,
+                "In-app chat sync from $instanceId skipped. Push registration ID is not available yet.",
+            )
+            return
+        }
+        if (!isSyncInProgress.compareAndSet(false, true)) {
             MobileMessagingLogger.d(TAG, "In-app chat sync from $instanceId skipped. Another sync is in progress.")
             return
         }
-        if (pushRegistrationId.isNullOrBlank()) {
-            MobileMessagingLogger.d(LivechatWidgetConfigSynchronizer.TAG, "In-app chat sync from $instanceId skipped. Push registration ID is not available yet.")
+        if (!propertyHelper.findBoolean(MobileMessagingChatProperty.IN_APP_CHAT_ACTIVATED)) {
+            MobileMessagingLogger.d(TAG, "In-app chat sync from $instanceId skipped. In-app chat is not activated.")
+            isSyncInProgress.set(false)
             return
         }
-        val syncResult: Result<WidgetInfo, MobileMessagingError>? = sessionStorage.lcWidgetConfigSyncResult
-        val isChatActivated = propertyHelper.findBoolean(MobileMessagingChatProperty.IN_APP_CHAT_ACTIVATED)
-        if (isChatActivated && (syncResult == null || syncResult.data == null)) {
-            isSyncInProgress.set(true)
+        val previousResult = synchronized(sessionStorage) {
+            //Fill up empty value so we can differentiate when depersonalization or cleanup clears the value.
+            if (sessionStorage.lcWidgetConfigSyncResult == null)
+                sessionStorage.lcWidgetConfigSyncResult = Result<WidgetInfo, MobileMessagingError>(null, null)
+            sessionStorage.lcWidgetConfigSyncResult
+        }
+        val cachedResult = previousResult as? CachedWidgetConfigResult
+        val isCacheFresh = cachedResult != null && SystemClock.elapsedRealtime() < cachedResult.nextRefreshAtMillis
+        if (!isCacheFresh) {
             MobileMessagingLogger.d(TAG, "In-app chat sync started from $instanceId")
-            val syncAction = {
+            val syncAction = syncAction@{
+                if (sessionStorage.lcWidgetConfigSyncResult !== previousResult) {
+                    isSyncInProgress.set(false)
+                    return@syncAction
+                }
+                cachedResult?.nextRefreshAtMillis = SystemClock.elapsedRealtime() + widgetConfigRefreshIntervalMillis
                 lcWidgetInfoSynchronizer.getWidgetConfiguration(
                     object : MobileMessaging.ResultListener<WidgetInfo>() {
                         override fun onResult(result: Result<WidgetInfo, MobileMessagingError>?) {
-                            sessionStorage.lcWidgetConfigSyncResult = result
+                            val widgetInfo = result?.data
+                            val updatedResult =
+                                widgetInfo?.let {
+                                    CachedWidgetConfigResult(it, SystemClock.elapsedRealtime() + widgetConfigRefreshIntervalMillis)
+                                } ?: cachedResult ?: result
+                            synchronized(sessionStorage) {
+                                //It prevents a late network callback from repopulating the cache after depersonalization or SDK cleanup clears it.
+                                if (sessionStorage.lcWidgetConfigSyncResult === previousResult) {
+                                    sessionStorage.lcWidgetConfigSyncResult = updatedResult
+                                }
+                            }
                             lcRegistrationChecker.sync(
-                                widgetId = result?.data?.id,
+                                widgetId = widgetInfo?.id,
                                 pushRegistrationId = pushRegistrationId,
-                                callsEnabled = result?.data?.isCallsEnabled
+                                callsEnabled = widgetInfo?.isCallsEnabled,
                             )
                             isSyncInProgress.set(false)
                         }
-                    }
+                    },
                 )
             }
 
@@ -86,11 +116,14 @@ internal class InAppChatSynchronizer(
             } else {
                 syncAction()
             }
-
         } else {
-            MobileMessagingLogger.d(TAG, "In-app chat sync from $instanceId skipped. In-app chat is not activated or it is already synced.")
+            MobileMessagingLogger.d(TAG, "In-app chat sync from $instanceId skipped. In-app chat is already synced.")
             isSyncInProgress.set(false)
         }
     }
 
+    private class CachedWidgetConfigResult(
+        widgetInfo: WidgetInfo,
+        var nextRefreshAtMillis: Long,
+    ) : Result<WidgetInfo, MobileMessagingError>(widgetInfo)
 }
