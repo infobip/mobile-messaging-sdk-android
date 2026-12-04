@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Kan ikke oprette en vedhæftet fil fra den valgte fil</string>
     <string name="ib_chat_ok">Okay</string>
     <string name="ib_chat_error">Noget gik galt</string>
+    <string name="ib_chat_error_title">Chatten kunne ikke indlæses</string>
     <string name="ib_chat_error_code">Fejlkode: %1$s.</string>
     <string name="ib_chat_save">Gemme</string>
     <string name="ib_chat_attachments_take_a_photo">Tag et foto</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Opdater</string>
     <string name="ib_chat_attachment_pdf_page_desc">Dokumentside</string>
     <string name="ib_chat_attachment_preview_failed">Forhåndsvisning er ikke tilgængelig for denne vedhæftede fil</string>
+    <string name="ib_chat_back">Tilbage</string>
 </resources>

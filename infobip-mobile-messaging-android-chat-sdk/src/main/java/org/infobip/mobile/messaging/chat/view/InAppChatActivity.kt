@@ -19,19 +19,23 @@ import org.infobip.mobile.messaging.api.chat.WidgetInfo
 import org.infobip.mobile.messaging.chat.InAppChat
 import org.infobip.mobile.messaging.chat.R
 import org.infobip.mobile.messaging.chat.core.InAppChatException
+import org.infobip.mobile.messaging.chat.core.SessionStorage
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetMessage
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetResult
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetThread
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetThreads
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetView
+import org.infobip.mobile.messaging.chat.databinding.IbActivityChatBinding
 import org.infobip.mobile.messaging.chat.models.MessagePayload
 import org.infobip.mobile.messaging.chat.utils.applyInAppChatLanguage
 import org.infobip.mobile.messaging.chat.utils.applyWindowInsets
 import org.infobip.mobile.messaging.chat.utils.setStatusBarColor
 import org.infobip.mobile.messaging.chat.utils.setSystemBarIconsColor
+import org.infobip.mobile.messaging.chat.utils.uiMode
 import org.infobip.mobile.messaging.chat.view.InAppChatFragment.ErrorsHandler
 import org.infobip.mobile.messaging.chat.view.InAppChatFragment.EventsListener
 import org.infobip.mobile.messaging.chat.view.InAppChatThemeResolver.getChatViewTheme
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
 import org.infobip.mobile.messaging.chat.view.styles.factory.StyleFactory
 import org.infobip.mobile.messaging.dal.bundle.MessageBundleMapper
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger
@@ -59,6 +63,7 @@ class InAppChatActivity : AppCompatActivity() {
     }
 
     private var fragment: InAppChatFragment? = null
+    private lateinit var binding: IbActivityChatBinding
 
     override fun attachBaseContext(newBase: Context?) {
         super.attachBaseContext(newBase?.applyInAppChatLanguage())
@@ -68,8 +73,9 @@ class InAppChatActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(getChatViewTheme(this))
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.ib_activity_chat)
-        applyWindowInsets()
+        binding = IbActivityChatBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        applyWindowInsets(binding.ibLcStatusBarBackground)
         val fragment = getInAppChatFragment()
         fragment.eventsListener = getEventsListener()
         fragment.errorsHandler = getErrorsHandler() ?: fragment.defaultErrorsHandler
@@ -151,6 +157,10 @@ class InAppChatActivity : AppCompatActivity() {
                 activityEventsListener?.onChatWidgetThemeChanged(result)
             }
 
+            override fun onChatUiModeChanged(result: LivechatWidgetResult<String?>) {
+                activityEventsListener?.onChatUiModeChanged(result)
+            }
+
             override fun onChatControlsVisibilityChanged(isVisible: Boolean) {
                 activityEventsListener?.onChatControlsVisibilityChanged(isVisible)
             }
@@ -161,8 +171,9 @@ class InAppChatActivity : AppCompatActivity() {
 
             override fun onChatWidgetInfoUpdated(widgetInfo: WidgetInfo) {
                 activityEventsListener?.onChatWidgetInfoUpdated(widgetInfo)
-                val style = StyleFactory.create(this@InAppChatActivity, widgetInfo = widgetInfo).chatToolbarStyle()
-                setStatusBarColor(style.statusBarBackgroundColor)
+                val uiMode = SessionStorage.inAppChatUiMode ?: widgetInfo.uiMode ?: InAppChatUiMode.LIGHT
+                val style = StyleFactory.create(this@InAppChatActivity, widgetInfo = widgetInfo, uiMode = uiMode).chatToolbarStyle()
+                setStatusBarColor(style.statusBarBackgroundColor, binding.ibLcStatusBarBackground)
                 setSystemBarIconsColor(style.lightStatusBarIcons)
             }
 

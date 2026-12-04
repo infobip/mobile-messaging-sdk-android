@@ -28,4 +28,5 @@
     <string name="ib_chat_refresh">Onyesha upya</string>
     <string name="ib_chat_attachment_pdf_page_desc">Ukurasa wa hati</string>
     <string name="ib_chat_attachment_preview_failed">Onyesho la kukagua halipatikani kwa kiambatisho hiki</string>
+    <string name="ib_chat_back">Rudi</string>
 </resources>

@@ -7,6 +7,8 @@
  */
 package org.infobip.mobile.messaging.chat.core.widget
 
+import org.infobip.mobile.messaging.chat.view.styles.LEGACY_DESIGN_DEPRECATION_MESSAGE
+
 /**
  * Interface for listening to events from livechat widget.
  *
@@ -89,7 +91,13 @@ interface LivechatWidgetEventsListener {
     /**
      * Called when livechat widget theme is changed.
      */
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     fun onThemeChanged(result: LivechatWidgetResult<String?>)
+
+    /**
+     * Called when the livechat widget UI mode is changed.
+     */
+    fun onUiModeChanged(result: LivechatWidgetResult<String?>)
 
     //Widget events
     /**
@@ -150,7 +158,9 @@ open class DefaultLivechatWidgetEventsListener : LivechatWidgetEventsListener {
     override fun onConnectionResumed(result: LivechatWidgetResult<Unit>) {}
     override fun onSent(result: LivechatWidgetResult<LivechatWidgetMessage?>) {}
     override fun onContextualDataSent(result: LivechatWidgetResult<String?>) {}
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     override fun onThemeChanged(result: LivechatWidgetResult<String?>) {}
+    override fun onUiModeChanged(result: LivechatWidgetResult<String?>) {}
     override fun onLanguageChanged(result: LivechatWidgetResult<String?>) {}
     override fun onThreadListShown(result: LivechatWidgetResult<Unit>) {}
 }

@@ -26,9 +26,18 @@
             android:layout_height="?attr/actionBarSize"
             app:popupTheme="@style/IB_ChatDefaultTheme.PopupOverlay" />
 
+        <!-- Divider for new design mode -->
+        <View
+            android:id="@+id/ib_lc_toolbar_divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ib_chat_separator_color"
+            android:visibility="gone" />
+
     </com.google.android.material.appbar.AppBarLayout>
 
     <LinearLayout
+        android:id="@+id/ib_lc_chat_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
@@ -40,14 +49,32 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <org.infobip.mobile.messaging.chat.view.InAppChatInputView
-            android:id="@+id/ib_lc_chat_input"
+        <FrameLayout
+            android:id="@+id/ib_lc_chat_input_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:visibility="gone"
             tools:visibility="visible"
-            android:minHeight="?attr/actionBarSize" />
+            android:minHeight="?attr/actionBarSize">
+
+            <org.infobip.mobile.messaging.chat.view.InAppChatInputView
+                android:id="@+id/ib_lc_chat_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="?attr/actionBarSize" />
+
+            <androidx.compose.ui.platform.ComposeView
+                android:id="@+id/ib_lc_chat_input_compose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </FrameLayout>
 
     </LinearLayout>
+
+    <androidx.compose.ui.platform.ComposeView
+        android:id="@+id/ib_lc_attachment_picker"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">選択したファイルから添付ファイルを作成できません</string>
     <string name="ib_chat_ok">わかりました</string>
     <string name="ib_chat_error">問題が発生しました</string>
+    <string name="ib_chat_error_title">チャットを読み込めませんでした</string>
     <string name="ib_chat_error_code">エラー コード: %1$s.</string>
     <string name="ib_chat_save">保存</string>
     <string name="ib_chat_attachments_take_a_photo">写真を撮ってください</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">更新</string>
     <string name="ib_chat_attachment_pdf_page_desc">ドキュメントのページ</string>
     <string name="ib_chat_attachment_preview_failed">この添付ファイルのプレビューは利用できません</string>
+    <string name="ib_chat_back">戻る</string>
 </resources>

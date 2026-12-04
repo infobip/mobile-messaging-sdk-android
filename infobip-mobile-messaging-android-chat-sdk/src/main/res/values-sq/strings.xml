@@ -10,6 +10,7 @@
     <string name="ib_chat_allowed_attachment_size_exceeded">Është tejkaluar madhësia maksimale e lejuar e bashkëngjitjes</string>
     <string name="ib_chat_cant_create_attachment">Nuk mund të krijohet bashkëngjitje nga skedari i zgjedhur</string>
     <string name="ib_chat_error">Dicka shkoi keq</string>
+    <string name="ib_chat_error_title">Biseda nuk mund të ngarkohej</string>
     <string name="ib_chat_message_hint">Dergo nje mesazh</string>
     <string name="ib_chat_no_connection">NUK KA LIDHJE</string>
     <string name="ib_chat_ok">OK</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Përditëso</string>
     <string name="ib_chat_attachment_pdf_page_desc">Faqja e dokumentit</string>
     <string name="ib_chat_attachment_preview_failed">Pamja paraprake nuk është e disponueshme për këtë bashkëngjitje</string>
+    <string name="ib_chat_back">Prapa</string>
 </resources>

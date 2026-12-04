@@ -18,6 +18,7 @@ import org.infobip.mobile.messaging.logging.MobileMessagingLogger
 import org.json.JSONException
 import org.json.JSONObject
 
+@Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
 data class PluginChatToolbarCustomization(
     val titleTextAppearance: String? = null,
     val titleTextColor: String? = null,
@@ -32,6 +33,7 @@ data class PluginChatToolbarCustomization(
     val subtitleCentered: Boolean = false, // android only
 )
 
+@Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
 data class PluginChatCustomization(
     val chatStatusBarBackgroundColor: String? = null,
     val chatStatusBarIconsColorMode: String? = null,

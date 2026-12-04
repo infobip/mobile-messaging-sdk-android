@@ -33,8 +33,12 @@ import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetApi.Execution
 import org.infobip.mobile.messaging.chat.models.MessagePayload
 import org.infobip.mobile.messaging.chat.properties.MobileMessagingChatProperty
 import org.infobip.mobile.messaging.chat.properties.PropertyHelper
+import org.infobip.mobile.messaging.chat.utils.toWidgetValue
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
+import org.infobip.mobile.messaging.chat.view.styles.LEGACY_DESIGN_DEPRECATION_MESSAGE
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger
 import kotlin.coroutines.resume
+import kotlin.time.Duration.Companion.milliseconds
 
 internal class LivechatWidgetApiImpl(
     private val instanceId: InstanceId,
@@ -105,6 +109,7 @@ internal class LivechatWidgetApiImpl(
         domain: String?,
         theme: String?,
         language: LivechatWidgetLanguage?,
+        uiMode: InAppChatUiMode?,
     ) {
         scope.launch {
             runCatching {
@@ -114,6 +119,7 @@ internal class LivechatWidgetApiImpl(
                     providedDomain = domain,
                     providedTheme = theme,
                     providedLanguage = language,
+                    providedUiMode = uiMode,
                 )
             }.onFailure { throwable ->
                 onWidgetLoadingFinished(LivechatWidgetResult.Error(throwable.mapToLivechatException()))
@@ -181,9 +187,16 @@ internal class LivechatWidgetApiImpl(
         }
     }
 
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     override fun setTheme(themeName: String) {
         executeApiCall(LivechatWidgetMethod.setTheme) { listener ->
             setTheme(themeName, listener)
+        }
+    }
+
+    override fun setUiMode(mode: InAppChatUiMode) {
+        executeApiCall(LivechatWidgetMethod.setUiMode) { listener ->
+            setUiMode(mode.toWidgetValue(webView.context), listener)
         }
     }
 
@@ -263,6 +276,7 @@ internal class LivechatWidgetApiImpl(
         providedDomain: String? = null,
         providedTheme: String? = null,
         providedLanguage: LivechatWidgetLanguage? = null,
+        providedUiMode: InAppChatUiMode? = null,
     ) {
         loadingMutex.withLock {
             val pushRegId: String? = mmCore.pushRegistrationId?.takeIf { it.isNotBlank() }
@@ -273,18 +287,19 @@ internal class LivechatWidgetApiImpl(
                 widgetId.isNullOrBlank() -> throw InAppChatException.MissingLivechatWidgetId()
                 isWidgetLoadingInProgress -> {
                     MobileMessagingLogger.d(instanceId.tag(LivechatWidgetApi.TAG), "Another widget loading is in progress.")
-                    withTimeout(loadingTimeoutMillis) {
+                    withTimeout(loadingTimeoutMillis.milliseconds) {
                         while (isActive && isWidgetLoadingInProgress) {
-                            delay(LOADING_CHECK_INTERVAL_MS)
+                            delay(LOADING_CHECK_INTERVAL_MS.milliseconds)
                         }
                     }
                 }
 
                 !isWidgetLoaded -> {
-                    withTimeout(loadingTimeoutMillis) {
+                    withTimeout(loadingTimeoutMillis.milliseconds) {
                         val jwt: String? = providedJwt?.takeIf { it.isNotBlank() } ?: requestNewJwt()
                         val domain: String? = providedDomain?.takeIf { it.isNotBlank() } ?: inAppChat.domain
                         val theme: String? = providedTheme?.takeIf { it.isNotBlank() } ?: inAppChat.widgetTheme
+                        val uiMode: InAppChatUiMode = (providedUiMode ?: inAppChat.uiMode).toWidgetValue(webView.context)
                         val language: String = (providedLanguage ?: inAppChat.language).widgetCode
                         runCatching { //must stay in place to propagate possible suspendCancellableCoroutine() exception immediately and do not wait for timeout
                             val result: Boolean = suspendCancellableCoroutine { continuation ->
@@ -295,6 +310,7 @@ internal class LivechatWidgetApiImpl(
                                     jwt = jwt,
                                     domain = domain,
                                     widgetTheme = theme,
+                                    uiMode = uiMode,
                                     language = language
                                 )
                                 continuation.invokeOnCancellation {
@@ -441,6 +457,7 @@ internal class LivechatWidgetApiImpl(
             LivechatWidgetMethod.show -> resumeWidgetLoadingContinuation(result)
 
             LivechatWidgetMethod.setTheme -> propagateEvent { onThemeChanged(result) }
+            LivechatWidgetMethod.setUiMode -> propagateEvent { onUiModeChanged(result) }
             LivechatWidgetMethod.resumeConnection -> propagateEvent { onConnectionResumed(result) }
             LivechatWidgetMethod.pauseConnection -> propagateEvent { onConnectionPaused(result) }
             LivechatWidgetMethod.sendContextualData -> propagateEvent { onContextualDataSent(result) }
@@ -468,6 +485,7 @@ internal class LivechatWidgetApiImpl(
             LivechatWidgetMethod.show, -> {} //nothing, handled by onWidgetViewChanged()
 
             LivechatWidgetMethod.setTheme -> propagateEvent { onThemeChanged(LivechatWidgetResult.Success(payload)) }
+            LivechatWidgetMethod.setUiMode -> propagateEvent { onUiModeChanged(LivechatWidgetResult.Success(payload)) }
             LivechatWidgetMethod.resumeConnection -> propagateEvent { onConnectionResumed(LivechatWidgetResult.Success.unit) }
             LivechatWidgetMethod.pauseConnection -> propagateEvent { onConnectionPaused(LivechatWidgetResult.Success.unit) }
             LivechatWidgetMethod.sendContextualData -> propagateEvent { onContextualDataSent(LivechatWidgetResult.Success(payload)) }

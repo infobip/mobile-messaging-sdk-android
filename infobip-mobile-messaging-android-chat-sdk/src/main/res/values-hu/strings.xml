@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Nem lehet mellékletet létrehozni a kiválasztott fájlból</string>
     <string name="ib_chat_ok">Rendben</string>
     <string name="ib_chat_error">Hiba történt</string>
+    <string name="ib_chat_error_title">Nem sikerült betölteni a csevegést</string>
     <string name="ib_chat_error_code">Hibakód: %1$s.</string>
     <string name="ib_chat_save">Megment</string>
     <string name="ib_chat_attachments_take_a_photo">Fotózni</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Frissítés</string>
     <string name="ib_chat_attachment_pdf_page_desc">Dokumentumoldal</string>
     <string name="ib_chat_attachment_preview_failed">Ehhez a melléklethez nem érhető el előnézet</string>
+    <string name="ib_chat_back">Vissza</string>
 </resources>

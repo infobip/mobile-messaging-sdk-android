@@ -11,6 +11,8 @@ import org.infobip.mobile.messaging.chat.core.InAppChatException
 import org.infobip.mobile.messaging.chat.core.JwtProvider
 import org.infobip.mobile.messaging.chat.core.MultithreadStrategy
 import org.infobip.mobile.messaging.chat.models.MessagePayload
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
+import org.infobip.mobile.messaging.chat.view.styles.LEGACY_DESIGN_DEPRECATION_MESSAGE
 
 /**
  * The `LivechatWidgetApi` interface provides methods to interact with the Livechat widget.
@@ -86,15 +88,19 @@ interface LivechatWidgetApi {
      * @param widgetId livechat widget id to be loaded, if not provided, it will be taken from current configuration
      * @param jwt jwt token for authentication, if not provided, it will be taken from current `InAppChat` configuration
      * @param domain domain for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
-     * @param theme theme for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
+     * @param theme Deprecated. Legacy theme for the Livechat widget. Migrate to the
+     * [new design](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design).
      * @param language language for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
+     * @param uiMode UI mode for livechat widget, if not provided, it will be taken from current `InAppChat` configuration
      */
+    @Suppress("DEPRECATED_JAVA_ANNOTATION")
     fun loadWidget(
         widgetId: String? = null,
         jwt: String? = null,
         domain: String? = null,
         theme: String? = null,
         language: LivechatWidgetLanguage? = null,
+        uiMode: InAppChatUiMode? = null,
     )
 
     /**
@@ -107,7 +113,7 @@ interface LivechatWidgetApi {
      */
     fun loadWidget(
         widgetId: String? = null,
-    ) = loadWidget(widgetId, jwt = null, domain = null, theme = null, language = null)
+    ) = loadWidget(widgetId, jwt = null, domain = null, theme = null, language = null, uiMode = null)
 
     /**
      * Triggers livechat widget loading with current `InAppChat` configuration. Does nothing, if widget is already loaded.
@@ -115,7 +121,7 @@ interface LivechatWidgetApi {
      * If you want to force load widget again, you need to call [reset] first.
      * You can control widget loading timeout by setting [loadingTimeoutMillis] property.
      */
-    fun loadWidget() = loadWidget(widgetId = null, jwt = null, domain = null, theme = null, language = null)
+    fun loadWidget() = loadWidget(widgetId = null, jwt = null, domain = null, theme = null, language = null, uiMode = null)
 
     /**
      * Pauses livechat widget connection, but widget stay loaded in WebView.
@@ -230,7 +236,17 @@ interface LivechatWidgetApi {
      *
      * @param themeName theme name to be set
      */
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     fun setTheme(themeName: String)
+
+    /**
+     * Sets the livechat widget's UI mode.
+     *
+     * The result is reported by [LivechatWidgetEventsListener.onUiModeChanged].
+     *
+     * @param mode UI mode to be set
+     */
+    fun setUiMode(mode: InAppChatUiMode)
 
     /**
      * Resets livechat widget state and loads blank page.

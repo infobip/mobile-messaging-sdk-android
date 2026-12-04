@@ -10,6 +10,7 @@ package org.infobip.mobile.messaging.chat.view
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -19,6 +20,12 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.view.ContextThemeWrapper
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.net.toUri
 import androidx.core.text.layoutDirection
 import androidx.core.view.isVisible
@@ -26,23 +33,30 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.appbar.AppBarLayout
+import com.infobip.mobile.livechat.ui.components.LcMessageComposer
+import com.infobip.mobile.livechat.ui.components.LcMessageComposerAttachment
+import com.infobip.mobile.livechat.ui.theme.LivechatColorScheme
+import com.infobip.mobile.livechat.ui.theme.LivechatTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.infobip.mobile.messaging.api.chat.WidgetInfo
 import org.infobip.mobile.messaging.chat.InAppChat
 import org.infobip.mobile.messaging.chat.R
 import org.infobip.mobile.messaging.chat.attachments.InAppChatAttachment
+import org.infobip.mobile.messaging.chat.attachments.createThumbnail
+import org.infobip.mobile.messaging.chat.attachments.hasCameraForAttachments
+import org.infobip.mobile.messaging.chat.attachments.resolveAttachmentSources
 import org.infobip.mobile.messaging.chat.core.InAppChatException
 import org.infobip.mobile.messaging.chat.core.MultithreadStrategy
 import org.infobip.mobile.messaging.chat.core.SessionStorage
@@ -59,17 +73,22 @@ import org.infobip.mobile.messaging.chat.models.AttachmentSourceSpecification
 import org.infobip.mobile.messaging.chat.models.ContextualData
 import org.infobip.mobile.messaging.chat.models.MessagePayload
 import org.infobip.mobile.messaging.chat.utils.LocalizationUtils
+import org.infobip.mobile.messaging.chat.utils.apply
 import org.infobip.mobile.messaging.chat.utils.copyFileToPublicDir
 import org.infobip.mobile.messaging.chat.utils.deleteFile
+import org.infobip.mobile.messaging.chat.utils.hide
+import org.infobip.mobile.messaging.chat.utils.hideKeyboard
 import org.infobip.mobile.messaging.chat.utils.show
-import org.infobip.mobile.messaging.chat.view.chooser.BottomSheetChooser
-import org.infobip.mobile.messaging.chat.view.chooser.BottomSheetRow
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
+import org.infobip.mobile.messaging.chat.view.styles.LEGACY_DESIGN_DEPRECATION_MESSAGE
 import org.infobip.mobile.messaging.chat.view.styles.apply
 import org.infobip.mobile.messaging.chat.view.styles.factory.StyleFactory
+import org.infobip.mobile.messaging.chat.view.styles.factory.newDesignColorScheme
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
-class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.ResultListener {
+class InAppChatFragment : Fragment() {
 
     /**
      * [InAppChatFragment] events listener propagates chat related events.
@@ -111,6 +130,13 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
         private const val TAG = "InAppChatFragment"
     }
 
+    private data class ComposeInputStagedAttachment(
+        val attachment: InAppChatAttachment,
+        val uri: Uri,
+        val source: AttachmentSource,
+        val thumbnail: BitmapPainter? = null,
+    )
+
     private var _binding: IbFragmentChatBinding? = null
     private val binding
         get() = _binding!!
@@ -124,10 +150,19 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
                 navigateBack()
         }
     }
-    private val inputTextFlow = MutableStateFlow("")
-    private var sendDraftJob: Job? = null
+    private val messageComposerTextFlow = MutableStateFlow("")
+    private val messageComposerEnabledFlow = MutableStateFlow(false)
+    private var composeInputLastColorScheme: LivechatColorScheme? = null
+
+    private val composeInputStagedAttachmentState = MutableStateFlow<ComposeInputStagedAttachment?>(null)
+
+    private var messageComposerDraftJob: Job? = null
     private var lifecycleRegistry: InAppChatFragmentLifecycleRegistry? = null
-    private lateinit var activityResultDelegate: InAppChatFragmentActivityResultDelegate
+    private val _uiMode: InAppChatUiMode
+        get() = getUiMode()
+    private val attachmentPickerVisible = MutableStateFlow(false)
+    private val attachmentPickerSources = MutableStateFlow<List<AttachmentSourceSpecification>>(emptyList())
+    private val attachmentPickerColors = MutableStateFlow(LivechatColorScheme.light)
 
     /**
      * [InAppChatFragment] events listener allows you to listen to chat related events.
@@ -186,7 +221,7 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
             field = value
             //it can be called before fragment is attached/view is created
             if (_binding != null)
-                initChatInput(value)
+                initMessageComposer(value)
         }
 
     /**
@@ -231,12 +266,6 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
         }
 
     //region Lifecycle
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        activityResultDelegate = InAppChatActivityResultDelegateImpl(requireActivity(), this)
-        lifecycle.addObserver(activityResultDelegate)
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -260,6 +289,7 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initAttachmentPicker()
         if (this.isHidden)
             return //on configChange (uiMode) fragment is recreated and this fun is called, skip init views
         localizationUtils = LocalizationUtils.getInstance(requireContext())
@@ -275,6 +305,7 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
      */
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
+        if (hidden) attachmentPickerVisible.value = false
         if (disconnectChatWhenHidden) {
             getLifecycleRegistry().setState(if (hidden) Lifecycle.State.CREATED else Lifecycle.State.RESUMED)
         }
@@ -287,6 +318,8 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
 
     override fun onDestroyView() {
         super.onDestroyView()
+        attachmentPickerVisible.value = false
+        clearComposeInputStagedAttachment()
         removeBackPressHandler()
         binding.ibLcChat.eventsListener = null
         _binding = null
@@ -294,20 +327,39 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
     }
 
     private fun initViews() {
-        binding.ibLcChatInput.isEnabled = false
+        setMessageComposerEnabled(false)
         initChat()
         initToolbar(withToolbar)
-        initChatInput(withInput)
+        initMessageComposer(withInput)
     }
 
     /**
      * Every time [WidgetInfo] is updated, views are updated to apply widget colors.
      */
     private fun updateViews(widgetInfo: WidgetInfo) {
+        applyForceDark(widgetInfo)
         applyToolbarStyle(widgetInfo)
-        applyChatInputStyle(widgetInfo)
+        updateAttachmentPicker(widgetInfo)
+        applyMessageComposerDesign(widgetInfo)
         if (!isMultiThread) {
-            setChatInputVisibility(true)
+            setMessageComposerVisibility(true)
+        }
+    }
+
+    /**
+     * New design resolves light/dark colors on its own based on [InAppChatUiMode], so system force dark
+     * must not be applied on top of it. Legacy design keeps default behavior driven by host app theme.
+     */
+    private fun applyForceDark(widgetInfo: WidgetInfo) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            withBinding { binding ->
+                if (widgetInfo.isUseNewDesign) {
+                    binding.root.isForceDarkAllowed = false
+                    binding.ibLcAppbar.isForceDarkAllowed = false
+                    binding.ibLcChat.isForceDarkAllowed = false
+                    binding.ibLcChatInput.isForceDarkAllowed = false
+                }
+            }
         }
     }
     //endregion
@@ -323,7 +375,7 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
      */
     @JvmOverloads
     fun send(payload: MessagePayload, threadId: String? = null) {
-        withBinding { it.ibLcChat.send(payload, threadId) }
+        sendPayload(payloadBuilder = { payload }, threadId = threadId)
     }
 
     /**
@@ -441,13 +493,11 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
      * You can define widget themes in <a href="https://portal.infobip.com/apps/livechat/widgets">Live chat widget setup page</a> in Infobip Portal, section `Advanced customization`.
      * Please check widget <a href="https://www.infobip.com/docs/live-chat/widget-customization">documentation</a> for more details.
      *
-     * Function allows to change widget theme while chat is shown - in runtime.
-     * If you set widget theme before [InAppChatFragment] is shown the theme will be used once chat is loaded.
-     *
      * Does nothing if [InAppChatFragment] not attached.
      *
      * @param widgetThemeName unique theme name, empty or blank value is ignored
      */
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     fun setWidgetTheme(widgetThemeName: String) {
         withBinding { it.ibLcChat.setWidgetTheme(widgetThemeName) }
     }
@@ -457,8 +507,32 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
      *
      * @return applied theme name of livechat widget
      */
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     fun getWidgetTheme(): String? {
         return _binding?.ibLcChat?.getWidgetTheme() ?: InAppChat.getInstance(requireContext()).widgetTheme
+    }
+
+    /**
+     * Sets the in app chat's UI mode.
+     *
+     * Does nothing if [InAppChatFragment] not attached.
+     *
+     * @param mode UI mode to apply to the in app chat
+     */
+    fun setUiMode(mode: InAppChatUiMode) {
+        withBinding {
+            it.ibLcChat.setUiMode(mode)
+            widgetInfo?.let { info -> updateViews(info) }
+        }
+    }
+
+    /**
+     * Gets the current in app chat UI mode.
+     *
+     * @return applied livechat widget UI mode
+     */
+    fun getUiMode(): InAppChatUiMode {
+        return _binding?.ibLcChat?.getUiMode() ?: InAppChat.getInstance(requireContext()).uiMode
     }
     //endregion
 
@@ -479,6 +553,7 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
     private fun initToolbar(withToolbar: Boolean) {
         withBinding { binding ->
             binding.ibLcAppbar.show(withToolbar)
+            updateChatContentBehavior(binding, withToolbar)
             binding.ibLcAppbar.invalidate()
             if (withToolbar) {
                 binding.ibLcChatToolbar.setNavigationOnClickListener { navigateBack() }
@@ -488,8 +563,23 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
         }
     }
 
+    private fun updateChatContentBehavior(binding: IbFragmentChatBinding, withToolbar: Boolean) {
+        val content = binding.ibLcChatContent
+        (content.layoutParams as? CoordinatorLayout.LayoutParams)?.let { params ->
+            params.behavior = if (withToolbar) AppBarLayout.ScrollingViewBehavior() else null
+            content.layoutParams = params
+        }
+    }
+
     private fun navigateBack() {
-        withBinding { it.ibLcChatInput.hideKeyboard() }
+        withBinding {
+            if (widgetInfo?.isUseNewDesign == true) {
+                it.ibLcChatInputCompose.clearFocus()
+                it.ibLcChatInputCompose.hideKeyboard()
+            } else {
+                it.ibLcChatInput.hideKeyboard()
+            }
+        }
         val view = widgetView
         if (isMultiThread && view != null) {
             when (view) {
@@ -507,8 +597,12 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
     }
 
     private fun applyToolbarStyle(widgetInfo: WidgetInfo) {
-        val style = StyleFactory.create(requireContext(), widgetInfo = widgetInfo).chatToolbarStyle()
-        withBinding { style.apply(it.ibLcChatToolbar) }
+        val style = StyleFactory.create(requireContext(), widgetInfo = widgetInfo, uiMode = _uiMode).chatToolbarStyle()
+        withBinding { binding ->
+            style.apply(binding.ibLcChatToolbar)
+            binding.ibLcChatToolbar.navigationContentDescription = localizationUtils.getString(R.string.ib_chat_back)
+            _uiMode.apply(binding.ibLcAppbar, widgetInfo)
+        }
     }
     //endregion
 
@@ -517,20 +611,20 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
         binding.ibLcChat.eventsListener = object : InAppChatView.EventsListener {
 
             override fun onChatLoadingFinished(result: LivechatWidgetResult<Unit>) {
-                binding.ibLcChatInput.isEnabled = result.isSuccess
+                setMessageComposerEnabled(result.isSuccess)
                 eventsListener?.onChatLoadingFinished(result)
             }
 
             override fun onChatConnectionPaused(result: LivechatWidgetResult<Unit>) {
                 if (result.isSuccess) {
-                    binding.ibLcChatInput.isEnabled = false
+                    setMessageComposerEnabled(false)
                 }
                 eventsListener?.onChatConnectionPaused(result)
             }
 
             override fun onChatConnectionResumed(result: LivechatWidgetResult<Unit>) {
                 if (result.isSuccess) {
-                    binding.ibLcChatInput.isEnabled = true
+                    setMessageComposerEnabled(true)
                 }
                 eventsListener?.onChatConnectionResumed(result)
             }
@@ -571,8 +665,12 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
                 eventsListener?.onChatWidgetThemeChanged(result)
             }
 
+            override fun onChatUiModeChanged(result: LivechatWidgetResult<String?>) {
+                eventsListener?.onChatUiModeChanged(result)
+            }
+
             override fun onChatControlsVisibilityChanged(isVisible: Boolean) {
-                setChatInputVisibility(isVisible)
+                setMessageComposerVisibility(isVisible)
             }
 
             override fun onChatAttachmentPreviewOpened(url: String?, type: String?, caption: String?) {
@@ -599,7 +697,7 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
 
             override fun onChatViewChanged(widgetView: LivechatWidgetView) {
                 this@InAppChatFragment.widgetView = widgetView
-                updateInputVisibilityByMultiThreadView(widgetView)
+                updateMessageComposerVisibilityByMultiThreadView(widgetView)
                 eventsListener?.onChatViewChanged(widgetView)
             }
 
@@ -627,21 +725,120 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
     }
     //endregion
 
-    //region ChatInput
-    private fun initChatInput(withInput: Boolean) {
+    //region MessageComposer
+    private fun initMessageComposer(withInput: Boolean) {
         withBinding {
             if (withInput) {
-                initTextBar()
-                initSendButton()
-                updateAttachmentButton(widgetInfo)
-                setChatInputVisibility(true)
+                initInputViewTextBar()
+                initInputViewSendButton()
+                initMessageComposerDraftSending()
+                updateInputViewAttachmentButton(widgetInfo)
+                widgetInfo?.let { info -> applyMessageComposerDesign(info) }
+                setMessageComposerVisibility(true)
             } else {
-                it.ibLcChatInput.visibility = View.GONE
+                it.ibLcChatInputContainer.visibility = View.GONE
             }
         }
     }
 
-    private fun initTextBar() {
+    private fun setMessageComposerEnabled(enabled: Boolean) {
+        withBinding { it.ibLcChatInput.isEnabled = enabled }
+        messageComposerEnabledFlow.value = enabled
+    }
+
+    /**
+     * Sends draft messages based on [messageComposerTextFlow], shared by both legacy and new design input.
+     */
+    private fun initMessageComposerDraftSending() {
+        if (messageComposerDraftJob?.isActive == true)
+            messageComposerDraftJob?.cancel()
+        messageComposerDraftJob = messageComposerTextFlow
+            .debounce(USER_INPUT_CHECKER_DELAY_MS.toLong().milliseconds)
+            .flowWithLifecycle(viewLifecycleOwner.lifecycle, Lifecycle.State.RESUMED)
+            .flowOn(Dispatchers.Main)
+            .onEach { draft -> sendDraftMessage(draft) }
+            .catch { MobileMessagingLogger.e(TAG, "Draft flow failed.", it) }
+            .launchIn(viewLifecycleOwner.lifecycleScope)
+    }
+
+    private fun sendDraftMessage(draft: String) {
+        if (draft.isBlank()) return
+        withBinding { binding ->
+            runCatching {
+                val trimmedDraft = if (draft.length > LivechatWidgetApi.MESSAGE_MAX_LENGTH)
+                    draft.substring(0, LivechatWidgetApi.MESSAGE_MAX_LENGTH)
+                else
+                    draft
+                binding.ibLcChat.send(MessagePayload.Draft(trimmedDraft))
+            }.onFailure {
+                MobileMessagingLogger.e(TAG, "Failed to send draft message", it)
+            }
+        }
+    }
+
+    /**
+     * Shows legacy [InAppChatInputView] or new design [LcMessageComposer] based on [WidgetInfo.isUseNewDesign].
+     */
+    private fun applyMessageComposerDesign(widgetInfo: WidgetInfo) {
+        if (!withInput)
+            return
+        withBinding { binding ->
+            if (widgetInfo.isUseNewDesign) {
+                binding.ibLcChatInput.hide()
+                binding.ibLcChatInputCompose.show()
+                val colorScheme = _uiMode.newDesignColorScheme(requireContext(), widgetInfo)
+                if (colorScheme != composeInputLastColorScheme) {
+                    setupComposeInput(colorScheme)
+                }
+            } else {
+                clearComposeInputStagedAttachment()
+                binding.ibLcChatInputCompose.hide()
+                binding.ibLcChatInput.show()
+                applyInputViewStyle(widgetInfo)
+                composeInputLastColorScheme = null
+            }
+        }
+    }
+
+    private fun updateMessageComposerVisibilityByMultiThreadView(widgetView: LivechatWidgetView) {
+        if (!withInput)
+            return
+        if (isMultiThread) {
+            when (widgetView) {
+                LivechatWidgetView.THREAD,
+                LivechatWidgetView.SINGLE_MODE_THREAD,
+                    -> setMessageComposerVisibility(true)
+
+                LivechatWidgetView.LOADING,
+                LivechatWidgetView.THREAD_LIST,
+                LivechatWidgetView.CLOSED_THREAD,
+                LivechatWidgetView.LOADING_THREAD,
+                    -> setMessageComposerVisibility(false)
+            }
+        } else {
+            setMessageComposerVisibility(true)
+        }
+    }
+
+    private fun setMessageComposerVisibility(isVisible: Boolean) {
+        withBinding { binding ->
+            if (!withInput)
+                return@withBinding
+            val canShowInMultiThread =
+                isMultiThread && (widgetView == LivechatWidgetView.THREAD || widgetView == LivechatWidgetView.SINGLE_MODE_THREAD)
+            val isNotMultiThread: Boolean = !isMultiThread
+            val isVisibleMultiThreadSafe = isVisible && (canShowInMultiThread || isNotMultiThread)
+            if (binding.ibLcChatInputContainer.isVisible == isVisibleMultiThreadSafe) {
+                return@withBinding
+            } else {
+                binding.ibLcChatInputContainer.show(isVisibleMultiThreadSafe)
+                eventsListener?.onChatControlsVisibilityChanged(isVisibleMultiThreadSafe)
+            }
+        }
+    }
+
+    //region InputView
+    private fun initInputViewTextBar() {
         binding.ibLcChatInput.addInputTextChangeListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
                 // nothing
@@ -652,146 +849,230 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
             }
 
             override fun afterTextChanged(s: Editable) {
-                inputTextFlow.value = s.toString()
+                messageComposerTextFlow.value = s.toString()
             }
         })
         binding.ibLcChatInput.setInputFocusChangeListener { _: View?, hasFocus: Boolean ->
             if (!hasFocus)
                 binding.ibLcChatInput.hideKeyboard()
         }
-        if (sendDraftJob?.isActive == true)
-            sendDraftJob?.cancel()
-        sendDraftJob = inputTextFlow
-            .debounce(USER_INPUT_CHECKER_DELAY_MS.toLong())
-            .flowWithLifecycle(viewLifecycleOwner.lifecycle, Lifecycle.State.RESUMED)
-            .flowOn(Dispatchers.Main)
-            .filter { it.isNotEmpty() }
-            .map { if (it.length > LivechatWidgetApi.MESSAGE_MAX_LENGTH) it.substring(0, LivechatWidgetApi.MESSAGE_MAX_LENGTH) else it }
-            .onEach { draft -> withBinding { it.ibLcChat.send(MessagePayload.Draft(draft)) } }
-            .catch { MobileMessagingLogger.e(TAG, "Failed to send draft message", it) }
-            .launchIn(viewLifecycleOwner.lifecycleScope)
     }
 
-    private fun initSendButton() = with(binding.ibLcChatInput) {
+    private fun initInputViewSendButton() = with(binding.ibLcChatInput) {
         setSendButtonClickListener {
             getInputText()?.let { msg ->
                 if (msg.isNotBlank()) {
-                    binding.ibLcChat.send(MessagePayload.Basic(msg))
+                    sendPayload(
+                        payloadBuilder = { MessagePayload.Basic(msg) },
+                        onSuccess = { clearInputText() },
+                    )
+                } else {
+                    clearInputText()
                 }
-                clearInputText()
             }
         }
     }
 
-    private fun updateAttachmentButton(widgetInfo: WidgetInfo?) {
+    private fun updateInputViewAttachmentButton(widgetInfo: WidgetInfo?) {
         withBinding {
             val attachmentsEnabled = widgetInfo?.attachmentConfig?.isEnabled == true && widgetInfo.attachmentConfig.allowedExtensions.isNotEmpty()
             it.ibLcChatInput.setAttachmentButtonVisibility(if (attachmentsEnabled) View.VISIBLE else View.GONE)
             it.ibLcChatInput.setAttachmentButtonEnabled(attachmentsEnabled)
             if (attachmentsEnabled) {
                 it.ibLcChatInput.setAttachmentButtonClickListener {
-                    showAttachmentActionDialog(widgetInfo?.attachmentConfig?.allowedExtensions.orEmpty())
+                    showAttachmentActionDialog()
                 }
             }
         }
     }
 
-    private fun applyChatInputStyle(widgetInfo: WidgetInfo) {
-        updateAttachmentButton(widgetInfo)
+    private fun applyInputViewStyle(widgetInfo: WidgetInfo) {
+        updateInputViewAttachmentButton(widgetInfo)
         withBinding {
             it.ibLcChatInput.applyWidgetInfoStyle(widgetInfo)
         }
     }
 
-    private fun updateInputVisibilityByMultiThreadView(widgetView: LivechatWidgetView) {
-        if (!withInput)
-            return
-        if (isMultiThread) {
-            when (widgetView) {
-                LivechatWidgetView.THREAD,
-                LivechatWidgetView.SINGLE_MODE_THREAD,
-                    -> setChatInputVisibility(true)
+    //endregion
 
-                LivechatWidgetView.LOADING,
-                LivechatWidgetView.THREAD_LIST,
-                LivechatWidgetView.CLOSED_THREAD,
-                LivechatWidgetView.LOADING_THREAD,
-                    -> setChatInputVisibility(false)
-            }
-        } else {
-            setChatInputVisibility(true)
-        }
-    }
-
-    private fun setChatInputVisibility(isVisible: Boolean) {
+    //region ComposeInput
+    private fun setupComposeInput(colorScheme: LivechatColorScheme) {
         withBinding { binding ->
-            if (!withInput)
-                return@withBinding
-            val canShowInMultiThread =
-                isMultiThread && (widgetView == LivechatWidgetView.THREAD || widgetView == LivechatWidgetView.SINGLE_MODE_THREAD)
-            val isNotMultiThread: Boolean = !isMultiThread
-            val isVisibleMultiThreadSafe = isVisible && (canShowInMultiThread || isNotMultiThread)
-            if (binding.ibLcChatInput.isVisible == isVisibleMultiThreadSafe) {
-                return@withBinding
-            } else {
-                binding.ibLcChatInput.show(isVisibleMultiThreadSafe)
-                eventsListener?.onChatControlsVisibilityChanged(isVisibleMultiThreadSafe)
+            val placeholder = localizationUtils.getString(R.string.ib_chat_message_hint)
+            binding.ibLcChatInputCompose.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            binding.ibLcChatInputCompose.setContent {
+                val text by messageComposerTextFlow.collectAsState()
+                val enabled by messageComposerEnabledFlow.collectAsState()
+                val stagedAttachment by composeInputStagedAttachmentState.collectAsState()
+                LivechatTheme(colorScheme = colorScheme) {
+                    LcMessageComposer(
+                        value = text,
+                        onValueChange = { messageComposerTextFlow.value = it },
+                        onSendClick = { sendComposeInputMessage() },
+                        onAddAttachmentClick = onComposeInputAttachmentClick(),
+                        enabled = enabled,
+                        maxCharCount = LivechatWidgetApi.MESSAGE_MAX_LENGTH,
+                        maxCharCountVisibilityThreshold = InAppChatInputView.CHAT_INPUT_COUNTER_VISIBILITY_THRESHOLD.toInt(),
+                        placeholder = placeholder,
+                        attachment = stagedAttachment?.toComposeInputAttachment(),
+                        onAttachmentRemoveClick = { clearComposeInputStagedAttachment() },
+                    )
+                }
+            }
+            composeInputLastColorScheme = colorScheme
+        }
+    }
+
+    private fun sendPayload(
+        payloadBuilder: () -> MessagePayload,
+        threadId: String? = null,
+        onSuccess: () -> Unit = {},
+    ) {
+        withBinding { binding ->
+            runCatching {
+                binding.ibLcChat.send(payloadBuilder(), threadId)
+            }.onFailure {
+                val message = (it as? InAppChatException)?.code?.let { lcCode ->
+                    localizationUtils.getString(R.string.ib_chat_error_code, lcCode)
+                } ?: localizationUtils.getString(R.string.ib_chat_error)
+                Toast.makeText(
+                    context,
+                    message,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }.onSuccess {
+                onSuccess()
             }
         }
     }
 
-    //region Attachment picker
-    private fun showAttachmentActionDialog(allowedExtensions: Set<String>) {
-        if (allowedExtensions.isEmpty()) {
-            MobileMessagingLogger.w(TAG, "Attachment picker skipped: no allowed attachment extensions are configured in the LiveChat Widget.")
-            return
-        }
-        val specifications: Set<AttachmentSourceSpecification> = InAppChatAttachment.getAvailableSourcesSpecifications(requireContext(), allowedExtensions)
-        if (specifications.isEmpty()) {
-            MobileMessagingLogger.w(TAG, "Attachment picker skipped: no available attachment sources match the allowed extensions configured in the LiveChat Widget.")
-            return
-        }
-
-        val bottomSheetRows = specifications.map { spec ->
-            BottomSheetRow(
-                text = localizationUtils.getString(spec.nameRes),
-                identifier = spec.attachmentSource
+    private fun sendComposeInputMessage() {
+        val message = messageComposerTextFlow.value
+        val stagedAttachment = composeInputStagedAttachmentState.value
+        if (message.isNotBlank()) {
+            sendPayload(
+                payloadBuilder = { MessagePayload.Basic(message) },
+                onSuccess = { messageComposerTextFlow.value = "" },
             )
         }
-
-        val chooser = BottomSheetChooser<AttachmentSource>(context).apply {
-            setRows(bottomSheetRows)
+        if (stagedAttachment != null) {
+            sendPayload(
+                payloadBuilder = { MessagePayload.Basic(null, stagedAttachment.attachment) },
+                onSuccess = {
+                    composeInputStagedAttachmentState.value = null
+                    handleTemporaryAttachmentAfterSend(stagedAttachment.uri, stagedAttachment.source)
+                }
+            )
         }
+    }
 
-        chooser.setOnItemSelectedListener { attachmentSource, bottomSheetDialog ->
-            bottomSheetDialog?.dismiss()
-            getLifecycleRegistry().isEnabled = false
-            when (attachmentSource) {
-                AttachmentSource.Camera -> specifications.firstInstanceOrNull<AttachmentSourceSpecification.Camera>()?.let {
-                    activityResultDelegate.capturePhoto(it.photoFileExtension)
-                }
+    private fun onComposeInputAttachmentClick() : (() -> Unit)? {
+        return if (widgetInfo?.attachmentConfig?.isEnabled == true && attachmentPickerSources.value.isNotEmpty()) {
+            { showAttachmentActionDialog() }
+        } else {
+            MobileMessagingLogger.w(TAG, "Attachment picker skipped: attachments are disabled in the LiveChat Widget.")
+            null
+        }
+    }
 
-                AttachmentSource.VideoRecorder -> specifications.firstInstanceOrNull<AttachmentSourceSpecification.VideoRecorder>()?.let {
-                    activityResultDelegate.recordVideo(it.videoFileExtension)
-                }
-
-                AttachmentSource.VisualMediaPicker -> specifications.firstInstanceOrNull<AttachmentSourceSpecification.VisualMediaPicker>()?.let {
-                    activityResultDelegate.selectMedia(it.type)
-                }
-
-                AttachmentSource.FilePicker -> specifications.firstInstanceOrNull<AttachmentSourceSpecification.FilePicker>()?.let {
-                    activityResultDelegate.selectFile(it.mimeTypes.toTypedArray())
+    private fun stageComposeInputAttachment(attachment: InAppChatAttachment, uri: Uri, source: AttachmentSource) {
+        val replacedAttachment = composeInputStagedAttachmentState.value
+        composeInputStagedAttachmentState.value = ComposeInputStagedAttachment(attachment, uri, source)
+        val context = requireContext()
+        viewLifecycleOwner.lifecycleScope.launch {
+            val thumbnail = withContext(Dispatchers.Default) {
+                attachment.createThumbnail(context)?.let { BitmapPainter(it.asImageBitmap()) }
+            }
+            composeInputStagedAttachmentState.update { current ->
+                if (current != null && current.attachment === attachment) {
+                    current.copy(thumbnail = thumbnail)
+                } else {
+                    current
                 }
             }
         }
-        chooser.createDialog().show()
+        replacedAttachment?.let { clearTemporaryAttachment(it.uri, it.source) }
     }
 
-    private inline fun <reified T : AttachmentSourceSpecification> Set<AttachmentSourceSpecification>.firstInstanceOrNull(): T? {
-        return firstOrNull { it is T } as? T
+    private fun clearComposeInputStagedAttachment() {
+        composeInputStagedAttachmentState.value?.let { clearTemporaryAttachment(it.uri, it.source) }
+        composeInputStagedAttachmentState.value = null
     }
 
-    override fun onAttachmentLauncherResult(uri: Uri, source: AttachmentSource) {
+    private fun ComposeInputStagedAttachment.toComposeInputAttachment() = LcMessageComposerAttachment(
+        type = when {
+            attachment.mimeType?.startsWith(InAppChatAttachment.IMAGE_MIME_TYPE_PREFIX, ignoreCase = true) == true ->
+                LcMessageComposerAttachment.Type.IMAGE
+            attachment.mimeType?.startsWith(InAppChatAttachment.VIDEO_MIME_TYPE_PREFIX, ignoreCase = true) == true ->
+                LcMessageComposerAttachment.Type.VIDEO
+            else -> LcMessageComposerAttachment.Type.OTHER
+        },
+        fileName = attachment.fileName.orEmpty(),
+        thumbnail = thumbnail,
+    )
+
+    //endregion
+
+    //region Attachment picker
+    /**
+     * Keeps the Compose sheet and launchers mounted independently of the selected input design.
+     */
+    private fun initAttachmentPicker() {
+        binding.ibLcAttachmentPicker.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+        binding.ibLcAttachmentPicker.setContent {
+            val visible by attachmentPickerVisible.collectAsState()
+            val sources by attachmentPickerSources.collectAsState()
+            val colors by attachmentPickerColors.collectAsState()
+            InAppChatAttachmentPicker(
+                sources = sources,
+                visible = visible,
+                colorScheme = colors,
+                onDismiss = { attachmentPickerVisible.value = false },
+                onStarted = { getLifecycleRegistry().isEnabled = false },
+                onPicked = { uri, source ->
+                    if (uri != null) onAttachmentLauncherResult(uri, source) else onAttachmentCanceled()
+                },
+                onError = { _, throwable ->
+                    onAttachmentCanceled()
+                    MobileMessagingLogger.e(TAG, "Could not launch attachment picker.", throwable)
+                    Toast.makeText(
+                        context,
+                        LocalizationUtils.getInstance(context).getString(R.string.ib_chat_cant_create_attachment),
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                },
+            )
+        }
+    }
+
+    private fun updateAttachmentPicker(info: WidgetInfo?) {
+        attachmentPickerSources.value = if (info?.attachmentConfig?.isEnabled == true) {
+            resolveAttachmentSources(info.attachmentConfig.allowedExtensions.orEmpty(), requireContext().hasCameraForAttachments())
+        } else {
+            emptyList()
+        }
+        attachmentPickerColors.value = _uiMode.newDesignColorScheme(requireContext(), info)
+        if (attachmentPickerSources.value.isEmpty()) attachmentPickerVisible.value = false
+    }
+
+    private fun showAttachmentActionDialog() {
+        updateAttachmentPicker(widgetInfo)
+        if (attachmentPickerSources.value.isEmpty()) {
+            MobileMessagingLogger.w(TAG, "Attachment picker skipped: no attachment source matches the widget configuration.")
+            return
+        }
+        attachmentPickerVisible.value = true
+    }
+
+    fun onAttachmentCanceled() {
+        getLifecycleRegistry().isEnabled = true
+    }
+
+    fun onAttachmentLauncherResult(uri: Uri, source: AttachmentSource) {
+        if (_binding == null) {
+            clearTemporaryAttachment(uri, source)
+            return
+        }
         getLifecycleRegistry().isEnabled = true
         viewLifecycleOwner.lifecycleScope.launch(Dispatchers.Main) {
             runCatching {
@@ -800,6 +1081,7 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
                 }
             }.onFailure {
                 MobileMessagingLogger.e(TAG, "Failed to create In-app chat attachment", it)
+                clearTemporaryAttachment(uri, source)
                 val messageRes =
                     if ((it as? InAppChatException)?.technicalMessage?.contains("Attachment exceeds maximum allowed size") == true)
                         R.string.ib_chat_allowed_attachment_size_exceeded
@@ -810,16 +1092,34 @@ class InAppChatFragment : Fragment(), InAppChatFragmentActivityResultDelegate.Re
                     localizationUtils.getString(messageRes),
                     Toast.LENGTH_SHORT
                 ).show()
-            }.onSuccess {
-                binding.ibLcChat.send(MessagePayload.Basic(null, it))
-                if (source == AttachmentSource.Camera || source == AttachmentSource.VideoRecorder) {
-                    uri.copyFileToPublicDir(context)
-                    uri.deleteFile(context)
+            }.onSuccess { attachment ->
+                if (widgetInfo?.isUseNewDesign == true && withInput) {
+                    stageComposeInputAttachment(attachment, uri, source)
+                } else {
+                    sendPayload(
+                        payloadBuilder = { MessagePayload.Basic(null, attachment) },
+                        onSuccess = { handleTemporaryAttachmentAfterSend(uri, source) },
+                    )
+                    clearTemporaryAttachment(uri, source)
                 }
             }
         }
     }
+
+    private fun clearTemporaryAttachment(uri: Uri?, source: AttachmentSource?) {
+        if (uri != null && (source == AttachmentSource.Camera || source == AttachmentSource.VideoRecorder)) {
+            uri.deleteFile(this.requireContext())
+        }
+    }
+
+    private fun handleTemporaryAttachmentAfterSend(uri: Uri, source: AttachmentSource) {
+        if (source == AttachmentSource.Camera || source == AttachmentSource.VideoRecorder) {
+            uri.copyFileToPublicDir(this.requireContext())
+            uri.deleteFile(this.requireContext())
+        }
+    }
     //endregion
+
     //endregion
 
     private fun initBackPressHandler() {

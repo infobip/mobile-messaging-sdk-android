@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">لا يمكن إنشاء مرفق من الملف المختار</string>
     <string name="ib_chat_ok">نعم</string>
     <string name="ib_chat_error">حدث خطأ ما</string>
+    <string name="ib_chat_error_title">تعذّر تحميل الدردشة</string>
     <string name="ib_chat_error_code">رمز الخطأ: %1$s.</string>
     <string name="ib_chat_save">يحفظ</string>
     <string name="ib_chat_attachments_take_a_photo">التقط صورة</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">تحديث</string>
     <string name="ib_chat_attachment_pdf_page_desc">صفحة المستند</string>
     <string name="ib_chat_attachment_preview_failed">المعاينة غير متوفرة لهذا المرفق</string>
+    <string name="ib_chat_back">رجوع</string>
 </resources>

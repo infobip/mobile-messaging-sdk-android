@@ -22,6 +22,7 @@ plugins {
     id("maven-publish")
     id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
     id("org.jetbrains.kotlin.android") apply false
+    id("org.jetbrains.kotlin.plugin.compose") version providers.gradleProperty("mm_kotlinVersion").get()
     id("org.sonarqube") version "7.3.1.8318"
     id("jacoco")
     id("com.diffplug.spotless") version "8.0.0" apply false

@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Nije moguće kreirati prilog iz odabrane datoteke</string>
     <string name="ib_chat_ok">Uredu</string>
     <string name="ib_chat_error">Nešto nije u redu</string>
+    <string name="ib_chat_error_title">Nije moguće učitati chat</string>
     <string name="ib_chat_error_code">Kôd greške: %1$s.</string>
     <string name="ib_chat_save">Sačuvaj</string>
     <string name="ib_chat_attachments_take_a_photo">Fotografirajte</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Osvežite</string>
     <string name="ib_chat_attachment_pdf_page_desc">Stranica dokumenta</string>
     <string name="ib_chat_attachment_preview_failed">Pregled nije dostupan za ovaj prilog</string>
+    <string name="ib_chat_back">Nazad</string>
 </resources>

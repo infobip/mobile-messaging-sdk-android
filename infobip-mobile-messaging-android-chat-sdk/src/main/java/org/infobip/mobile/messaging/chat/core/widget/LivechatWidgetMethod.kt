@@ -21,6 +21,7 @@ internal enum class LivechatWidgetMethod {
     sendMessage,
     sendContextualData,
     setTheme,
+    setUiMode,
     setLanguage,
     getThreads,
     getActiveThread,

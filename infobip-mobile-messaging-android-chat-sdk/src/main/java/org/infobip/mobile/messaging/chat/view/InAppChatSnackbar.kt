@@ -99,6 +99,7 @@ object InAppChatSnackbar {
         onSnackbarShown: ((Snackbar) -> Unit)? = null,
         onSnackbarDismissed: (() -> Unit)? = null
     ) {
+
         runCatching {
             Snackbar.make(view, message, Snackbar.LENGTH_INDEFINITE).apply {
                 style.chatSnackbarErrorBackgroundColor?.let { setBackgroundTint(it) }

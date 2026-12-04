@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Неможливо створити вкладення з вибраного файлу</string>
     <string name="ib_chat_ok">в порядку</string>
     <string name="ib_chat_error">Щось пішло не так</string>
+    <string name="ib_chat_error_title">Не вдалося завантажити чат</string>
     <string name="ib_chat_error_code">Код помилки: %1$s.</string>
     <string name="ib_chat_save">зберегти</string>
     <string name="ib_chat_attachments_take_a_photo">Сфотографувати</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Оновити</string>
     <string name="ib_chat_attachment_pdf_page_desc">Сторінка документа</string>
     <string name="ib_chat_attachment_preview_failed">Попередній перегляд недоступний для цього вкладення</string>
+    <string name="ib_chat_back">Назад</string>
 </resources>

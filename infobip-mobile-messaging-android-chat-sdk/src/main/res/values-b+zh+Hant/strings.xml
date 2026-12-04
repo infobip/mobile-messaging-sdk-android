@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">無法從所選文件創建附件</string>
     <string name="ib_chat_ok">好的</string>
     <string name="ib_chat_error">出了點問題</string>
+    <string name="ib_chat_error_title">無法載入聊天</string>
     <string name="ib_chat_error_code">錯誤代碼：%1$s.</string>
     <string name="ib_chat_save">儲存</string>
     <string name="ib_chat_attachments_take_a_photo">拍照</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">重新整理</string>
     <string name="ib_chat_attachment_pdf_page_desc">文件頁面</string>
     <string name="ib_chat_attachment_preview_failed">此附件無法預覽</string>
+    <string name="ib_chat_back">返回</string>
 </resources>

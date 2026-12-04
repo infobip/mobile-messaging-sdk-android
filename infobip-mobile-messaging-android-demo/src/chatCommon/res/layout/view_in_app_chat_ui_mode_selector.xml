@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  view_in_app_chat_ui_mode_selector.xml
+  Mobile Messaging SDK
+
+  Copyright (c) 2016-2026 Infobip Limited
+  Licensed under the Apache License, Version 2.0
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <androidx.appcompat.widget.AppCompatRadioButton
+        android:id="@+id/uiModeLight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/dark_mode_light" />
+
+    <androidx.appcompat.widget.AppCompatRadioButton
+        android:id="@+id/uiModeDark"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/dark_mode_dark" />
+
+    <androidx.appcompat.widget.AppCompatRadioButton
+        android:id="@+id/uiModeAuto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/dark_mode_auto" />
+
+</merge>

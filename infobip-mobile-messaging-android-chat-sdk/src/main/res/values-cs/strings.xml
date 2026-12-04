@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Z vybraného souboru nelze vytvořit přílohu</string>
     <string name="ib_chat_ok">OK</string>
     <string name="ib_chat_error">Něco se pokazilo</string>
+    <string name="ib_chat_error_title">Chat se nepodařilo načíst</string>
     <string name="ib_chat_error_code">Kód chyby: %1$s.</string>
     <string name="ib_chat_save">Uložit</string>
     <string name="ib_chat_attachments_take_a_photo">Pořídit fotografii</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Obnovit</string>
     <string name="ib_chat_attachment_pdf_page_desc">Stránka dokumentu</string>
     <string name="ib_chat_attachment_preview_failed">Náhled není pro tuto přílohu k dispozici</string>
+    <string name="ib_chat_back">Zpět</string>
 </resources>

@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Kan geen bijlage maken van geselecteerd bestand</string>
     <string name="ib_chat_ok">OK</string>
     <string name="ib_chat_error">Er is iets misgegaan</string>
+    <string name="ib_chat_error_title">De chat kon niet worden geladen</string>
     <string name="ib_chat_error_code">Foutcode: %1$s.</string>
     <string name="ib_chat_save">Redden</string>
     <string name="ib_chat_attachments_take_a_photo">Maak een foto</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Vernieuwen</string>
     <string name="ib_chat_attachment_pdf_page_desc">Documentpagina</string>
     <string name="ib_chat_attachment_preview_failed">Voorbeeld is niet beschikbaar voor deze bijlage</string>
+    <string name="ib_chat_back">Terug</string>
 </resources>

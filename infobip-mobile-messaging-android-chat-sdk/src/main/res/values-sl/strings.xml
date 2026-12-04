@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Iz izbrane datoteke ni mogoče ustvariti priloge</string>
     <string name="ib_chat_ok">V redu</string>
     <string name="ib_chat_error">Nekaj ​​je šlo narobe</string>
+    <string name="ib_chat_error_title">Klepeta ni bilo mogoče naložiti</string>
     <string name="ib_chat_error_code">Koda napake: %1$s.</string>
     <string name="ib_chat_save">Shrani</string>
     <string name="ib_chat_attachments_take_a_photo">Posnemite fotografijo</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Osveži</string>
     <string name="ib_chat_attachment_pdf_page_desc">Stran dokumenta</string>
     <string name="ib_chat_attachment_preview_failed">Predogled za to prilogo ni na voljo</string>
+    <string name="ib_chat_back">Nazaj</string>
 </resources>

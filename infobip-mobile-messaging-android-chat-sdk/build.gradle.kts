@@ -17,6 +17,8 @@ val mmMockitoCoreVersion = providers.gradleProperty("mm_mockitoCoreVersion").get
 val mmMultidexVersion = providers.gradleProperty("mm_multidexVersion").get()
 val mmCoroutinesVersion = providers.gradleProperty("mm_coroutinesVersion").get()
 val mmAndroidTestRunnerVersion = providers.gradleProperty("mm_androidTestRunnerVersion").get()
+val mmComposeBomVersion = providers.gradleProperty("mm_composeBomVersion").get()
+val mmLivechatUiAndroidVersion = providers.gradleProperty("mm_livechatUiAndroidVersion").get()
 
 buildscript {
     val mmGradlePluginVersion = project.providers.gradleProperty("mm_gradlePluginVersion").get()
@@ -36,6 +38,7 @@ plugins {
     id("com.android.library")
     id("maven-publish")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 extensions.configure<LibraryExtension> {
@@ -62,6 +65,7 @@ extensions.configure<LibraryExtension> {
     buildFeatures {
         viewBinding = true
         buildConfig = true
+        compose = true
     }
 
     buildTypes {
@@ -103,6 +107,14 @@ dependencies {
     implementation(project(":infobip-mobile-messaging-android-sdk"))
     implementation(project(":infobip-mobile-messaging-api-java"))
     api(project(":infobip-mobile-messaging-android-resources"))
+    implementation("com.infobip:infobip-mobile-livechat-ui-android:$mmLivechatUiAndroidVersion")
+
+    implementation(platform("androidx.compose:compose-bom:$mmComposeBomVersion"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.runtime:runtime")
+    debugImplementation("androidx.compose.ui:ui-tooling")
 
     implementation("org.jetbrains.kotlin:kotlin-stdlib:$mmKotlinVersion")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:$mmCoroutinesVersion")
@@ -111,6 +123,7 @@ dependencies {
     implementation("androidx.core:core-ktx:$mmCoreKtxVersion")
     implementation("androidx.constraintlayout:constraintlayout:$mmConstraintLayoutVersion")
     implementation("androidx.appcompat:appcompat:$mmAppCompatVersion")
+    implementation("androidx.activity:activity-compose:$mmActivityVersion")
     implementation("androidx.activity:activity-ktx:$mmActivityVersion")
     implementation("androidx.recyclerview:recyclerview:$mmRecyclerViewVersion")
     implementation("androidx.exifinterface:exifinterface:1.4.1")
@@ -121,6 +134,9 @@ dependencies {
     testImplementation("io.mockk:mockk:1.13.9")
     testImplementation("org.assertj:assertj-core:3.26.0")
 
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    androidTestImplementation(platform("androidx.compose:compose-bom:$mmComposeBomVersion"))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     androidTestImplementation("androidx.test:runner:$mmAndroidTestRunnerVersion")
     androidTestImplementation("androidx.test.ext:junit:$mmAndroidJunitVersion")
     androidTestImplementation("junit:junit:$mmJunitVersion")

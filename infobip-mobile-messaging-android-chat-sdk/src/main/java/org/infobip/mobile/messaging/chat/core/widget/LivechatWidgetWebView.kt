@@ -15,6 +15,7 @@ import android.webkit.WebSettings.LOAD_NO_CACHE
 import android.webkit.WebView
 import kotlinx.coroutines.CoroutineScope
 import org.infobip.mobile.messaging.chat.R
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger
 
 
@@ -82,6 +83,7 @@ internal class LivechatWidgetWebView @JvmOverloads constructor(
         jwt: String? = null,
         domain: String? = null,
         widgetTheme: String? = null,
+        uiMode: InAppChatUiMode? = null,
         language: String? = null
     ) {
         val builder = Uri.Builder()
@@ -93,6 +95,10 @@ internal class LivechatWidgetWebView @JvmOverloads constructor(
 
         if (widgetTheme?.isNotBlank() == true) {
             builder.appendQueryParameter("widgetTheme", widgetTheme)
+        }
+
+        if (uiMode != null) {
+            builder.appendQueryParameter("uiMode", uiMode.name.lowercase())
         }
 
         if (language?.isNotBlank() == true) {

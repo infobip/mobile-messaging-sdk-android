@@ -71,6 +71,8 @@ import org.infobip.mobile.messaging.chat.utils.setProgressTint
 import org.infobip.mobile.messaging.chat.utils.show
 import org.infobip.mobile.messaging.chat.utils.toColorStateList
 import org.infobip.mobile.messaging.chat.view.styles.InAppChatStyle
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
+import org.infobip.mobile.messaging.chat.view.styles.LEGACY_DESIGN_DEPRECATION_MESSAGE
 import org.infobip.mobile.messaging.chat.view.styles.factory.StyleFactory
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger
 import org.infobip.mobile.messaging.mobileapi.InternalSdkError
@@ -106,15 +108,15 @@ class InAppChatView @JvmOverloads constructor(
         private const val TAG = "InAppChatView"
     }
 
+    private val propertyHelper = PropertyHelper(context)
+    private val inAppChat = InAppChat.getInstance(context)
     private val connectivityManager: ConnectivityManager by lazy { context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager }
     private val binding = inflateWithProcessLockHandling()
-    private var style = StyleFactory.create(context, attributes).chatStyle()
+    private var style = StyleFactory.create(context, _uiMode,attributes, prepareWidgetInfo()).chatStyle()
     private val mmCore: MobileMessagingCore by lazy { MobileMessagingCore.getInstance(context) }
-    private val inAppChat by lazy { InAppChat.getInstance(context) }
     private val lcRegIdChecker by lazy { LivechatRegistrationChecker(context) }
     private var inAppChatBroadcaster: InAppChatBroadcaster = InAppChatBroadcasterImpl(context)
     private val localizationUtils = LocalizationUtils.getInstance(context)
-    private val propertyHelper = PropertyHelper(context)
     private var widgetInfo: WidgetInfo? = null
     private var lastControlsVisibility: Boolean? = null
     private var lifecycle: Lifecycle? = null
@@ -137,6 +139,8 @@ class InAppChatView @JvmOverloads constructor(
     private val isWidgetLoadingInProgress: Boolean
         get() = binding.ibLcSpinner.isVisible
     private var errorSnackbar: Snackbar? = null
+    private val _uiMode: InAppChatUiMode
+        get() = getUiMode()
 
     /**
      * [InAppChatView] event listener allows you to listen to livechat widget events.
@@ -199,7 +203,7 @@ class InAppChatView @JvmOverloads constructor(
     var loadingTimeoutMillis: Long by livechatWidgetApi::loadingTimeoutMillis
 
     init {
-        applyStyle(style)
+        applyStyle(style, _uiMode)
     }
 
     //region Public
@@ -374,8 +378,9 @@ class InAppChatView @JvmOverloads constructor(
      *
      * @param widgetThemeName unique theme name, empty or blank value is ignored
      */
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     fun setWidgetTheme(widgetThemeName: String) {
-        SessionStorage.widgetTheme = widgetThemeName
+        inAppChat.widgetTheme = widgetThemeName
         if (widgetThemeName.isNotBlank() && isWidgetLoaded) {
             livechatWidgetApi.setTheme(widgetThemeName)
         }
@@ -386,8 +391,34 @@ class InAppChatView @JvmOverloads constructor(
      *
      * @return applied theme name of livechat widget
      */
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     fun getWidgetTheme(): String? {
         return inAppChat.widgetTheme
+    }
+
+    /**
+     * Sets the in app chat's UI mode.
+     *
+     * Function allows to change widget UI mode while chat is shown - in runtime.
+     * If you set widget UI mode before chat is initialized by [InAppChatView.init] the UI mode will be used once chat is loaded.
+     *
+     * @param mode UI mode to be applied to the livechat widget
+     */
+    fun setUiMode(mode: InAppChatUiMode) {
+        inAppChat.uiMode = mode
+        if (isWidgetLoaded) {
+            livechatWidgetApi.setUiMode(mode)
+        }
+        widgetInfo?.let { updateStyle(it, mode) }
+    }
+
+    /**
+     * Gets the current in app chat UI mode.
+     *
+     * @return applied livechat widget UI mode
+     */
+    fun getUiMode(): InAppChatUiMode {
+        return inAppChat.uiMode
     }
 
     override fun setForceDarkAllowed(allow: Boolean) {
@@ -545,6 +576,13 @@ class InAppChatView @JvmOverloads constructor(
             eventsListener?.onChatWidgetThemeChanged(result)
             if (eventsListener == null && result.isError) {
                 MobileMessagingLogger.e(TAG, "Chat could not set widget theme:", result.errorOrNull())
+            }
+        }
+
+        override fun onUiModeChanged(result: LivechatWidgetResult<String?>) {
+            eventsListener?.onChatUiModeChanged(result)
+            if (eventsListener == null && result.isError) {
+                MobileMessagingLogger.e(TAG, "Chat could not set UI mode:", result.errorOrNull())
             }
         }
 
@@ -745,19 +783,23 @@ class InAppChatView @JvmOverloads constructor(
     }
 
     @Suppress("DEPRECATION")
-    private fun applyStyle(style: InAppChatStyle) = with(binding) {
+    private fun applyStyle(style: InAppChatStyle, uiMode: InAppChatUiMode) = with(binding) {
         root.setBackgroundColor(style.backgroundColor)
         ibLcWebView.setBackgroundColor(style.backgroundColor)
         ibLcSpinner.setProgressTint(style.progressBarColor.toColorStateList())
-        ibLcErrorView.applyStyle(style)
+        ibLcErrorView.applyStyle(style, widgetInfo, uiMode)
+    }
+
+    private fun updateStyle(widgetInfo: WidgetInfo, uiMode: InAppChatUiMode) {
+        style = StyleFactory.create(context, uiMode,attributes, widgetInfo).chatStyle()
+        applyStyle(style, uiMode)
     }
 
     private fun updateWidgetInfo() {
         MobileMessagingLogger.d(TAG, "Update widget info")
         widgetInfo = prepareWidgetInfo()
         widgetInfo?.let {
-            style = StyleFactory.create(context, attributes, widgetInfo).chatStyle()
-            applyStyle(style)
+            updateStyle(it, _uiMode)
             eventsListener?.onChatWidgetInfoUpdated(it)
         }
     }
@@ -781,6 +823,9 @@ class InAppChatView @JvmOverloads constructor(
         return widgetId?.let {
             val widgetTitle = propertyHelper.findString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_TITLE)
             val widgetPrimaryColor = propertyHelper.findString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_PRIMARY_COLOR)
+            val widgetLightPrimaryColor = propertyHelper.findString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_LIGHT_PRIMARY_COLOR)
+            val widgetDarkPrimaryColor = propertyHelper.findString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_DARK_PRIMARY_COLOR)
+            val widgetDefaultUiMode = propertyHelper.findString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_DEFAULT_UI_MODE)
             val widgetBackgroundColor = propertyHelper.findString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_BACKGROUND_COLOR)
             val widgetPrimaryTextColor = propertyHelper.findString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_PRIMARY_TEXT_COLOR)
             val widgetMultiThread = propertyHelper.findBoolean(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_MULTITHREAD)
@@ -795,6 +840,9 @@ class InAppChatView @JvmOverloads constructor(
                 it,
                 widgetTitle,
                 widgetPrimaryColor,
+                widgetLightPrimaryColor,
+                widgetDarkPrimaryColor,
+                widgetDefaultUiMode,
                 widgetBackgroundColor,
                 widgetPrimaryTextColor,
                 widgetMultiThread,

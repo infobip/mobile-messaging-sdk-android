@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">สร้างไฟล์แนบจากไฟล์ที่เลือกไม่ได้</string>
     <string name="ib_chat_ok">ตกลง</string>
     <string name="ib_chat_error">มีข้อผิดพลาดเกิดขึ้น</string>
+    <string name="ib_chat_error_title">ไม่สามารถโหลดแชทได้</string>
     <string name="ib_chat_error_code">รหัสข้อผิดพลาด: %1$s.</string>
     <string name="ib_chat_save">บันทึก</string>
     <string name="ib_chat_attachments_take_a_photo">ถ่ายรูป</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">รีเฟรช</string>
     <string name="ib_chat_attachment_pdf_page_desc">หน้าเอกสาร</string>
     <string name="ib_chat_attachment_preview_failed">ไม่สามารถดูตัวอย่างไฟล์แนบนี้ได้</string>
+    <string name="ib_chat_back">ย้อนกลับ</string>
 </resources>

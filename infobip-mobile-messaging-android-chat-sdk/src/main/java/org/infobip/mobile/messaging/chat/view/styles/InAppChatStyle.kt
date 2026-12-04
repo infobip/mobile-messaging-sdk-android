@@ -83,6 +83,7 @@ import org.infobip.mobile.messaging.chat.utils.takeIfDefined
  * @see Builder for programmatic customization
  * @see Defaults for default values
  */
+@Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
 data class InAppChatStyle @JvmOverloads constructor(
     @field:ColorInt val backgroundColor: Int = Defaults.backgroundColor,
     @field:ColorInt val progressBarColor: Int = Defaults.progressBarColor,
@@ -132,7 +133,7 @@ data class InAppChatStyle @JvmOverloads constructor(
         @ColorInt val networkConnectionErrorTextColor: Int = Color.WHITE
         @ColorInt val networkConnectionErrorBackgroundColor: Int = "#CF182E".toColorInt()
         @ColorInt val networkConnectionErrorIconTint: Int = Color.WHITE
-        @StringRes val errorTitleTextRes: Int = R.string.ib_chat_error
+        @StringRes val errorTitleTextRes: Int = R.string.ib_chat_error_title
         @ColorInt val errorTitleTextColor: Int = Color.BLACK
         @StringRes val errorDescriptionTextRes: Int = R.string.ib_chat_error_description
         @ColorInt val errorDescriptionTextColor: Int = "#808080".toColorInt()
@@ -450,6 +451,7 @@ data class InAppChatStyle @JvmOverloads constructor(
                     networkConnectionErrorIcon = context.getDrawableCompat(networkConnectionErrorIcon),
                     networkConnectionErrorIconTint = networkConnectionErrorIconTint,
                     chatSnackbarErrorTextColor = chatSnackbarErrorTextColor,
+                    chatSnackbarErrorTextAppearance = chatSnackbarErrorTextAppearance,
                     chatSnackbarErrorBackgroundColor = chatSnackbarErrorBackgroundColor,
                     chatSnackbarErrorIcon = chatSnackbarErrorIcon?.let { context.getDrawableCompat(it) },
                     chatSnackbarErrorIconTint = chatSnackbarErrorIconTint,

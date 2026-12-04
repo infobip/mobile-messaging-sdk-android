@@ -74,6 +74,7 @@ import org.infobip.mobile.messaging.chat.utils.takeIfDefined
  * @see Builder for programmatic customization
  * @see Defaults for default values
  */
+@Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
 data class InAppChatInputViewStyle @JvmOverloads constructor(
     @field:StyleRes val textAppearance: Int? = Defaults.textAppearance,
     @field:ColorInt val textColor: Int = Defaults.textColor,

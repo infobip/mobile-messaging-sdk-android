@@ -36,6 +36,7 @@ import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetView;
 import org.infobip.mobile.messaging.chat.models.MessagePayload;
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger;
 import org.infobip.mobile.messaging.util.StringUtils;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
 import java.util.List;
@@ -243,6 +244,11 @@ public class LivechatWidgetApiFragment extends Fragment {
             @Override
             public void onRawMessageReceived(@Nullable String message) {
                 addLog("onRawMessageReceived: ", message);
+            }
+
+            @Override
+            public void onUiModeChanged(@NotNull LivechatWidgetResult<String> result) {
+                addLog("onUiModeChanged result: ", result.toString());
             }
         });
     }

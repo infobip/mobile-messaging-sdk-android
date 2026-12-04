@@ -9,19 +9,15 @@ package org.infobip.mobile.messaging.chat.attachments
 
 import android.content.ContentResolver
 import android.content.Context
-import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
-import android.hardware.camera2.CameraManager
 import android.net.Uri
 import android.util.Base64
 import android.webkit.MimeTypeMap
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.graphics.scale
 import androidx.exifinterface.media.ExifInterface
 import org.infobip.mobile.messaging.chat.core.InAppChatException
-import org.infobip.mobile.messaging.chat.models.AttachmentSourceSpecification
 import org.infobip.mobile.messaging.chat.utils.fileName
 import org.infobip.mobile.messaging.chat.utils.mimeType
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger
@@ -51,7 +47,6 @@ data class InAppChatAttachment(
 
         /**
          * Creates [InAppChatAttachment] from given [Uri].
-         *
          * @param context Context to access the content resolver.
          * @param uri Uri of the attachment.
          * @param maxBytesSize Maximum allowed size in bytes for the attachment. If the attachment exceeds this size, an [InAppChatException] is thrown.
@@ -71,17 +66,20 @@ data class InAppChatAttachment(
             val contentResolver: ContentResolver? = context.contentResolver
             if (contentResolver != null) {
                 val inputStream = contentResolver.openInputStream(uri)
-                val data: ByteArray?
-                if (AttachmentSourceSpecification.Camera.allowedFileExtension.any { mimeType.equals(it, ignoreCase = true) }) {
-                    val bitmap: Bitmap = BitmapFactory.decodeStream(inputStream) ?: throw InAppChatException.AttachmentCreationFailed("Failed to decode bitmap.")
-                    val scaledBitmap = scaleCompressAndRotateBitmap(context, uri, bitmap, maxBytesSize)
-                    data = (scaledBitmap ?: bitmap).toByteArray()
-                    bitmap.recycle()
-                    scaledBitmap?.recycle()
-                } else {
-                    data = inputStream?.use { it.readBytes() }
+                val data = inputStream?.use { input ->
+                    val format = bitmapCompressionFormat(mimeType)
+                    if (format != null) {
+                        val bitmap = BitmapFactory.decodeStream(input)
+                            ?: throw InAppChatException.AttachmentCreationFailed("Failed to decode bitmap.")
+                        try {
+                            scaleCompressAndRotateImage(context, uri, bitmap, format, maxBytesSize)
+                        } finally {
+                            bitmap.recycle()
+                        }
+                    } else {
+                        input.readBytes()
+                    }
                 }
-
 
                 if (data == null)
                     throw InAppChatException.AttachmentCreationFailed("Attachment data is null.")
@@ -132,62 +130,66 @@ data class InAppChatAttachment(
         }
 
         internal fun generateCaptureFileName(extension: String): String {
-            val timestamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault()).format(Date(System.currentTimeMillis()))
+            val timestamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss.SSS", Locale.getDefault()).format(Date(System.currentTimeMillis()))
             return "${CAMERA_CAPTURE_PREFIX}_$timestamp.${extension}"
         }
         //endregion
 
         //region bitmap scaling and compression
-        private fun Bitmap.toByteArray(): ByteArray {
-            val byteArrayOutputStream = ByteArrayOutputStream()
-            compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
-            return byteArrayOutputStream.toByteArray()
+        @Suppress("DEPRECATION") // The legacy WebP encoder also supports the SDK's API 21 minimum.
+        private fun bitmapCompressionFormat(mimeType: String): Bitmap.CompressFormat? = when (mimeType.lowercase(Locale.ROOT)) {
+            "image/jpeg" -> Bitmap.CompressFormat.JPEG
+            "image/png" -> Bitmap.CompressFormat.PNG
+            "image/webp" -> Bitmap.CompressFormat.WEBP
+            else -> null
         }
 
-        private fun scaleCompressAndRotateBitmap(
+        private fun Bitmap.toByteArray(format: Bitmap.CompressFormat, quality: Int): ByteArray {
+            return ByteArrayOutputStream().use { output ->
+                if (!compress(format, quality, output)) {
+                    throw InAppChatException.AttachmentCreationFailed("Failed to compress bitmap.")
+                }
+                output.toByteArray()
+            }
+        }
+
+        private fun scaleCompressAndRotateImage(
             context: Context,
             uri: Uri,
             originalBitmap: Bitmap,
+            format: Bitmap.CompressFormat,
             targetSizeInBytes: Int,
-        ): Bitmap? {
-            return runCatching {
-                val cr = context.applicationContext.contentResolver
-                if (cr == null) {
-                    MobileMessagingLogger.e(TAG, "Failed to get content resolver")
-                    return null
+        ): ByteArray {
+            var scaledBitmap = originalBitmap
+            try {
+                scaledBitmap = when (getImageOrientation(context, uri)) {
+                    ExifInterface.ORIENTATION_ROTATE_90 -> rotateImage(originalBitmap, 90f)
+                    ExifInterface.ORIENTATION_ROTATE_180 -> rotateImage(originalBitmap, 180f)
+                    ExifInterface.ORIENTATION_ROTATE_270 -> rotateImage(originalBitmap, 270f)
+                    else -> originalBitmap
                 }
-                var scaledBitmap = originalBitmap
-                var quality = 100
-                val byteArrayOutputStream = ByteArrayOutputStream()
-                do {
-                    byteArrayOutputStream.reset()
-                    scaledBitmap.compress(Bitmap.CompressFormat.JPEG, quality, byteArrayOutputStream)
-
-                    if (byteArrayOutputStream.size() <= targetSizeInBytes) {
-                        break
+                while (true) {
+                    var quality = 100
+                    var data = scaledBitmap.toByteArray(format, quality)
+                    // PNG is lossless and ignores quality, so only resizing can reduce its size.
+                    while (format != Bitmap.CompressFormat.PNG && data.size > targetSizeInBytes && quality > 10) {
+                        quality -= 10
+                        data = scaledBitmap.toByteArray(format, quality)
                     }
-                    quality -= 10
-                    if (quality <= 0) {
-                        break
+                    if (data.size <= targetSizeInBytes || (scaledBitmap.width == 1 && scaledBitmap.height == 1)) {
+                        return data
                     }
-                } while (byteArrayOutputStream.size() > targetSizeInBytes)
 
-                if (byteArrayOutputStream.size() > targetSizeInBytes) {
-                    scaledBitmap = originalBitmap.scale(800, 800)
-                    return scaleCompressAndRotateBitmap(context, uri, scaledBitmap, targetSizeInBytes)
+                    val resized = scaledBitmap.scale(
+                        (scaledBitmap.width / 2).coerceAtLeast(1),
+                        (scaledBitmap.height / 2).coerceAtLeast(1),
+                    )
+                    if (scaledBitmap !== originalBitmap) scaledBitmap.recycle()
+                    scaledBitmap = resized
                 }
-
-                val resultBitmap: Bitmap = BitmapFactory.decodeByteArray(byteArrayOutputStream.toByteArray(), 0, byteArrayOutputStream.size())
-                val orientation = getImageOrientation(context, uri)
-                return when (orientation) {
-                    ExifInterface.ORIENTATION_ROTATE_90 -> rotateImage(resultBitmap, 90f)
-                    ExifInterface.ORIENTATION_ROTATE_180 -> rotateImage(resultBitmap, 180f)
-                    ExifInterface.ORIENTATION_ROTATE_270 -> rotateImage(resultBitmap, 270f)
-                    else -> resultBitmap
-                }
-            }.onFailure {
-                MobileMessagingLogger.e(TAG, "Failed to scale and compress bitmap", it)
-            }.getOrNull()
+            } finally {
+                if (scaledBitmap !== originalBitmap) scaledBitmap.recycle()
+            }
         }
 
         private fun getImageOrientation(
@@ -199,11 +201,13 @@ data class InAppChatAttachment(
                 MobileMessagingLogger.e(TAG, "Failed to get content resolver")
                 return null
             }
-            val ei = runCatching {
-                cr.openInputStream(uri)?.let { ExifInterface(it) }
-                    ?: uri.path?.let { ExifInterface(it) }
+            return runCatching {
+                cr.openInputStream(uri)?.use { input ->
+                    ExifInterface(input).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_UNDEFINED)
+                } ?: uri.path?.let {
+                    ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_UNDEFINED)
+                }
             }.getOrNull()
-            return ei?.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_UNDEFINED)
         }
 
         private fun rotateImage(bitmap: Bitmap, degrees: Float): Bitmap {
@@ -212,58 +216,6 @@ data class InAppChatAttachment(
             return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
         }
         //endregion
-
-        /**
-         * Returns available attachment source specifications based on allowed livechat widget file extensions.
-         */
-        internal fun getAvailableSourcesSpecifications(context: Context, allowedExtensions: Set<String>): Set<AttachmentSourceSpecification> {
-            if (allowedExtensions.isEmpty()) {
-                return emptySet()
-            }
-
-            val specifications = mutableSetOf<AttachmentSourceSpecification>()
-
-            val hasCameraFeature = context.hasCameraFeature()
-            //Camera
-            val availablePhotoFileExtensions: Set<String> = AttachmentSourceSpecification.Camera.allowedFileExtension.intersect(allowedExtensions)
-            if (hasCameraFeature && availablePhotoFileExtensions.isNotEmpty()) {
-                specifications.add(AttachmentSourceSpecification.Camera(availablePhotoFileExtensions.first()))
-            }
-            //VideoRecorder
-            val availableVideoFileExtensions: Set<String> = AttachmentSourceSpecification.VideoRecorder.allowedFileExtension.intersect(allowedExtensions)
-            if (hasCameraFeature && availableVideoFileExtensions.isNotEmpty()) {
-                specifications.add(AttachmentSourceSpecification.VideoRecorder(availableVideoFileExtensions.first()))
-            }
-            //FilePicker
-            val mimeTypeMap = MimeTypeMap.getSingleton()
-            val allowedMimeTypes = allowedExtensions.mapNotNull { mimeTypeMap.getMimeTypeFromExtension(it) }.toSet()
-            if (allowedMimeTypes.isNotEmpty()) {
-                specifications.add(AttachmentSourceSpecification.FilePicker(allowedMimeTypes))
-            }
-            //VisualMediaPicker
-            val imagesAllowed = allowedMimeTypes.any { it.startsWith(IMAGE_MIME_TYPE_PREFIX) }
-            val videosAllowed = allowedMimeTypes.any { it.startsWith(VIDEO_MIME_TYPE_PREFIX) }
-            val visualMediaPickerType = when {
-                imagesAllowed && videosAllowed -> ActivityResultContracts.PickVisualMedia.ImageAndVideo
-                imagesAllowed -> ActivityResultContracts.PickVisualMedia.ImageOnly
-                videosAllowed -> ActivityResultContracts.PickVisualMedia.VideoOnly
-                else -> null
-            }
-            if (visualMediaPickerType != null) {
-                specifications.add(AttachmentSourceSpecification.VisualMediaPicker(visualMediaPickerType))
-            }
-            return specifications
-        }
-
-        private fun Context.hasCameraFeature(): Boolean {
-            return runCatching {
-                val hasCameraFeature = packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
-                val cameraManager = getSystemService(Context.CAMERA_SERVICE) as CameraManager
-                hasCameraFeature && cameraManager.cameraIdList.isNotEmpty()
-            }
-                .onFailure { MobileMessagingLogger.e(TAG, "Failed to check camera feature", it) }
-                .getOrElse { false }
-        }
 
     }
 

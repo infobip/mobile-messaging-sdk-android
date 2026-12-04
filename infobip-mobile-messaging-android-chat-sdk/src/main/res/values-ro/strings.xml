@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Nu se poate crea atașament din fișierul selectat</string>
     <string name="ib_chat_ok">Bine</string>
     <string name="ib_chat_error">A apărut o eroare</string>
+    <string name="ib_chat_error_title">Chatul nu a putut fi încărcat</string>
     <string name="ib_chat_error_code">Cod de eroare: %1$s.</string>
     <string name="ib_chat_save">Salvați</string>
     <string name="ib_chat_attachments_take_a_photo">Faceți o fotografie</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Reîmprospătare</string>
     <string name="ib_chat_attachment_pdf_page_desc">Pagina documentului</string>
     <string name="ib_chat_attachment_preview_failed">Previzualizarea nu este disponibilă pentru acest atașament</string>
+    <string name="ib_chat_back">Înapoi</string>
 </resources>

@@ -16,6 +16,7 @@ import org.infobip.mobile.messaging.chat.core.MultithreadStrategy;
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetApi;
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetLanguage;
 import org.infobip.mobile.messaging.chat.view.styles.InAppChatTheme;
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -161,14 +162,20 @@ public abstract class InAppChat {
      * It allows to customise native views of In-app chat.
      *
      * @param theme data object holding all style attributes
+     * @deprecated Legacy design API is deprecated. Migrate to the
+     * <a href="https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design">new design</a>.
      */
+    @Deprecated
     public abstract void setTheme(@Nullable InAppChatTheme theme);
 
     /**
      * Get current theme. Theme is alternative to `IB_AppTheme.Chat` defined in xml.
      *
      * @return theme data object holding all style attributes
+     * @deprecated Legacy design API is deprecated. Migrate to the
+     * <a href="https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design">new design</a>.
      */
+    @Deprecated
     @Nullable
     public abstract InAppChatTheme getTheme();
 
@@ -180,16 +187,39 @@ public abstract class InAppChat {
      * <p>You must set widget theme before chat is shown. Function does not change theme once chat is already presented - in runtime.</p>
      *
      * @param widgetThemeName unique theme name, empty or blank value is ignored
+     * @deprecated Legacy design API is deprecated. Migrate to the
+     * <a href="https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design">new design</a>.
      */
+    @Deprecated
     public abstract void setWidgetTheme(@Nullable String widgetThemeName);
 
     /**
      * Get current livechat widget theme.
      *
      * @return applied theme name of livechat widget
+     * @deprecated Legacy design API is deprecated. Migrate to the
+     * <a href="https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design">new design</a>.
      */
+    @Deprecated
     @Nullable
     public abstract String getWidgetTheme();
+
+    /**
+     * Sets the in app chat's UI mode.
+     *
+     * <p>You must set the UI mode before chat is shown. This function does not change the UI mode once chat is already presented.</p>
+     *
+     * @param mode UI mode to be applied to the livechat widget
+     */
+    public abstract void setUiMode(@NonNull InAppChatUiMode mode);
+
+    /**
+     * Gets the current in app chat UI mode.
+     *
+     * @return applied livechat widget UI mode
+     */
+    @NonNull
+    public abstract InAppChatUiMode getUiMode();
 
     /**
      * Set the domain of the livechat widget.

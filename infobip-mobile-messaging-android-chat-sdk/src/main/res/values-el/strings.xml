@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Δεν είναι δυνατή η δημιουργία συνημμένου από το επιλεγμένο αρχείο</string>
     <string name="ib_chat_ok">Εντάξει</string>
     <string name="ib_chat_error">Κάτι πήγε στραβά</string>
+    <string name="ib_chat_error_title">Δεν ήταν δυνατή η φόρτωση της συνομιλίας</string>
     <string name="ib_chat_error_code">Κωδικός σφάλματος: %1$s.</string>
     <string name="ib_chat_save">Αποθηκεύσετε</string>
     <string name="ib_chat_attachments_take_a_photo">Τραβήξτε μια φωτογραφία</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Ανανέωση</string>
     <string name="ib_chat_attachment_pdf_page_desc">Σελίδα εγγράφου</string>
     <string name="ib_chat_attachment_preview_failed">Η προεπισκόπηση δεν είναι διαθέσιμη για αυτό το συνημμένο</string>
+    <string name="ib_chat_back">Πίσω</string>
 </resources>

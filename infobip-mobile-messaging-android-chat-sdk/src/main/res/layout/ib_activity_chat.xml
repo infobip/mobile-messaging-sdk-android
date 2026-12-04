@@ -15,9 +15,20 @@
     tools:context="org.infobip.mobile.messaging.chat.view.InAppChatActivity"
     >
 
+    <!-- Height is set from window insets. Force dark is disabled so the status bar color is not darkened. -->
+    <View
+        android:id="@+id/ib_lc_status_bar_background"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_alignParentTop="true"
+        android:forceDarkAllowed="false"
+        tools:targetApi="q"
+        />
+
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/ib_in_app_chat_fragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_below="@id/ib_lc_status_bar_background"
         />
 </RelativeLayout>

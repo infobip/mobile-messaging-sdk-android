@@ -15,6 +15,7 @@ import org.infobip.mobile.messaging.api.chat.WidgetInfo
 import org.infobip.mobile.messaging.chat.core.InAppChatBroadcaster
 import org.infobip.mobile.messaging.chat.core.InAppChatBroadcasterImpl
 import org.infobip.mobile.messaging.chat.properties.MobileMessagingChatProperty
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger
 import org.infobip.mobile.messaging.mobileapi.InternalSdkError
 import org.infobip.mobile.messaging.mobileapi.MobileApiResourceProvider
@@ -78,6 +79,9 @@ internal class LivechatWidgetConfigSynchronizer(
                     PreferenceHelper.saveString(context, MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_ID.key, widgetInfo.id)
                     PreferenceHelper.saveString(context, MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_TITLE.key, widgetInfo.title)
                     PreferenceHelper.saveString(context, MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_PRIMARY_COLOR.key, widgetInfo.primaryColor)
+                    PreferenceHelper.saveString(context, MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_LIGHT_PRIMARY_COLOR.key, widgetInfo.lightPrimaryColor,)
+                    PreferenceHelper.saveString(context, MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_DARK_PRIMARY_COLOR.key, widgetInfo.darkPrimaryColor,)
+                    PreferenceHelper.saveString(context, MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_DEFAULT_UI_MODE.key, widgetInfo.defaultUiMode.toInAppChatUiModeOrNull()?.name,)
                     PreferenceHelper.saveString(context, MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_BACKGROUND_COLOR.key, widgetInfo.backgroundColor)
                     PreferenceHelper.saveString(context, MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_PRIMARY_TEXT_COLOR.key, widgetInfo.primaryTextColor)
                     PreferenceHelper.saveBoolean(context, MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_MULTITHREAD.key, widgetInfo.isMultiThread)
@@ -119,3 +123,6 @@ internal class LivechatWidgetConfigSynchronizer(
     }
 
 }
+
+internal fun String?.toInAppChatUiModeOrNull(): InAppChatUiMode? =
+    InAppChatUiMode.entries.firstOrNull { it.name.equals(this, ignoreCase = true) }

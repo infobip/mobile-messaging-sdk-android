@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Seçili dosyadan ek oluşturulamıyor</string>
     <string name="ib_chat_ok">TAMAM</string>
     <string name="ib_chat_error">Bir şeyler ters gitti</string>
+    <string name="ib_chat_error_title">Sohbet yüklenemedi</string>
     <string name="ib_chat_error_code">Hata kodu: %1$s.</string>
     <string name="ib_chat_save">Kaydetmek</string>
     <string name="ib_chat_attachments_take_a_photo">Fotoğraf çekmek</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Yenile</string>
     <string name="ib_chat_attachment_pdf_page_desc">Belge sayfası</string>
     <string name="ib_chat_attachment_preview_failed">Bu ek için önizleme kullanılamıyor</string>
+    <string name="ib_chat_back">Geri</string>
 </resources>

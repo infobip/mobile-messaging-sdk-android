@@ -13,6 +13,7 @@ import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetResult
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetThread
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetThreads
 import org.infobip.mobile.messaging.chat.core.widget.LivechatWidgetView
+import org.infobip.mobile.messaging.chat.view.styles.LEGACY_DESIGN_DEPRECATION_MESSAGE
 
 /**
  * Events listener propagates InAppChat related events.
@@ -81,7 +82,13 @@ interface InAppChatEventsListener {
     /**
      * Called when chat theme has been changed.
      */
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     fun onChatWidgetThemeChanged(result: LivechatWidgetResult<String?>)
+
+    /**
+     * Called when the chat UI mode has been changed.
+     */
+    fun onChatUiModeChanged(result: LivechatWidgetResult<String?>)
 
     /**
      * Chat controls visibility has changed.
@@ -144,7 +151,9 @@ open class DefaultInAppChatEventsListener : InAppChatEventsListener {
     override fun onChatControlsVisibilityChanged(isVisible: Boolean) {}
     override fun onChatViewChanged(widgetView: LivechatWidgetView) {}
     override fun onChatWidgetInfoUpdated(widgetInfo: WidgetInfo) {}
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     override fun onChatWidgetThemeChanged(result: LivechatWidgetResult<String?>) {}
+    override fun onChatUiModeChanged(result: LivechatWidgetResult<String?>) {}
     override fun onChatRawMessageReceived(rawMessage: String) {}
     override fun onChatThreadsReceived(result: LivechatWidgetResult<LivechatWidgetThreads>) {}
     override fun onChatActiveThreadReceived(result: LivechatWidgetResult<LivechatWidgetThread?>) {}
@@ -172,7 +181,9 @@ open class DefaultInAppChatFragmentEventsListener : InAppChatFragment.EventsList
     override fun onChatThreadShown(result: LivechatWidgetResult<LivechatWidgetThread>) {}
     override fun onChatThreadListShown(result: LivechatWidgetResult<Unit>) {}
     override fun onChatLanguageChanged(result: LivechatWidgetResult<String?>) {}
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     override fun onChatWidgetThemeChanged(result: LivechatWidgetResult<String?>) {}
+    override fun onChatUiModeChanged(result: LivechatWidgetResult<String?>) {}
     override fun onChatControlsVisibilityChanged(isVisible: Boolean) {}
     override fun onChatViewChanged(widgetView: LivechatWidgetView) {}
     override fun onChatWidgetInfoUpdated(widgetInfo: WidgetInfo) {}
@@ -197,7 +208,9 @@ open class DefaultInAppChatViewEventsListener : InAppChatView.EventsListener {
     override fun onChatThreadShown(result: LivechatWidgetResult<LivechatWidgetThread>) {}
     override fun onChatThreadListShown(result: LivechatWidgetResult<Unit>) {}
     override fun onChatLanguageChanged(result: LivechatWidgetResult<String?>) {}
+    @Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
     override fun onChatWidgetThemeChanged(result: LivechatWidgetResult<String?>) {}
+    override fun onChatUiModeChanged(result: LivechatWidgetResult<String?>) {}
     override fun onChatControlsVisibilityChanged(isVisible: Boolean) {}
     override fun onChatViewChanged(widgetView: LivechatWidgetView) {}
     override fun onChatWidgetInfoUpdated(widgetInfo: WidgetInfo) {}

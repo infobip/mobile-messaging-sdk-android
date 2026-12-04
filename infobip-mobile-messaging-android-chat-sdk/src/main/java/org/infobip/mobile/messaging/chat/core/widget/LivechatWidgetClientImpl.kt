@@ -16,6 +16,7 @@ import org.infobip.mobile.messaging.chat.core.InAppChatException
 import org.infobip.mobile.messaging.chat.core.MultithreadStrategy
 import org.infobip.mobile.messaging.chat.models.HasAttachment
 import org.infobip.mobile.messaging.chat.models.MessagePayload
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger
 
 /**
@@ -135,6 +136,17 @@ internal class LivechatWidgetClientImpl(
         executionListener: LivechatWidgetApi.ExecutionListener<String>?
     ) {
         executeScript(buildWidgetMethodInvocation(LivechatWidgetMethod.setTheme.name, themeName), executionListener)
+    }
+
+    override fun setUiMode(
+        mode: InAppChatUiMode,
+        executionListener: LivechatWidgetApi.ExecutionListener<String>?
+    ) {
+        when(mode){
+            InAppChatUiMode.AUTO -> executionListener?.onResult(LivechatWidgetResult.Error(InAppChatException.InvalidUiMode()))
+            InAppChatUiMode.DARK,
+            InAppChatUiMode.LIGHT -> executeScript(buildWidgetMethodInvocation(LivechatWidgetMethod.setUiMode.name, mode.name.lowercase()), executionListener)
+        }
     }
 
     override fun getThreads(executionListener: LivechatWidgetApi.ExecutionListener<String>?) {

@@ -12,7 +12,6 @@
     <color name="ib_chat_separator_color">#19000000</color>
     <color name="ib_chat_char_counter_default">#808080</color>
     <color name="ib_chat_char_counter_alert">#F44336</color>
-
     <!-- InAppChatView colors -->
     <color name="ib_chat_background">@android:color/white</color>
     <color name="ib_chat_progress_bar">@android:color/black</color>

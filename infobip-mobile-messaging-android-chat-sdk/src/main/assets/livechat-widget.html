@@ -23,6 +23,7 @@
         const pushRegId = getQueryParameter('pushRegId');
         const widgetId = getQueryParameter('widgetId');
         const widgetTheme = getQueryParameter('widgetTheme');
+        const uiMode = getQueryParameter('uiMode');
         const language = getQueryParameter('language');
 
         let uri = 'https://livechat.infobip.com/widget.js';
@@ -58,6 +59,11 @@
         if (widgetTheme != null) {
             setTheme(widgetTheme);
         }
+
+        if (uiMode != null) {
+            setUiMode(uiMode);
+        }
+
         liveChat('config', widgetConfig, function (error, result) {
             widgetApiCallback('config', error, result);
             if (!error) {
@@ -194,6 +200,10 @@
 
         function setTheme(theme) {
             liveChat('set_theme', theme, (error, result) => widgetApiCallback('setTheme', error, result));
+        }
+
+        function setUiMode(uiMode) {
+            liveChat('set_ui_mode', uiMode, (error, result) => widgetApiCallback('setUiMode', error, result));
         }
 
         async function getThreads() {

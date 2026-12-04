@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">לא ניתן ליצור קובץ מצורף מהקובץ שנבחר</string>
     <string name="ib_chat_ok">בסדר</string>
     <string name="ib_chat_error">משהו השתבש</string>
+    <string name="ib_chat_error_title">לא ניתן היה לטעון את הצ׳אט</string>
     <string name="ib_chat_error_code">קוד שגיאה: %1$s.</string>
     <string name="ib_chat_save">להציל</string>
     <string name="ib_chat_attachments_take_a_photo">צלם תמונה</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">רענן</string>
     <string name="ib_chat_attachment_pdf_page_desc">עמוד מסמך</string>
     <string name="ib_chat_attachment_preview_failed">תצוגה מקדימה אינה זמינה עבור קובץ מצורף זה</string>
+    <string name="ib_chat_back">חזרה</string>
 </resources>

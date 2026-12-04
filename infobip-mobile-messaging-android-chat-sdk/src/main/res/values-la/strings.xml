@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Non potest creare affectum ex lectus file</string>
     <string name="ib_chat_ok">OK</string>
     <string name="ib_chat_error">Aliquid erravit</string>
+    <string name="ib_chat_error_title">Colloquium onerari non potuit</string>
     <string name="ib_chat_error_code">Error code: %1$s.</string>
     <string name="ib_chat_save">salvare</string>
     <string name="ib_chat_attachments_take_a_photo">Accipies photo</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Repete</string>
     <string name="ib_chat_attachment_pdf_page_desc">Pagina documenti</string>
     <string name="ib_chat_attachment_preview_failed">Praevisio huic adiuncto non praesto est</string>
+    <string name="ib_chat_back">Retro</string>
 </resources>

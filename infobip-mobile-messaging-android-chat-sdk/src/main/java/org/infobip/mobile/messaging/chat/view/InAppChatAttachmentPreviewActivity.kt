@@ -28,6 +28,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -40,9 +41,11 @@ import org.infobip.mobile.messaging.chat.attachments.InAppChatPdfPageAdapter
 import org.infobip.mobile.messaging.chat.attachments.InAppChatPdfRenderer
 import org.infobip.mobile.messaging.chat.attachments.InAppChatWebAttachment
 import org.infobip.mobile.messaging.chat.attachments.InAppChatWebAttachmentResolver
+import org.infobip.mobile.messaging.chat.core.SessionStorage
 import org.infobip.mobile.messaging.chat.databinding.IbActivityChatAttachPreviewBinding
 import org.infobip.mobile.messaging.chat.properties.MobileMessagingChatProperty
 import org.infobip.mobile.messaging.chat.properties.PropertyHelper
+import org.infobip.mobile.messaging.chat.utils.apply
 import org.infobip.mobile.messaging.chat.utils.applyInAppChatLanguage
 import org.infobip.mobile.messaging.chat.utils.applyWindowInsets
 import org.infobip.mobile.messaging.chat.utils.getDrawableCompat
@@ -53,7 +56,9 @@ import org.infobip.mobile.messaging.chat.utils.setSystemBarIconsColor
 import org.infobip.mobile.messaging.chat.utils.setTint
 import org.infobip.mobile.messaging.chat.utils.show
 import org.infobip.mobile.messaging.chat.utils.toColorStateList
+import org.infobip.mobile.messaging.chat.utils.uiMode
 import org.infobip.mobile.messaging.chat.view.styles.InAppChatToolbarStyle
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
 import org.infobip.mobile.messaging.chat.view.styles.apply
 import org.infobip.mobile.messaging.chat.view.styles.factory.StyleFactory
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger
@@ -103,6 +108,9 @@ class InAppChatAttachmentPreviewActivity : AppCompatActivity(),
     private var pdfPagePosition = 0
     private var attachment: InAppChatWebAttachment? = null
     private var toolbarStyle: InAppChatToolbarStyle? = null
+    private val widgetInfo: WidgetInfo by lazy { prepareWidgetInfo() }
+    private val uiMode
+        get() = SessionStorage.inAppChatUiMode ?: widgetInfo.uiMode ?: InAppChatUiMode.LIGHT
 
     override fun attachBaseContext(newBase: Context?) {
         super.attachBaseContext(newBase?.applyInAppChatLanguage())
@@ -119,7 +127,7 @@ class InAppChatAttachmentPreviewActivity : AppCompatActivity(),
             ContextCompat.RECEIVER_EXPORTED
         )
         setContentView(binding.root)
-        applyWindowInsets()
+        applyWindowInsets(binding.ibLcStatusBarBackground)
         initToolbar()
         pdfPagePosition = savedInstanceState?.getInt(STATE_PDF_PAGE_POSITION) ?: 0
         val url = intent.getStringExtra(EXTRA_URL)
@@ -175,17 +183,18 @@ class InAppChatAttachmentPreviewActivity : AppCompatActivity(),
             binding.ibLcChatAttachWv.removeAllViews()
             binding.ibLcChatAttachWv.destroy()
         }
-        val style = getToolbarStyle()
+        val style = getToolbarStyle(uiMode)
         style.apply(binding.ibLcChatAttachTb)
+        uiMode.apply(binding.ibLcAppbar, widgetInfo)
         binding.ibLcChatAttachPb.setProgressTint(
             style.toolbarBackgroundColor.toColorStateList() ?: Color.WHITE.toColorStateList()
         )
-        setStatusBarColor(style.statusBarBackgroundColor)
+        setStatusBarColor(style.statusBarBackgroundColor, binding.ibLcStatusBarBackground)
         setSystemBarIconsColor(style.lightStatusBarIcons)
     }
 
     private fun applyToolbarMenuStyle(menu: Menu?) {
-        val style = getToolbarStyle()
+        val style = getToolbarStyle(uiMode)
         runCatching {
             val saveAttachmentMenuItem = menu?.findItem(R.id.save_attachment)
             style.saveAttachmentMenuItemIcon?.let { icon -> saveAttachmentMenuItem?.setIcon(icon) }
@@ -273,7 +282,7 @@ class InAppChatAttachmentPreviewActivity : AppCompatActivity(),
         attachment?.let {
             binding.ibLcChatAttachPb.show()
             val fileName = it.fileName.replace('/', '_').replace('\\', '_').trim()
-            val request = DownloadManager.Request(Uri.parse(it.url))
+            val request = DownloadManager.Request(it.url.toUri())
             request.allowScanningByMediaScanner()
             request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
             request.setTitle(fileName)
@@ -390,35 +399,34 @@ class InAppChatAttachmentPreviewActivity : AppCompatActivity(),
 
     private fun prepareWidgetInfo(): WidgetInfo {
         val prefs = PropertyHelper.getDefaultMMSharedPreferences(this)
-        val widgetPrimaryColor =
-            prefs.getString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_PRIMARY_COLOR.key, null)
-        val widgetBackgroundColor = prefs.getString(
-            MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_BACKGROUND_COLOR.key,
-            null
-        )
-        val widgetPrimaryTextColor = prefs.getString(
-            MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_PRIMARY_TEXT_COLOR.key,
-            null
-        )
+        val widgetPrimaryColor = prefs.getString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_PRIMARY_COLOR.key, null)
+        val widgetLightPrimaryColor = prefs.getString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_LIGHT_PRIMARY_COLOR.key, null,)
+        val widgetDarkPrimaryColor = prefs.getString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_DARK_PRIMARY_COLOR.key, null,)
+        val widgetDefaultUiMode = prefs.getString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_DEFAULT_UI_MODE.key, InAppChatUiMode.LIGHT.name)
+        val widgetBackgroundColor = prefs.getString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_BACKGROUND_COLOR.key, null)
+        val widgetPrimaryTextColor = prefs.getString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_PRIMARY_TEXT_COLOR.key, null)
+        val useNewDesign = prefs.getBoolean(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_NEW_DESIGN_ENABLED.key, false)
         return WidgetInfo(
             null,
             null,
             widgetPrimaryColor,
+            widgetLightPrimaryColor,
+            widgetDarkPrimaryColor,
+            widgetDefaultUiMode,
             widgetBackgroundColor,
             widgetPrimaryTextColor,
             false,
             false,
             false,
-            false,
+            useNewDesign,
             null,
             null,
         )
     }
 
-    private fun getToolbarStyle(): InAppChatToolbarStyle {
+    private fun getToolbarStyle(uiMode: InAppChatUiMode): InAppChatToolbarStyle {
         return this.toolbarStyle ?: run {
-            var style =
-                StyleFactory.create(this, widgetInfo = prepareWidgetInfo()).attachmentToolbarStyle()
+            var style = StyleFactory.create(this, widgetInfo = widgetInfo, uiMode = uiMode).attachmentToolbarStyle()
             if (style.titleText.isNullOrBlank() && style.titleTextRes == null) {
                 style = style.copy(
                     titleText = this.intent.getStringExtra(EXTRA_CAPTION),

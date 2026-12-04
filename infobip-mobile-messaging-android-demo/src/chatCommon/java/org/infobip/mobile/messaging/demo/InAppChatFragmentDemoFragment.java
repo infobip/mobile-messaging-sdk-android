@@ -89,9 +89,15 @@ public class InAppChatFragmentDemoFragment extends Fragment {
         }
 
         setUpInAppChatFragment(withInAppChatToolbar, withInAppChatInput);
+        setUpUiModeSelector();
         updateCustomToolbar(withInAppChatToolbar); //Use your custom ActionBar/navigation UI if you don't use InAppChatFragment's ActionBar
         updateCustomMessageInput(withInAppChatInput); //Use your custom UI to compose message if you don't use InAppChatFragment's MessageInput
         setUpCheckboxes();
+    }
+
+    private void setUpUiModeSelector() {
+        InAppChatUiModeSelector selector = rootView.findViewById(R.id.uiModeSelector);
+        selector.bind(fragment.getUiMode(), fragment::setUiMode);
     }
 
     //region InAppChatFragment
@@ -158,6 +164,11 @@ public class InAppChatFragmentDemoFragment extends Fragment {
             @Override
             public void onChatWidgetThemeChanged(@NonNull LivechatWidgetResult<String> result) {
                 MobileMessagingLogger.d(TAG, "On chat widget theme changed: " + result);
+            }
+
+            @Override
+            public void onChatUiModeChanged(@NonNull LivechatWidgetResult<String> result) {
+                MobileMessagingLogger.d(TAG, "On chat UI mode changed: " + result);
             }
 
             @Override

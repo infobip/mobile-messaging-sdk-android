@@ -46,6 +46,7 @@ import org.infobip.mobile.messaging.chat.utils.WebViewDataDirectoryHelper;
 import org.infobip.mobile.messaging.chat.view.InAppChatActivity;
 import org.infobip.mobile.messaging.chat.view.InAppChatView;
 import org.infobip.mobile.messaging.chat.view.styles.InAppChatTheme;
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode;
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger;
 import org.infobip.mobile.messaging.mobileapi.MobileApiResourceProvider;
 import org.infobip.mobile.messaging.mobileapi.MobileMessagingError;
@@ -276,6 +277,9 @@ public class InAppChatImpl extends InAppChat implements MessageHandlerModule {
         propertyHelper().remove(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_ID);
         propertyHelper().remove(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_TITLE);
         propertyHelper().remove(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_PRIMARY_COLOR);
+        propertyHelper().remove(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_LIGHT_PRIMARY_COLOR);
+        propertyHelper().remove(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_DARK_PRIMARY_COLOR);
+        propertyHelper().remove(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_DEFAULT_UI_MODE);
         propertyHelper().remove(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_BACKGROUND_COLOR);
         propertyHelper().remove(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_PRIMARY_TEXT_COLOR);
         propertyHelper().remove(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_MULTITHREAD);
@@ -398,26 +402,54 @@ public class InAppChatImpl extends InAppChat implements MessageHandlerModule {
         return sessionStorage().getJwtProvider();
     }
 
+    @Deprecated
     @Override
     public void setTheme(@Nullable InAppChatTheme theme) {
         sessionStorage().setTheme(theme);
     }
 
+    @Deprecated
     @Override
     @Nullable
     public InAppChatTheme getTheme() {
         return sessionStorage().getTheme();
     }
 
+    @Deprecated
     @Override
     public void setWidgetTheme(@Nullable String widgetThemeName) {
         sessionStorage().setWidgetTheme(widgetThemeName);
     }
 
+    @Deprecated
     @Override
     @Nullable
     public String getWidgetTheme() {
         return sessionStorage().getWidgetTheme();
+    }
+
+    @Override
+    public void setUiMode(@NonNull InAppChatUiMode mode) {
+        sessionStorage().setInAppChatUiMode(mode);
+    }
+
+    @NonNull
+    @Override
+    public InAppChatUiMode getUiMode() {
+        InAppChatUiMode result = sessionStorage().getInAppChatUiMode();
+        if (result == null) {
+            try {
+                String mode = propertyHelper().findString(MobileMessagingChatProperty.IN_APP_CHAT_WIDGET_DEFAULT_UI_MODE);
+                if (StringUtils.isNotBlank(mode))
+                    result = InAppChatUiMode.valueOf(mode);
+            } catch (Exception e) {
+                MobileMessagingLogger.w(TAG, "Failed to parse InAppChatUiMode from property: " + e.getMessage());
+            }
+        }
+        if (result == null) {
+            result = InAppChatUiMode.LIGHT;
+        }
+        return result;
     }
 
     @Override

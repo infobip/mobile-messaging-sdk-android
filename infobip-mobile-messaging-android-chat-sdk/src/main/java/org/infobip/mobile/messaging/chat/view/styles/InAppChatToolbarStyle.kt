@@ -87,6 +87,7 @@ import org.infobip.mobile.messaging.chat.view.styles.InAppChatToolbarStyle.Compa
  * @see createChatToolbarStyle for main chat toolbar creation
  * @see createChatAttachmentStyle for attachment toolbar creation
  */
+@Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
 data class InAppChatToolbarStyle @JvmOverloads constructor(
     @field:ColorInt val toolbarBackgroundColor: Int = Defaults.toolbarBackgroundColor,
     @field:ColorInt val statusBarBackgroundColor: Int = Defaults.statusBarBackgroundColor,
@@ -389,7 +390,7 @@ data class InAppChatToolbarStyle @JvmOverloads constructor(
 
 internal fun InAppChatToolbarStyle.apply(toolbar: MaterialToolbar?) {
     val style = this
-    if (toolbar != null){
+    if (toolbar != null) {
         val context = toolbar.context
         val localizationUtils = LocalizationUtils.getInstance(context)
         toolbar.navigationIcon = style.navigationIcon ?: context.getDrawableCompat(R.drawable.ic_chat_arrow_back)

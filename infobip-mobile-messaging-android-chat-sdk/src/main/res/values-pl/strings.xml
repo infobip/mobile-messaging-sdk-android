@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Nie można utworzyć załącznika z wybranego pliku</string>
     <string name="ib_chat_ok">OK</string>
     <string name="ib_chat_error">Coś poszło nie tak</string>
+    <string name="ib_chat_error_title">Nie udało się załadować czatu</string>
     <string name="ib_chat_error_code">Kod błędu: %1$s.</string>
     <string name="ib_chat_save">Ratować</string>
     <string name="ib_chat_attachments_take_a_photo">Zrób zdjęcie</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Odśwież</string>
     <string name="ib_chat_attachment_pdf_page_desc">Strona dokumentu</string>
     <string name="ib_chat_attachment_preview_failed">Podgląd nie jest dostępny dla tego załącznika</string>
+    <string name="ib_chat_back">Wstecz</string>
 </resources>

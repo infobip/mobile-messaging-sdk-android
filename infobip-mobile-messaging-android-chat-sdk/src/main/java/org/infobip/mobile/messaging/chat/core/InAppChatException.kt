@@ -71,6 +71,7 @@ open class InAppChatException @JvmOverloads constructor(
         const val ANDROID_CODE_INVALID_MESSAGE_ATTACHMENT = -2012
         const val ANDROID_CODE_INVALID_PHOTO_ATTACHMENT_EXTENSION = -2013
         const val ANDROID_CODE_INVALID_VIDEO_ATTACHMENT_EXTENSION = -2014
+        const val ANDROID_CODE_INVALID_UI_MODE = -2015
     }
 
     fun toJSON(): JSONObject? {
@@ -314,6 +315,15 @@ open class InAppChatException @JvmOverloads constructor(
         origin = ORIGIN_ANDROID_SDK,
         platform = PLATFORM_ANDROID,
         technicalMessage = "Provided `InAppChatAttachment` must contains valid - non blank mimeType, base64 and fileName properties."
+    )
+
+    class InvalidUiMode : InAppChatException(
+        message = "InAppChat UI mode is not valid.",
+        code = ANDROID_CODE_INVALID_UI_MODE,
+        name = "INVALID_UI_MODE",
+        origin = ORIGIN_ANDROID_SDK,
+        platform = PLATFORM_ANDROID,
+        technicalMessage = "Provided `InAppChatUiMode` must be LIGHT or DARK."
     )
     //endregion
 

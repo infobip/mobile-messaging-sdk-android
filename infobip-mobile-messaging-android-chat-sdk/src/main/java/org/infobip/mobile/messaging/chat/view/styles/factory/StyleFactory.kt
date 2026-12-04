@@ -14,6 +14,7 @@ import org.infobip.mobile.messaging.chat.InAppChat
 import org.infobip.mobile.messaging.chat.view.styles.InAppChatInputViewStyle
 import org.infobip.mobile.messaging.chat.view.styles.InAppChatStyle
 import org.infobip.mobile.messaging.chat.view.styles.InAppChatToolbarStyle
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
 
 /**
  * Custom styles are stored here, there is hierarchy of style sources
@@ -26,10 +27,21 @@ import org.infobip.mobile.messaging.chat.view.styles.InAppChatToolbarStyle
 interface StyleFactory {
 
     companion object {
-        fun create(context: Context, attributeSet: AttributeSet? = null, widgetInfo: WidgetInfo? = null): StyleFactory {
-            return InAppChat.getInstance(context).theme?.let {
+        fun create(
+            context: Context,
+            uiMode: InAppChatUiMode,
+            attributeSet: AttributeSet? = null,
+            widgetInfo: WidgetInfo? = null,
+        ): StyleFactory {
+
+            val base = InAppChat.getInstance(context).theme?.let {
                 RuntimeThemeFactory(it)
             } ?: XMLThemeFactory(context, attributeSet, widgetInfo)
+
+            return if (widgetInfo?.isUseNewDesign == true)
+                UiModeStyleDecorator(context,base, uiMode, widgetInfo)
+            else
+                base
         }
     }
 

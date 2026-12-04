@@ -9,6 +9,7 @@ package org.infobip.mobile.messaging.chat.core.widget
 
 import org.infobip.mobile.messaging.chat.core.MultithreadStrategy
 import org.infobip.mobile.messaging.chat.models.MessagePayload
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
 
 /**
  * Low level interface for communication with JS Livechat Widget from native code.
@@ -101,5 +102,13 @@ internal interface LivechatWidgetClient {
      * @param executionListener action listener
      */
     fun setTheme(themeName: String?, executionListener: LivechatWidgetApi.ExecutionListener<String>? = null)
+
+    /**
+     * Sets the widget UI mode.
+     *
+     * @param mode UI mode to be set
+     * @param executionListener action listener
+     */
+    fun setUiMode(mode: InAppChatUiMode, executionListener: LivechatWidgetApi.ExecutionListener<String>? = null)
 
 }

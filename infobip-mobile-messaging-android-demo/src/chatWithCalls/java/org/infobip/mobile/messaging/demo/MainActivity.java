@@ -141,6 +141,7 @@ public class MainActivity extends AppCompatActivity {
         this.openChatViewButton = findViewById(R.id.openChatView);
         setSupportActionBar(this.findViewById(R.id.toolbar));
         inAppChat.activate();
+        setUpUiModeSelector();
         setUpPushRegIdField();
         setUpLivechatRegIdField();
         setUpSubjectTypeSpinner();
@@ -155,6 +156,11 @@ public class MainActivity extends AppCompatActivity {
         setUpCallsButtons();
         setUpInAppChatAvailabilityReceiver();
         onChatAvailabilityUpdated(inAppChat.isChatAvailable(), false);
+    }
+
+    private void setUpUiModeSelector() {
+        InAppChatUiModeSelector selector = findViewById(R.id.uiModeSelector);
+        selector.bind(inAppChat.getUiMode(), inAppChat::setUiMode);
     }
 
     @Override
@@ -413,6 +419,11 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onChatWidgetThemeChanged(@NonNull LivechatWidgetResult<String> result) {
                 MobileMessagingLogger.d(TAG, "On chat widget theme changed: " + result);
+            }
+
+            @Override
+            public void onChatUiModeChanged(@NonNull LivechatWidgetResult<String> result) {
+                MobileMessagingLogger.d(TAG, "On chat UI mode changed: " + result);
             }
 
             @Override

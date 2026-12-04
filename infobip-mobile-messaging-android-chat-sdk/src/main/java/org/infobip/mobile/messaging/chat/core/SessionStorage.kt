@@ -16,6 +16,7 @@ import org.infobip.mobile.messaging.chat.models.ContextualData
 import org.infobip.mobile.messaging.chat.view.InAppChatErrorsHandler
 import org.infobip.mobile.messaging.chat.view.InAppChatEventsListener
 import org.infobip.mobile.messaging.chat.view.styles.InAppChatTheme
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
 import org.infobip.mobile.messaging.mobileapi.MobileMessagingError
 import org.infobip.mobile.messaging.mobileapi.Result
 
@@ -63,6 +64,10 @@ internal object SessionStorage {
     @set:Synchronized
     var inAppChatNotificationInteractionHandler: InAppChatNotificationInteractionHandler? = null
 
+    @get:Synchronized
+    @set:Synchronized
+    var inAppChatUiMode: InAppChatUiMode? = null
+
     /**
      * InAppChat SDK coroutine scope
      */
@@ -78,6 +83,7 @@ internal object SessionStorage {
         inAppChatEventsListener = null
         inAppChatErrorsHandler = null
         inAppChatNotificationInteractionHandler = null
+        inAppChatUiMode = null
         scope.coroutineContext.cancelChildren()
     }
 

@@ -7,11 +7,16 @@
  */
 package org.infobip.mobile.messaging.chat.properties;
 
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode;
+
 public enum MobileMessagingChatProperty {
 
     IN_APP_CHAT_WIDGET_ID("org.infobip.mobile.messaging.infobip.IN_APP_CHAT_WIDGET_ID", null),
     IN_APP_CHAT_WIDGET_TITLE("org.infobip.mobile.messaging.infobip.IN_APP_CHAT_WIDGET_TITLE", null),
     IN_APP_CHAT_WIDGET_PRIMARY_COLOR("org.infobip.mobile.messaging.infobip.IN_APP_CHAT_WIDGET_PRIMARY_COLOR", null),
+    IN_APP_CHAT_WIDGET_LIGHT_PRIMARY_COLOR("org.infobip.mobile.messaging.infobip.IN_APP_CHAT_WIDGET_LIGHT_PRIMARY_COLOR", null),
+    IN_APP_CHAT_WIDGET_DARK_PRIMARY_COLOR("org.infobip.mobile.messaging.infobip.IN_APP_CHAT_WIDGET_DARK_PRIMARY_COLOR", null),
+    IN_APP_CHAT_WIDGET_DEFAULT_UI_MODE("org.infobip.mobile.messaging.infobip.IN_APP_CHAT_WIDGET_DEFAULT_UI_MODE", InAppChatUiMode.LIGHT.name()),
     IN_APP_CHAT_WIDGET_BACKGROUND_COLOR("org.infobip.mobile.messaging.infobip.IN_APP_CHAT_WIDGET_BACKGROUND_COLOR", null),
     IN_APP_CHAT_WIDGET_PRIMARY_TEXT_COLOR("org.infobip.mobile.messaging.infobip.IN_APP_CHAT_WIDGET_PRIMARY_TEXT_COLOR", null),
     IN_APP_CHAT_WIDGET_MULTITHREAD("org.infobip.mobile.messaging.infobip.IN_APP_CHAT_WIDGET_MULTITHREAD", false),

@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Nie je možné vytvoriť prílohu z vybraného súboru</string>
     <string name="ib_chat_ok">OK</string>
     <string name="ib_chat_error">Niečo sa pokazilo</string>
+    <string name="ib_chat_error_title">Chat sa nepodarilo načítať</string>
     <string name="ib_chat_error_code">Kód chyby: %1$s.</string>
     <string name="ib_chat_save">Uložiť</string>
     <string name="ib_chat_attachments_take_a_photo">Odfotografovať</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Obnoviť</string>
     <string name="ib_chat_attachment_pdf_page_desc">Strana dokumentu</string>
     <string name="ib_chat_attachment_preview_failed">Náhľad nie je k dispozícii pre túto prílohu</string>
+    <string name="ib_chat_back">Späť</string>
 </resources>

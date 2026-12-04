@@ -18,6 +18,7 @@
     <string name="ib_chat_cant_create_attachment">Impossible de créer une pièce jointe à partir du fichier sélectionné</string>
     <string name="ib_chat_ok">D\'ACCORD</string>
     <string name="ib_chat_error">Quelque chose s\'est mal passé </string>
+    <string name="ib_chat_error_title">Impossible de charger le chat</string>
     <string name="ib_chat_error_code">Code d\'erreur : %1$s.</string>
     <string name="ib_chat_save">Sauvegarder</string>
     <string name="ib_chat_attachments_take_a_photo">Prendre une photo</string>
@@ -28,4 +29,5 @@
     <string name="ib_chat_refresh">Actualiser</string>
     <string name="ib_chat_attachment_pdf_page_desc">Page du document</string>
     <string name="ib_chat_attachment_preview_failed">L\'aperçu n\'est pas disponible pour cette pièce jointe</string>
+    <string name="ib_chat_back">Retour</string>
 </resources>

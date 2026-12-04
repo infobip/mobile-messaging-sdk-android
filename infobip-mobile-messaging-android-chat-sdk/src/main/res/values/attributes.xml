@@ -10,12 +10,17 @@
 
     <!--    theme attributes-->
     <attr name="ibChatDefaultStyledTheme" format="boolean" />
+    <!-- @deprecated Legacy design API. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <attr name="ibChatAttachmentToolbarStyle" format="reference" />
+    <!-- @deprecated Legacy design API. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <attr name="ibChatToolbarStyle" format="reference" />
+    <!-- @deprecated Legacy design API. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <attr name="ibChatInputStyle" format="reference" />
+    <!-- @deprecated Legacy design API. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <attr name="ibChatStyle" format="reference" />
 
     <!--    views styleables-->
+    <!-- @deprecated Attributes in this styleable configure the legacy design. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <declare-styleable name="InAppChatToolbarViewStyleable">
         <attr name="ibChatToolbarBackgroundColor" format="color|reference" />
         <attr name="ibChatStatusBarBackgroundColor" format="color|reference" />
@@ -37,6 +42,7 @@
         <attr name="ibChatSubtitleCentered" format="boolean|reference" />
     </declare-styleable>
 
+    <!-- @deprecated Attributes in this styleable configure the legacy design. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <declare-styleable name="InAppChatViewStyleable">
         <attr name="ibChatBackgroundColor" format="color|reference" />
         <attr name="ibChatProgressBarColor" format="color|reference" />
@@ -66,6 +72,7 @@
         <attr name="ibChatFullScreenErrorRefreshButtonVisible" format="boolean"/>
     </declare-styleable>
 
+    <!-- @deprecated Attributes in this styleable configure the legacy design. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <declare-styleable name="InAppChatInputViewStyleable">
         <attr name="ibChatInputTextAppearance" format="reference" />
         <attr name="ibChatInputTextColor" format="color|reference" />

@@ -11,12 +11,11 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.content.res.Resources.Theme
 import android.content.res.TypedArray
 import android.graphics.Color
 import android.graphics.drawable.Drawable
-import android.util.AttributeSet
-import android.util.Log
 import android.util.TypedValue
 import android.view.View
 import android.view.inputmethod.InputMethodManager
@@ -27,27 +26,26 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
-import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.StyleableRes
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.core.content.ContextCompat
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.app.ActivityCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.graphics.toColorInt
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
+import com.google.android.material.appbar.AppBarLayout
 import org.infobip.mobile.messaging.api.chat.WidgetInfo
 import org.infobip.mobile.messaging.chat.R
-
-
-@ColorInt
-internal fun Context.getColorCompat(@ColorRes id: Int): Int = ContextCompat.getColor(this, id)
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
+import org.infobip.mobile.messaging.chat.view.styles.factory.newDesignColorScheme
+import org.infobip.mobile.messaging.logging.MobileMessagingLogger
 
 internal fun Context.getDrawableCompat(@DrawableRes id: Int): Drawable? = AppCompatResources.getDrawable(this, id)
-
-internal fun Context.getColorStateListCompat(@ColorRes id: Int): ColorStateList = AppCompatResources.getColorStateList(this, id)
 
 internal fun @receiver:ColorInt Int?.toColorStateList(): ColorStateList? = this?.let { ColorStateList.valueOf(it) }
 
@@ -57,14 +55,6 @@ internal fun ImageButton.setImageTint(color: ColorStateList) {
 
 internal fun ProgressBar.setProgressTint(color: ColorStateList?) {
     this.indeterminateTintList = color
-}
-
-internal fun Drawable?.setTint(color: ColorStateList?): Drawable? {
-    return this?.let {
-        val drawable = it.mutate()
-        DrawableCompat.setTintList(drawable, color)
-        drawable
-    }
 }
 
 internal fun Drawable?.setTint(@ColorInt color: Int): Drawable? {
@@ -132,6 +122,15 @@ tailrec fun Context.activity(): Activity? = when (this) {
     else -> (this as? ContextWrapper)?.baseContext?.activity()
 }
 
+/**
+ * Returns whether the host activity recommends explaining a permission request.
+ *
+ * @param permission Permission whose rationale state should be checked.
+ * @return False when no activity can be resolved from this context.
+ */
+internal fun Context.showPermissionRationale(permission: String): Boolean =
+    activity()?.let { ActivityCompat.shouldShowRequestPermissionRationale(it, permission) } ?: false
+
 internal fun Theme?.isIbDefaultTheme(): Boolean = isThemeAttributePresent(R.attr.ibChatDefaultStyledTheme)
 
 internal fun Theme?.isThemeAttributePresent(attr: Int): Boolean {
@@ -178,17 +177,7 @@ internal fun colorStateListOf(vararg mapping: Pair<IntArray, Int>): ColorStateLi
     return ColorStateList(states.toTypedArray(), colors.toIntArray())
 }
 
-@ColorInt
-internal fun Context.resolveThemeColor(resId: Int): Int? = this.theme?.resolveThemeColor(resId)
-
-@ColorInt
-internal fun Theme.resolveThemeColor(resId: Int): Int? {
-    return TypedValue().run {
-        this@resolveThemeColor.resolveAttribute(resId, this, true)
-        this.data.takeIfDefined()
-    }
-}
-
+//region Legacy design
 @get:ColorInt
 internal val WidgetInfo.colorPrimary: Int?
     get() = runCatching { this.primaryColor.toColorInt() }.getOrNull()
@@ -204,17 +193,19 @@ internal val WidgetInfo.colorPrimaryText: Int?
 @get:ColorInt
 internal val WidgetInfo.colorPrimaryDark: Int?
     get() = colorPrimary?.let { ColorUtils.blendARGB(it, Color.BLACK, 0.2f) }
+//endregion
 
-internal fun Activity.applyWindowInsets() {
+internal fun Activity.applyWindowInsets(statusBarBackground: View? = null) {
     window?.let { window ->
         val decor = window.decorView
         //TODO: Uncomment it once RN plugin supports Android 15, it requires mm_coreKtxVersion = "1.16.0" and targetSdkVersion 35
         //ViewGroupCompat.installCompatInsetsDispatch(decor)
         ViewCompat.setOnApplyWindowInsetsListener(decor) { view, windowInsets ->
             val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
+            statusBarBackground?.updateLayoutParams { height = insets.top }
             view.updatePadding(
                 left = insets.left,
-                top = insets.top,
+                top = if (statusBarBackground != null) 0 else insets.top,
                 right = insets.right,
                 bottom = insets.bottom
             )
@@ -224,9 +215,10 @@ internal fun Activity.applyWindowInsets() {
     }
 }
 
-internal fun Activity?.setStatusBarColor(@ColorInt color: Int?) {
+internal fun Activity?.setStatusBarColor(@ColorInt color: Int?, statusBarBackground: View? = null) {
     if (color != null) {
         this?.window?.decorView?.rootView?.setBackgroundColor(color)
+        statusBarBackground?.setBackgroundColor(color)
     }
 }
 
@@ -256,14 +248,35 @@ internal fun TypedArray.resolveStringWithResId(
     return Pair(resource, value)
 }
 
-fun AttributeSet?.obtainStyledAttributes(context: Context, attrs: IntArray, defStyleAttr: Int = 0, defStyleRes: Int = 0, execute: (TypedArray) -> Unit) {
-    var ta: TypedArray? = null
-    try {
-        ta = context.obtainStyledAttributes(this, attrs, defStyleAttr, defStyleRes)
-        ta.let { execute.invoke(it) }
-    } catch (e: Exception) {
-        Log.e("obtainStyledAttributes", e.localizedMessage.orEmpty(), e)
-    } finally {
-        ta?.recycle()
+internal val WidgetInfo.uiMode : InAppChatUiMode?
+    get() = InAppChatUiMode.entries.firstOrNull { it.name.equals(this.defaultUiMode, ignoreCase = true) }
+
+internal val Context.isSystemDarkMode: Boolean
+    get() {
+        val currentNightMode = this.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        return currentNightMode == Configuration.UI_MODE_NIGHT_YES
+    }
+
+internal fun InAppChatUiMode.toWidgetValue(context: Context): InAppChatUiMode {
+    if (this == InAppChatUiMode.AUTO) {
+        return if (context.isSystemDarkMode) InAppChatUiMode.DARK else InAppChatUiMode.LIGHT
+    }
+    return this
+}
+
+internal fun InAppChatUiMode.apply(appBarLayout: AppBarLayout, widgetInfo: WidgetInfo) {
+    runCatching {
+        val context = appBarLayout.context
+        val colorScheme = newDesignColorScheme(context, widgetInfo)
+        val dividerView = appBarLayout.findViewById<View>(R.id.ib_lc_toolbar_divider)
+        dividerView.show(widgetInfo.isUseNewDesign)
+        if (widgetInfo.isUseNewDesign) {
+            val dividerColor = colorScheme.divider.toArgb()
+            dividerView.setBackgroundColor(dividerColor)
+            appBarLayout.elevation = 0f
+            appBarLayout.stateListAnimator = null
+        }
+    }.onFailure {
+        MobileMessagingLogger.e( "Failed to apply UI mode to AppBarLayout", it)
     }
 }

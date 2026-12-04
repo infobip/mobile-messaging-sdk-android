@@ -32,6 +32,7 @@ import org.infobip.mobile.messaging.chat.utils.setTint
 import org.infobip.mobile.messaging.chat.utils.show
 import org.infobip.mobile.messaging.chat.utils.toColorStateList
 import org.infobip.mobile.messaging.chat.view.styles.InAppChatInputViewStyle
+import org.infobip.mobile.messaging.chat.view.styles.InAppChatUiMode
 import org.infobip.mobile.messaging.chat.view.styles.factory.StyleFactory
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger
 import java.lang.reflect.Field
@@ -46,11 +47,12 @@ class InAppChatInputView @JvmOverloads constructor(
 
     companion object {
         private const val CHAT_INPUT_VISIBILITY_ANIM_DURATION_MILLIS: Long = 300
-        private const val CHAT_INPUT_COUNTER_VISIBILITY_THRESHOLD: Long = 4000
+        const val CHAT_INPUT_COUNTER_VISIBILITY_THRESHOLD: Long = 4000
     }
 
     private val binding = IbViewChatInputBinding.inflate(LayoutInflater.from(context), this)
-    private var style = StyleFactory.create(context, attributes).chatInputViewStyle()
+    private val uiMode = InAppChatUiMode.LIGHT //This View will never be shown in new design, uiMode value is not important
+    private var style = StyleFactory.create(context, uiMode, attributes).chatInputViewStyle()
     private val localizationUtils = LocalizationUtils.getInstance(context)
     private var textWatcher: TextWatcher? = null
 
@@ -67,7 +69,7 @@ class InAppChatInputView @JvmOverloads constructor(
     }
 
     fun applyWidgetInfoStyle(widgetInfo: WidgetInfo) {
-        style = StyleFactory.create(context, attributes, widgetInfo).chatInputViewStyle()
+        style = StyleFactory.create(context, uiMode,attributes, widgetInfo).chatInputViewStyle()
         applyStyle(style)
     }
 

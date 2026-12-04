@@ -20,6 +20,7 @@
     <string name="ib_chat_cant_create_attachment">Nevar izveidot pielikumu no atlasītā faila</string>
     <string name="ib_chat_ok">Labi</string>
     <string name="ib_chat_error">Kaut kas nogāja greizi</string>
+    <string name="ib_chat_error_title">Neizdevās ielādēt tērzēšanu</string>
     <string name="ib_chat_error_code">Kļūdas kods: %1$s.</string>
     <string name="ib_chat_save">Saglabāt</string>
     <string name="ib_chat_attachments_take_a_photo">Nofotografēt</string>
@@ -30,4 +31,5 @@
     <string name="ib_chat_refresh">Atsvaidzināt</string>
     <string name="ib_chat_attachment_pdf_page_desc">Dokumenta lapa</string>
     <string name="ib_chat_attachment_preview_failed">Šim pielikumam priekšskatījums nav pieejams</string>
+    <string name="ib_chat_back">Atpakaļ</string>
 </resources>

@@ -15,9 +15,18 @@
     android:fitsSystemWindows="true"
     tools:context=".view.InAppChatAttachmentPreviewActivity">
 
+    <!-- Height is set from window insets. Force dark is disabled so the status bar color is not darkened. -->
+    <View
+        android:id="@+id/ib_lc_status_bar_background"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:forceDarkAllowed="false"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:targetApi="q" />
+
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/ib_lc_appbar"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ib_lc_status_bar_background"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:theme="@style/IB_ChatDefaultTheme.AppBarOverlay">
@@ -27,6 +36,14 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:popupTheme="@style/IB_ChatDefaultTheme.PopupOverlay"/>
+
+        <!-- Divider for new design mode -->
+        <View
+            android:id="@+id/ib_lc_toolbar_divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ib_chat_separator_color"
+            android:visibility="gone" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

@@ -27,6 +27,7 @@
     <!--    region Views Default Styles-->
     <style name="IB" />
 
+    <!-- @deprecated Legacy design API. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <style name="IB.Chat.Toolbar" parent="IB">
         <item name="ibChatToolbarBackgroundColor">@android:color/black</item>
         <item name="ibChatStatusBarBackgroundColor">@android:color/black</item>
@@ -43,12 +44,14 @@
         <item name="ibChatSubtitleCentered">false</item>
     </style>
 
+    <!-- @deprecated Legacy design API. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <style name="IB.Chat.Toolbar.AttachmentPreview" parent="IB.Chat.Toolbar">
         <item name="ibChatTitleCentered">true</item>
         <item name="ibChatSaveAttachmentMenuItemIcon">@drawable/ib_chat_attachment_save_btn_icon</item>
         <item name="ibChatMenuItemsIconTint">@android:color/white</item>
     </style>
 
+    <!-- @deprecated Legacy design API. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <style name="IB.Chat" parent="IB">
         <item name="ibChatBackgroundColor">@color/ib_chat_background</item>
         <item name="ibChatProgressBarColor">@color/ib_chat_progress_bar</item>
@@ -63,12 +66,11 @@
         <item name="ibChatSnackbarErrorBackgroundColor">@null</item>
         <item name="ibChatSnackbarErrorIcon">@null</item>
         <item name="ibChatSnackbarErrorIconTint">@null</item>
-        <item name="ibChatFullScreenErrorTitleText">@string/ib_chat_error</item>
+        <item name="ibChatFullScreenErrorTitleText">@string/ib_chat_error_title</item>
         <item name="ibChatFullScreenErrorTitleTextColor">@color/ib_chat_error_title_text</item>
         <item name="ibChatFullScreenErrorTitleTextAppearance">@null</item>
         <item name="ibChatFullScreenErrorDescriptionText">@string/ib_chat_error_description</item>
-        <item name="ibChatFullScreenErrorDescriptionTextColor">@color/ib_chat_error_description_text
-        </item>
+        <item name="ibChatFullScreenErrorDescriptionTextColor">@color/ib_chat_error_description_text</item>
         <item name="ibChatFullScreenErrorDescriptionTextAppearance">@null</item>
         <item name="ibChatFullScreenErrorBackgroundColor">@color/ib_chat_error_background</item>
         <item name="ibChatFullScreenErrorIcon">@drawable/ib_chat_error</item>
@@ -80,6 +82,7 @@
         <item name="ibChatFullScreenErrorRefreshButtonVisible">true</item>
     </style>
 
+    <!-- @deprecated Legacy design API. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <style name="IB.Chat.Input" parent="IB">
         <item name="ibChatInputTextAppearance">@style/IB.Chat.Input.TextAppearance</item>
         <item name="ibChatInputTextColor">@color/ib_chat_text_color</item>
@@ -97,6 +100,7 @@
         <item name="ibChatInputCharCounterAlertColor">@color/ib_chat_char_counter_alert</item>
     </style>
 
+    <!-- @deprecated Legacy design API. Migrate to https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#new-design -->
     <style name="IB.Chat.Input.TextAppearance" parent="TextAppearance.MaterialComponents.Body1" />
     <!--    endregion-->
 

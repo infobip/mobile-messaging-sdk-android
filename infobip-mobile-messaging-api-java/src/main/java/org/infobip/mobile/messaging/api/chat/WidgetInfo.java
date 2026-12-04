@@ -26,6 +26,12 @@ public class WidgetInfo {
 
     private String primaryColor;
 
+    private String lightPrimaryColor;
+
+    private String darkPrimaryColor;
+
+    private String defaultUiMode;
+
     private String backgroundColor;
 
     private String primaryTextColor;

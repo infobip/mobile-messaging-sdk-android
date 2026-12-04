@@ -56,6 +56,7 @@ package org.infobip.mobile.messaging.chat.view.styles
  * @see InAppChatStyle for main chat view customization options
  * @see InAppChatInputViewStyle for input field customization options
  */
+@Deprecated(message = LEGACY_DESIGN_DEPRECATION_MESSAGE)
 data class InAppChatTheme @JvmOverloads constructor(
     val chatToolbarStyle: InAppChatToolbarStyle = InAppChatToolbarStyle(),
     val attachmentToolbarStyle: InAppChatToolbarStyle = InAppChatToolbarStyle(),
