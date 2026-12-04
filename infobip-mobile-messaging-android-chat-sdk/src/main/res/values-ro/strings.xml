@@ -7,11 +7,11 @@
   Licensed under the Apache License, Version 2.0
 -->
 <resources>
-    <string name="ib_chat_no_connection">Nici o legătură</string>
+    <string name="ib_chat_no_connection">Fără conexiune la internet.</string>
     <string name="ib_iv_btn_send_desc">Trimite mesaj de chat</string>
-    <string name="ib_iv_btn_send_attachment_desc">Trimite atasamentul</string>
+    <string name="ib_iv_btn_send_attachment_desc">Trimite atașamentul</string>
     <string name="ib_iv_input_border_desc">Chenar de sus</string>
-    <string name="ib_chat_allowed_attachment_size_exceeded">Dimensiunea maximă permisă de atașare a fost depășită</string>
+    <string name="ib_chat_allowed_attachment_size_exceeded">Dimensiunea maximă permisă a atașamentului a fost depășită</string>
     <string name="ib_chat_permissions_not_granted_message">Le puteți acorda în setările aplicației.</string>
     <string name="ib_chat_permissions_not_granted_title">Permisiuni neacordate</string>
     <string name="ib_chat_message_hint">Trimite un mesaj...</string>
@@ -22,7 +22,7 @@
     <string name="ib_chat_error_code">Cod de eroare: %1$s.</string>
     <string name="ib_chat_save">Salvați</string>
     <string name="ib_chat_attachments_take_a_photo">Faceți o fotografie</string>
-    <string name="ib_chat_attachments_record_video">Înregistrați videoclipuri</string>
+    <string name="ib_chat_attachments_record_video">Înregistrați un videoclip</string>
     <string name="ib_chat_attachments_select_file">Selectați fișier</string>
     <string name="ib_chat_attachments_select_from_gallery">Selectați din galerie</string>
     <string name="ib_chat_error_description">Încercați din nou mai târziu sau contactați asistența pentru clienți.</string>

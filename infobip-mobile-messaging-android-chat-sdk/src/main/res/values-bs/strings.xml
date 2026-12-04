@@ -9,14 +9,14 @@
 <resources>
     <string name="ib_chat_message_hint">Pošalji poruku...</string>
     <string name="ib_chat_no_connection">Nema konekcije</string>
-    <string name="ib_iv_btn_send_desc">Pošalji poruku za ćaskanje</string>
+    <string name="ib_iv_btn_send_desc">Pošalji poruku u razgovoru</string>
     <string name="ib_iv_btn_send_attachment_desc">Pošaljite prilog</string>
-    <string name="ib_iv_input_border_desc">Gornja granica</string>
+    <string name="ib_iv_input_border_desc">Gornji rub</string>
     <string name="ib_chat_allowed_attachment_size_exceeded">Prekoračena je maksimalna dozvoljena veličina priloga</string>
     <string name="ib_chat_permissions_not_granted_title">Dozvole nisu odobrene</string>
     <string name="ib_chat_permissions_not_granted_message">Možete ih odobriti u postavkama aplikacije.</string>
     <string name="ib_chat_cant_create_attachment">Nije moguće kreirati prilog iz odabrane datoteke</string>
-    <string name="ib_chat_ok">Uredu</string>
+    <string name="ib_chat_ok">U redu</string>
     <string name="ib_chat_error">Nešto nije u redu</string>
     <string name="ib_chat_error_title">Nije moguće učitati chat</string>
     <string name="ib_chat_error_code">Kôd greške: %1$s.</string>
@@ -26,7 +26,7 @@
     <string name="ib_chat_attachments_select_file">Odaberite datoteku</string>
     <string name="ib_chat_attachments_select_from_gallery">Odaberite iz galerije</string>
     <string name="ib_chat_error_description">Pokušajte ponovo kasnije ili kontaktirajte podršku za korisnike.</string>
-    <string name="ib_chat_refresh">Osvežite</string>
+    <string name="ib_chat_refresh">Osvježi</string>
     <string name="ib_chat_attachment_pdf_page_desc">Stranica dokumenta</string>
     <string name="ib_chat_attachment_preview_failed">Pregled nije dostupan za ovaj prilog</string>
     <string name="ib_chat_back">Nazad</string>

@@ -14,4 +14,25 @@
     <string name="mm_button_settings">설정</string>
     <string name="mm_post_notifications_settings_title">알림 설정 업데이트</string>
     <string name="mm_post_notifications_settings_message">애플리케이션이 항상 푸시 알림을 보내도록 허용하여 앱이 닫혀 있거나 사용 중이 아닌 경우에도 알림을 트리거할 수 있도록 합니다.</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s 진동</string>
+    <string name="mm_notification_channel_sound">%1$s 소리</string>
+    <string name="mm_notification_channel_quiet">%1$s 무음</string>
+    <string name="mm_notification_channel_high_priority">%1$s 높은 우선순위</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s 높은 우선순위, 진동</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s 높은 우선순위, 소리</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s 높은 우선순위, 무음</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s 진동</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s 높은 우선순위</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s 높은 우선순위, 진동</string>
+    <string name="mm_notification_channel_fallback">%1$s 알림</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s 알림, 진동</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s 알림, 소리</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s 알림, 무음</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s 알림, 높은 우선순위</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s 알림, 높은 우선순위, 진동</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s 알림, 높은 우선순위, 소리</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s 알림, 높은 우선순위, 무음</string>
 </resources>

@@ -11,7 +11,28 @@
     <string name="mm_button_decline">Avslå</string>
     <string name="mm_button_cancel">Avbryt</string>
     <string name="mm_button_open">Åpne</string>
-    <string name="mm_button_settings">innstillinger</string>
+    <string name="mm_button_settings">Innstillinger</string>
     <string name="mm_post_notifications_settings_title">Oppdater varslingsinnstillinger</string>
     <string name="mm_post_notifications_settings_message">Tillat at appen sender push-varsler hele tiden for å la den utløse varsler selv når appen er stengt eller ikke er i bruk</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Vibrasjon</string>
+    <string name="mm_notification_channel_sound">%1$s Lyd</string>
+    <string name="mm_notification_channel_quiet">%1$s Lydløs</string>
+    <string name="mm_notification_channel_high_priority">%1$s Høy prioritet</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Høy prioritet, Vibrasjon</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Høy prioritet, Lyd</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Høy prioritet, Lydløs</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Vibrasjon</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Høy prioritet</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Høy prioritet, Vibrasjon</string>
+    <string name="mm_notification_channel_fallback">%1$s Varsler</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Varsler, Vibrasjon</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Varsler, Lyd</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Varsler, Lydløs</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Varsler, Høy prioritet</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Varsler, Høy prioritet, Vibrasjon</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Varsler, Høy prioritet, Lyd</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Varsler, Høy prioritet, Lydløs</string>
 </resources>

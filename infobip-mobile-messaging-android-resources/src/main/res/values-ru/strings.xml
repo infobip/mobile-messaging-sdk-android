@@ -14,4 +14,25 @@
     <string name="mm_button_settings">Настройки</string>
     <string name="mm_post_notifications_settings_title">Обновить настройки уведомлений</string>
     <string name="mm_post_notifications_settings_message">Разрешить приложению постоянно отправлять push-уведомления, чтобы оно могло запускать уведомления, даже когда приложение закрыто или не используется.</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Вибрация</string>
+    <string name="mm_notification_channel_sound">%1$s Звук</string>
+    <string name="mm_notification_channel_quiet">%1$s Без звука</string>
+    <string name="mm_notification_channel_high_priority">%1$s Высокий приоритет</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Высокий приоритет, Вибрация</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Высокий приоритет, Звук</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Высокий приоритет, Без звука</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Вибрация</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Высокий приоритет</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Высокий приоритет, Вибрация</string>
+    <string name="mm_notification_channel_fallback">%1$s Уведомления</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Уведомления, Вибрация</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Уведомления, Звук</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Уведомления, Без звука</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Уведомления, Высокий приоритет</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Уведомления, Высокий приоритет, Вибрация</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Уведомления, Высокий приоритет, Звук</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Уведомления, Высокий приоритет, Без звука</string>
 </resources>

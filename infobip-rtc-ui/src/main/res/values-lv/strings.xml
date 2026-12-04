@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings.xml
+  Infobip RTC UI
+
+  Copyright (c) 2016-2026 Infobip Limited
+  Licensed under the Apache License, Version 2.0
+-->
+<resources>
+    <string name="mm_audio_permission_required">Lai apstrādātu zvanus, ir nepieciešama atļauja izmantot mikrofonu.</string>
+    <string name="mm_bt_connect_permission_required">Lai zvaniem izmantotu ar Bluetooth savienotu ierīci, ir nepieciešama Bluetooth savienojuma atļauja.</string>
+    <string name="mm_read_phone_state_permission_required">Lai izvairītos no vienlaicīgiem WebRTC un mobilā tīkla zvaniem, ir nepieciešama atļauja piekļūt tālruņa statusam.</string>
+    <string name="mm_call_finished">Zvans pabeigts</string>
+    <string name="mm_call_weak_internet_connection">Jūsu tīkls izraisa sliktu zvana kvalitāti</string>
+    <string name="mm_calls_notification_channel">Zvani</string>
+    <string name="mm_cancel">Atcelt</string>
+    <string name="mm_flip_camera">Pārslēgt kameru</string>
+    <string name="mm_hangup">Beigt zvanu</string>
+    <string name="mm_in_call">Notiek zvans</string>
+    <string name="mm_in_call_notification_channel">Notiek zvans</string>
+    <string name="mm_incoming_call">Ienākošais zvans</string>
+    <string name="mm_microphone">Mikrofons</string>
+    <string name="mm_microphone_muted">Skaņa izslēgta</string>
+    <string name="mm_mute">Izslēgt skaņu</string>
+    <string name="mm_notification_permission_required_declining_call">Nav paziņojumu atļaujas. Ienākošais zvans tiek noraidīts.</string>
+    <string name="mm_read_phone_state_permission_required_declining_call">Nav atļaujas piekļūt tālruņa statusam. Ienākošais zvans tiek noraidīts.</string>
+    <string name="mm_ongoing_cellular_call_declining_call">Notiek mobilā tīkla zvans. Ienākošais zvans tiek noraidīts.</string>
+    <string name="mm_ongoing_cellular_call_call_finished">Notiek mobilā tīkla zvans. Zvans pabeigts.</string>
+    <string name="mm_ok">Labi</string>
+    <string name="mm_call_registration_notification_channel">Reģistrācija zvanu pakalpojumā</string>
+    <string name="mm_call_registration_notification_description">Notiek reģistrācija zvanu pakalpojumā</string>
+    <string name="mm_screen_share">Kopīgot ekrānu</string>
+    <string name="mm_screen_sharing">Ekrāna kopīgošana</string>
+    <string name="mm_screen_sharing_description">Jūsu ekrāns tiek kopīgots</string>
+    <string name="mm_speaker">Skaļrunis</string>
+    <string name="mm_unknown">Nezināms</string>
+    <string name="mm_unknown_error">Nezināma kļūda</string>
+    <string name="mm_unmute">Ieslēgt skaņu</string>
+    <string name="mm_video">Video</string>
+    <string name="mm_video_call">Videozvans</string>
+    <string name="mm_video_permission_required">Videozvaniem ir nepieciešama atļauja izmantot kameru.</string>
+    <string name="mm_your_microphone_is_muted">Jūsu mikrofona skaņa ir izslēgta</string>
+    <string name="mm_you_are_sharing_a_screen">Jūs kopīgojat ekrānu.</string>
+    <string name="mm_stop_sharing_screen"><u>Pārtraukt ekrāna kopīgošanu</u></string>
+    <string name="mm_connection_problems">Zvans tika atvienots. Notiek atkārtota savienojuma izveide…</string>
+</resources>

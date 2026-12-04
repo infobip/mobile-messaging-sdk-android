@@ -8,6 +8,7 @@ val mmAppCompatVersion = providers.gradleProperty("mm_appCompatVersion").get()
 val mmConstraintLayoutVersion = providers.gradleProperty("mm_constraintLayoutVersion").get()
 val mmMaterialVersion = providers.gradleProperty("mm_materialVersion").get()
 val mmAndroidJunitVersion = providers.gradleProperty("mm_androidJunitVersion").get()
+val mmAndroidTestRunnerVersion = providers.gradleProperty("mm_androidTestRunnerVersion").get()
 val mmJunitVersion = providers.gradleProperty("mm_junitVersion").get()
 val mmDesugarJdkVersion = providers.gradleProperty("mm_desugarJdkVersion").get()
 
@@ -125,6 +126,7 @@ tasks.named("sonarResolver") {
 dependencies {
     implementation("androidx.constraintlayout:constraintlayout:$mmConstraintLayoutVersion")
     testImplementation("junit:junit:$mmJunitVersion")
+    androidTestImplementation("androidx.test:runner:$mmAndroidTestRunnerVersion")
     androidTestImplementation("androidx.test.ext:junit:$mmAndroidJunitVersion")
 
     implementation(project(":infobip-mobile-messaging-android-chat-sdk"))

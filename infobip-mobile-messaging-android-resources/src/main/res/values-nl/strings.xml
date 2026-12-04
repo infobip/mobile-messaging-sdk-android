@@ -14,4 +14,25 @@
     <string name="mm_button_settings">Instellingen</string>
     <string name="mm_post_notifications_settings_title">Meldingsinstellingen updaten</string>
     <string name="mm_post_notifications_settings_message">Toestaan dat de app de hele tijd pushmeldingen verzendt om meldingen te activeren, zelfs wanneer de app is gesloten of niet in gebruik is</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Trilling</string>
+    <string name="mm_notification_channel_sound">%1$s Geluid</string>
+    <string name="mm_notification_channel_quiet">%1$s Stil</string>
+    <string name="mm_notification_channel_high_priority">%1$s Hoge prioriteit</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Hoge prioriteit, Trilling</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Hoge prioriteit, Geluid</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Hoge prioriteit, Stil</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Trilling</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Hoge prioriteit</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Hoge prioriteit, Trilling</string>
+    <string name="mm_notification_channel_fallback">%1$s Meldingen</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Meldingen, Trilling</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Meldingen, Geluid</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Meldingen, Stil</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Meldingen, Hoge prioriteit</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Meldingen, Hoge prioriteit, Trilling</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Meldingen, Hoge prioriteit, Geluid</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Meldingen, Hoge prioriteit, Stil</string>
 </resources>

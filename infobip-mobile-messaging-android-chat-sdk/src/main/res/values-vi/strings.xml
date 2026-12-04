@@ -16,11 +16,11 @@
     <string name="ib_chat_permissions_not_granted_title">Quyền không được cấp</string>
     <string name="ib_chat_permissions_not_granted_message">Bạn có thể cấp chúng trong cài đặt ứng dụng.</string>
     <string name="ib_chat_cant_create_attachment">Không thể tạo tệp đính kèm từ tệp đã chọn</string>
-    <string name="ib_chat_ok">ĐƯỢC RỒI</string>
+    <string name="ib_chat_ok">OK</string>
     <string name="ib_chat_error">Đã xảy ra lỗi</string>
     <string name="ib_chat_error_title">Không thể tải cuộc trò chuyện</string>
     <string name="ib_chat_error_code">Mã lỗi: %1$s.</string>
-    <string name="ib_chat_save">Cứu</string>
+    <string name="ib_chat_save">Lưu</string>
     <string name="ib_chat_attachments_take_a_photo">Chụp ảnh</string>
     <string name="ib_chat_attachments_record_video">Ghi lại video</string>
     <string name="ib_chat_attachments_select_file">Chọn Tệp</string>

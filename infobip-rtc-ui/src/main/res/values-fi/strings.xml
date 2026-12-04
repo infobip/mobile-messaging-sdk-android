@@ -8,14 +8,14 @@
 -->
 <resources>
     <string name="mm_audio_permission_required">Puheluiden käsittelyyn tarvitaan äänilupa.</string>
-    <string name="mm_bt_connect_permission_required">Bluetooth-yhteyden käyttöoikeus vaaditaan, jotta voit käyttää Bluetooth-yhteyttä laitettasi puheluihin.</string>
+    <string name="mm_bt_connect_permission_required">Bluetooth-yhteyden käyttöoikeus tarvitaan Bluetooth-laitteen käyttämiseen puheluissa.</string>
     <string name="mm_read_phone_state_permission_required">Puhelintilan lupa vaaditaan, jotta vältetään rinnakkaiset WebRTC- ja matkapuhelinpuhelut.</string>
     <string name="mm_call_finished">Puhelu päättynyt</string>
     <string name="mm_call_weak_internet_connection">Verkkosi aiheuttaa huonon puhelun laadun</string>
     <string name="mm_calls_notification_channel">Puhelut</string>
-    <string name="mm_cancel">Peruuttaa</string>
+    <string name="mm_cancel">Peruuta</string>
     <string name="mm_flip_camera">Käännä kamera</string>
-    <string name="mm_hangup">Odota</string>
+    <string name="mm_hangup">Lopeta puhelu</string>
     <string name="mm_in_call">Puhelussa</string>
     <string name="mm_in_call_notification_channel">Puhelussa</string>
     <string name="mm_incoming_call">Saapuva puhelu</string>
@@ -27,8 +27,8 @@
     <string name="mm_ongoing_cellular_call_declining_call">Matkapuhelinpuhelu on meneillään. Tulevan puhelun hylkääminen.</string>
     <string name="mm_ongoing_cellular_call_call_finished">Matkapuhelinpuhelu on meneillään. Puhelu päättynyt.</string>
     <string name="mm_ok">Ok</string>
-    <string name="mm_call_registration_notification_channel">Soiton rekisteröinti</string>
-    <string name="mm_call_registration_notification_description">Ilmoittautuminen puheluun on käynnissä</string>
+    <string name="mm_call_registration_notification_channel">Rekisteröinti puhelupalveluun</string>
+    <string name="mm_call_registration_notification_description">Rekisteröinti puhelupalveluun on käynnissä</string>
     <string name="mm_screen_share">Näytön jako</string>
     <string name="mm_screen_sharing">Näytön jakaminen</string>
     <string name="mm_screen_sharing_description">Näyttösi on jaettu</string>
@@ -40,7 +40,7 @@
     <string name="mm_video_call">Videopuhelu</string>
     <string name="mm_video_permission_required">Videopuheluihin tarvitaan kameran lupa.</string>
     <string name="mm_your_microphone_is_muted">Mikrofonisi on mykistetty</string>
-    <string name="mm_you_are_sharing_a_screen">Olet jakamassa näytön.</string>
+    <string name="mm_you_are_sharing_a_screen">Jaat näyttöä.</string>
     <string name="mm_stop_sharing_screen"><u>Lopeta näytön jakaminen</u></string>
     <string name="mm_connection_problems">Puhelu katkesi. Yritetään yhdistää uudelleen…</string>
 </resources>

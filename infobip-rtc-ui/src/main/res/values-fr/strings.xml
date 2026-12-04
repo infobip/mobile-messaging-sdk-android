@@ -21,19 +21,19 @@
     <string name="mm_incoming_call">Appel entrant</string>
     <string name="mm_microphone">Microphone</string>
     <string name="mm_microphone_muted">En sourdine</string>
-    <string name="mm_mute">Muet</string>
+    <string name="mm_mute">Couper le micro</string>
     <string name="mm_notification_permission_required_declining_call">Autorisation de notification manquante. Refuser l\'appel entrant.</string>
     <string name="mm_read_phone_state_permission_required_declining_call">Autorisation d\'état du téléphone manquante. Appel entrant refusé.</string>
     <string name="mm_ongoing_cellular_call_declining_call">Un appel cellulaire est en cours. Appel entrant refusé.</string>
     <string name="mm_ongoing_cellular_call_call_finished">Un appel cellulaire est en cours. Appel terminé.</string>
     <string name="mm_ok">D\'accord</string>
-    <string name="mm_call_registration_notification_channel">Enregistrement d\'appel</string>
-    <string name="mm_call_registration_notification_description">L\'enregistrement de l\'appel est en cours</string>
+    <string name="mm_call_registration_notification_channel">Inscription au service d\'appels</string>
+    <string name="mm_call_registration_notification_description">Inscription au service d\'appels en cours</string>
     <string name="mm_screen_share">Partage d\'écran</string>
     <string name="mm_screen_sharing">Partage d\'écran</string>
     <string name="mm_screen_sharing_description">Votre écran est partagé</string>
-    <string name="mm_speaker">Conférencier</string>
-    <string name="mm_unknown">Inconnue</string>
+    <string name="mm_speaker">Haut-parleur</string>
+    <string name="mm_unknown">Inconnu</string>
     <string name="mm_unknown_error">Erreur inconnue</string>
     <string name="mm_unmute">Rétablir le son</string>
     <string name="mm_video">Vidéo</string>
@@ -42,5 +42,5 @@
     <string name="mm_your_microphone_is_muted">Votre micro est coupé</string>
     <string name="mm_you_are_sharing_a_screen">Vous partagez un écran.</string>
     <string name="mm_stop_sharing_screen"><u>Arrêter de partager l\'écran</u></string>
-    <string name="mm_connection_problems">L\'appel a été déconnecté. J\'essaie de me reconnecter…</string>
+    <string name="mm_connection_problems">L\'appel a été déconnecté. Tentative de reconnexion…</string>
 </resources>

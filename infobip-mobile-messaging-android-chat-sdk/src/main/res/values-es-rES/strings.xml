@@ -16,11 +16,11 @@
     <string name="ib_chat_permissions_not_granted_message">Puede otorgarlos en la configuración de la aplicación.</string>
     <string name="ib_chat_message_hint">Enviar un mensaje...</string>
     <string name="ib_chat_cant_create_attachment">No se puede crear un archivo adjunto desde el archivo seleccionado</string>
-    <string name="ib_chat_ok">DE ACUERDO</string>
+    <string name="ib_chat_ok">Aceptar</string>
     <string name="ib_chat_error">Algo salió mal</string>
     <string name="ib_chat_error_title">No se pudo cargar el chat</string>
     <string name="ib_chat_error_code">Código de error: %1$s.</string>
-    <string name="ib_chat_save">Ahorrar</string>
+    <string name="ib_chat_save">Guardar</string>
     <string name="ib_chat_attachments_take_a_photo">Tomar una foto</string>
     <string name="ib_chat_attachments_record_video">Grabar video</string>
     <string name="ib_chat_attachments_select_file">Seleccionar archivo</string>

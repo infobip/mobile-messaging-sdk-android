@@ -26,14 +26,14 @@
     <string name="mm_read_phone_state_permission_required_declining_call">電話の状態の許可がありません。着信を拒否します。</string>
     <string name="mm_ongoing_cellular_call_declining_call">携帯電話の通話が継続中です。着信を拒否します。</string>
     <string name="mm_ongoing_cellular_call_call_finished">携帯電話の通話が継続中です。通話が終了しました。</string>
-    <string name="mm_ok">Ok</string>
+    <string name="mm_ok">OK</string>
     <string name="mm_call_registration_notification_channel">通話登録</string>
     <string name="mm_call_registration_notification_description">通話登録中です</string>
     <string name="mm_screen_share">画面共有</string>
     <string name="mm_screen_sharing">画面共有</string>
     <string name="mm_screen_sharing_description">あなたの画面は共有されています</string>
     <string name="mm_speaker">スピーカー</string>
-    <string name="mm_unknown">わからない</string>
+    <string name="mm_unknown">不明</string>
     <string name="mm_unknown_error">未知のエラー</string>
     <string name="mm_unmute">ミュート解除</string>
     <string name="mm_video">ビデオ</string>

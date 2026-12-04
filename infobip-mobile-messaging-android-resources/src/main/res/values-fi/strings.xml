@@ -11,7 +11,28 @@
     <string name="mm_button_decline">Hylkää</string>
     <string name="mm_button_open">Avaa</string>
     <string name="mm_button_cancel">Peruuta</string>
-    <string name="mm_button_settings">asetukset</string>
+    <string name="mm_button_settings">Asetukset</string>
     <string name="mm_post_notifications_settings_title">Päivitä ilmoitusasetukset</string>
     <string name="mm_post_notifications_settings_message">Salli sovelluksen lähettää push-ilmoituksia koko ajan, jotta se laukaisee ilmoituksia, vaikka sovellus olisi suljettu tai ei ole käytössä</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Värinä</string>
+    <string name="mm_notification_channel_sound">%1$s Ääni</string>
+    <string name="mm_notification_channel_quiet">%1$s Äänetön</string>
+    <string name="mm_notification_channel_high_priority">%1$s Korkea prioriteetti</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Korkea prioriteetti, Värinä</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Korkea prioriteetti, Ääni</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Korkea prioriteetti, Äänetön</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Värinä</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Korkea prioriteetti</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Korkea prioriteetti, Värinä</string>
+    <string name="mm_notification_channel_fallback">%1$s Ilmoitukset</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Ilmoitukset, Värinä</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Ilmoitukset, Ääni</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Ilmoitukset, Äänetön</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Ilmoitukset, Korkea prioriteetti</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Ilmoitukset, Korkea prioriteetti, Värinä</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Ilmoitukset, Korkea prioriteetti, Ääni</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Ilmoitukset, Korkea prioriteetti, Äänetön</string>
 </resources>

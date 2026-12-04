@@ -10,7 +10,7 @@
     <string name="ib_chat_no_connection">Nema veze</string>
     <string name="ib_iv_btn_send_desc">Pošalji chat poruku</string>
     <string name="ib_iv_btn_send_attachment_desc">Pošalji prilog</string>
-    <string name="ib_iv_input_border_desc">Gornja granica</string>
+    <string name="ib_iv_input_border_desc">Gornji rub</string>
     <string name="ib_chat_allowed_attachment_size_exceeded">Premašena je najveća dopuštena veličina privitka</string>
     <string name="ib_chat_permissions_not_granted_title">Dozvole nisu odobrene</string>
     <string name="ib_chat_permissions_not_granted_message">Možete ih odobriti u postavkama programa.</string>
@@ -20,13 +20,13 @@
     <string name="ib_chat_error">Nešto nije u redu</string>
     <string name="ib_chat_error_title">Nije moguće učitati chat</string>
     <string name="ib_chat_error_code">Kôd pogreške: %1$s.</string>
-    <string name="ib_chat_save">Uštedjeti</string>
+    <string name="ib_chat_save">Spremi</string>
     <string name="ib_chat_attachments_take_a_photo">Fotografirati</string>
     <string name="ib_chat_attachments_record_video">Snimite video</string>
     <string name="ib_chat_attachments_select_file">Odaberite datoteku</string>
     <string name="ib_chat_attachments_select_from_gallery">Odaberite iz galerije</string>
     <string name="ib_chat_error_description">Pokušajte ponovo kasnije ili obratite se korisničkoj podršci.</string>
-    <string name="ib_chat_refresh">Osvežavanje</string>
+    <string name="ib_chat_refresh">Osvježi</string>
     <string name="ib_chat_attachment_pdf_page_desc">Stranica dokumenta</string>
     <string name="ib_chat_attachment_preview_failed">Pregled nije dostupan za ovaj privitak</string>
     <string name="ib_chat_back">Natrag</string>

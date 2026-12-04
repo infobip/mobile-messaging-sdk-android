@@ -14,4 +14,24 @@
     <string name="mm_button_settings">设置</string>
     <string name="mm_post_notifications_settings_title">更改通知设置</string>
     <string name="mm_post_notifications_settings_message">始终允许推送通知，使应用可在被关闭或未被使用时发送通知</string>
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s 振动</string>
+    <string name="mm_notification_channel_sound">%1$s 提示音</string>
+    <string name="mm_notification_channel_quiet">%1$s 静音</string>
+    <string name="mm_notification_channel_high_priority">%1$s 高优先级</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s 高优先级，振动</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s 高优先级，提示音</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s 高优先级，静音</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s 振动</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s 高优先级</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s 高优先级，振动</string>
+    <string name="mm_notification_channel_fallback">%1$s 通知</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s 通知，振动</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s 通知，提示音</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s 通知，静音</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s 通知，高优先级</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s 通知，高优先级，振动</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s 通知，高优先级，提示音</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s 通知，高优先级，静音</string>
 </resources>

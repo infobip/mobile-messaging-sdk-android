@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings.xml
+  Infobip RTC UI
+
+  Copyright (c) 2016-2026 Infobip Limited
+  Licensed under the Apache License, Version 2.0
+-->
+<resources>
+    <string name="mm_audio_permission_required">Απαιτείται άδεια χρήσης μικροφώνου για τη διαχείριση κλήσεων.</string>
+    <string name="mm_bt_connect_permission_required">Απαιτείται άδεια σύνδεσης Bluetooth για τη χρήση της συνδεδεμένης συσκευής Bluetooth σε κλήσεις.</string>
+    <string name="mm_read_phone_state_permission_required">Απαιτείται άδεια πρόσβασης στην κατάσταση του τηλεφώνου για την αποφυγή ταυτόχρονων κλήσεων WebRTC και κινητής τηλεφωνίας.</string>
+    <string name="mm_call_finished">Η κλήση ολοκληρώθηκε</string>
+    <string name="mm_call_weak_internet_connection">Το δίκτυό σας προκαλεί χαμηλή ποιότητα κλήσης</string>
+    <string name="mm_calls_notification_channel">Κλήσεις</string>
+    <string name="mm_cancel">Ακύρωση</string>
+    <string name="mm_flip_camera">Εναλλαγή κάμερας</string>
+    <string name="mm_hangup">Τερματισμός κλήσης</string>
+    <string name="mm_in_call">Σε κλήση</string>
+    <string name="mm_in_call_notification_channel">Σε κλήση</string>
+    <string name="mm_incoming_call">Εισερχόμενη κλήση</string>
+    <string name="mm_microphone">Μικρόφωνο</string>
+    <string name="mm_microphone_muted">Σε σίγαση</string>
+    <string name="mm_mute">Σίγαση</string>
+    <string name="mm_notification_permission_required_declining_call">Δεν έχει δοθεί άδεια ειδοποιήσεων. Η εισερχόμενη κλήση απορρίπτεται.</string>
+    <string name="mm_read_phone_state_permission_required_declining_call">Δεν έχει δοθεί άδεια πρόσβασης στην κατάσταση του τηλεφώνου. Η εισερχόμενη κλήση απορρίπτεται.</string>
+    <string name="mm_ongoing_cellular_call_declining_call">Υπάρχει κλήση κινητής τηλεφωνίας σε εξέλιξη. Η εισερχόμενη κλήση απορρίπτεται.</string>
+    <string name="mm_ongoing_cellular_call_call_finished">Υπάρχει κλήση κινητής τηλεφωνίας σε εξέλιξη. Η κλήση ολοκληρώθηκε.</string>
+    <string name="mm_ok">Εντάξει</string>
+    <string name="mm_call_registration_notification_channel">Εγγραφή στην υπηρεσία κλήσεων</string>
+    <string name="mm_call_registration_notification_description">Εγγραφή στην υπηρεσία κλήσεων σε εξέλιξη</string>
+    <string name="mm_screen_share">Κοινή χρήση οθόνης</string>
+    <string name="mm_screen_sharing">Κοινή χρήση οθόνης</string>
+    <string name="mm_screen_sharing_description">Η οθόνη σας κοινοποιείται</string>
+    <string name="mm_speaker">Ηχείο</string>
+    <string name="mm_unknown">Άγνωστος</string>
+    <string name="mm_unknown_error">Άγνωστο σφάλμα</string>
+    <string name="mm_unmute">Άρση σίγασης</string>
+    <string name="mm_video">Βίντεο</string>
+    <string name="mm_video_call">Βιντεοκλήση</string>
+    <string name="mm_video_permission_required">Απαιτείται άδεια χρήσης κάμερας για βιντεοκλήσεις.</string>
+    <string name="mm_your_microphone_is_muted">Το μικρόφωνό σας είναι σε σίγαση</string>
+    <string name="mm_you_are_sharing_a_screen">Κοινοποιείτε την οθόνη σας.</string>
+    <string name="mm_stop_sharing_screen"><u>Διακοπή κοινής χρήσης οθόνης</u></string>
+    <string name="mm_connection_problems">Η κλήση αποσυνδέθηκε. Γίνεται προσπάθεια επανασύνδεσης…</string>
+</resources>

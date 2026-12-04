@@ -14,4 +14,25 @@
     <string name="mm_button_settings">Beállítások</string>
     <string name="mm_post_notifications_settings_title">Frissítse az értesítési beállításokat</string>
     <string name="mm_post_notifications_settings_message">Engedélyezze az alkalmazás számára, hogy folyamatosan push értesítéseket küldjön, hogy akkor is értesítéseket indítson el, ha az alkalmazás be van zárva vagy nincs használatban</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Rezgés</string>
+    <string name="mm_notification_channel_sound">%1$s Hang</string>
+    <string name="mm_notification_channel_quiet">%1$s Csendes</string>
+    <string name="mm_notification_channel_high_priority">%1$s Magas prioritás</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Magas prioritás, Rezgés</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Magas prioritás, Hang</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Magas prioritás, Csendes</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Rezgés</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Magas prioritás</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Magas prioritás, Rezgés</string>
+    <string name="mm_notification_channel_fallback">%1$s Értesítések</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Értesítések, Rezgés</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Értesítések, Hang</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Értesítések, Csendes</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Értesítések, Magas prioritás</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Értesítések, Magas prioritás, Rezgés</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Értesítések, Magas prioritás, Hang</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Értesítések, Magas prioritás, Csendes</string>
 </resources>

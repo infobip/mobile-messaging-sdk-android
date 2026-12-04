@@ -14,4 +14,25 @@
     <string name="mm_button_settings">Cài đặt</string>
     <string name="mm_post_notifications_settings_title">Cập nhật cài đặt thông báo</string>
     <string name="mm_post_notifications_settings_message">Cho phép ứng dụng gửi thông báo đẩy mọi lúc để cho phép ứng dụng kích hoạt thông báo ngay cả khi ứng dụng bị đóng hoặc không được sử dụng</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Rung</string>
+    <string name="mm_notification_channel_sound">%1$s Âm thanh</string>
+    <string name="mm_notification_channel_quiet">%1$s Im lặng</string>
+    <string name="mm_notification_channel_high_priority">%1$s Ưu tiên cao</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Ưu tiên cao, Rung</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Ưu tiên cao, Âm thanh</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Ưu tiên cao, Im lặng</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Rung</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Ưu tiên cao</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Ưu tiên cao, Rung</string>
+    <string name="mm_notification_channel_fallback">%1$s Thông báo</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Thông báo, Rung</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Thông báo, Âm thanh</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Thông báo, Im lặng</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Thông báo, Ưu tiên cao</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Thông báo, Ưu tiên cao, Rung</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Thông báo, Ưu tiên cao, Âm thanh</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Thông báo, Ưu tiên cao, Im lặng</string>
 </resources>

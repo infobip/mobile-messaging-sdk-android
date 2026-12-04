@@ -7,40 +7,40 @@
   Licensed under the Apache License, Version 2.0
 -->
 <resources>
-    <string name="mm_audio_permission_required">Audio dozvola zahteva preuzimanje poziva.</string>
+    <string name="mm_audio_permission_required">Za upravljanje pozivima potrebna je dozvola za mikrofon.</string>
     <string name="mm_bt_connect_permission_required">Bluetooth dozvola za povezivanje je potrebna za korišćenje Bluetooth povezanog uređaja za pozive.</string>
     <string name="mm_read_phone_state_permission_required">Potrebna je dozvola za stanje telefona da bi se izbegli paralelni WebRTC i mobilni pozivi.</string>
     <string name="mm_call_finished">Poziv završen</string>
     <string name="mm_call_weak_internet_connection">Vaš internet izaziva loš kvalitet poziva</string>
-    <string name="mm_calls_notification_channel">Poziv</string>
+    <string name="mm_calls_notification_channel">Pozivi</string>
     <string name="mm_cancel">Otkaži</string>
-    <string name="mm_flip_camera">Okretanje fotoaparata</string>
-    <string name="mm_hangup">Prekinuti</string>
+    <string name="mm_flip_camera">Promeni kameru</string>
+    <string name="mm_hangup">Prekini poziv</string>
     <string name="mm_in_call">U pozivu</string>
     <string name="mm_in_call_notification_channel">U pozivu</string>
-    <string name="mm_incoming_call">Dolazeći poziv</string>
+    <string name="mm_incoming_call">Dolazni poziv</string>
     <string name="mm_microphone">Mikrofon</string>
-    <string name="mm_microphone_muted">Mutirano</string>
-    <string name="mm_mute">Isključen zvuk</string>
-    <string name="mm_notification_permission_required_declining_call">Absentis notitia licentia. Declinatio advenientis voco.</string>
+    <string name="mm_microphone_muted">Zvuk isključen</string>
+    <string name="mm_mute">Isključi zvuk</string>
+    <string name="mm_notification_permission_required_declining_call">Nedostaje dozvola za obaveštenja. Dolazni poziv se odbija.</string>
     <string name="mm_read_phone_state_permission_required_declining_call">Nedostaje dozvola telefonskog stanja. Odbijanje dolaznog poziva.</string>
     <string name="mm_ongoing_cellular_call_declining_call">U toku je mobilni poziv. Odbijanje dolaznog poziva.</string>
     <string name="mm_ongoing_cellular_call_call_finished">U toku je mobilni poziv. Poziv je završen.</string>
     <string name="mm_ok">U redu</string>
-    <string name="mm_call_registration_notification_channel">Vocationem registration</string>
-    <string name="mm_call_registration_notification_description">Adaequationis user notitia</string>
+    <string name="mm_call_registration_notification_channel">Registracija za pozive</string>
+    <string name="mm_call_registration_notification_description">Registracija za pozive je u toku</string>
     <string name="mm_screen_share">Deljenje ekrana</string>
-    <string name="mm_screen_sharing">Podela ekrana</string>
+    <string name="mm_screen_sharing">Deljenje ekrana</string>
     <string name="mm_screen_sharing_description">Vaš ekran se deli</string>
     <string name="mm_speaker">Zvučnik</string>
     <string name="mm_unknown">Nepoznat</string>
-    <string name="mm_unknown_error">Nepoznat korisnik</string>
-    <string name="mm_unmute">Uključite zvuk</string>
+    <string name="mm_unknown_error">Nepoznata greška</string>
+    <string name="mm_unmute">Uključi zvuk</string>
     <string name="mm_video">Video</string>
-    <string name="mm_video_call">Video poziv</string>
-    <string name="mm_video_permission_required">Dozvolite kameru  za video poziv.</string>
-    <string name="mm_your_microphone_is_muted">Vaš mikrofon je mutiran.</string>
+    <string name="mm_video_call">Video-poziv</string>
+    <string name="mm_video_permission_required">Za video-pozive potrebna je dozvola za kameru.</string>
+    <string name="mm_your_microphone_is_muted">Vaš mikrofon je isključen.</string>
     <string name="mm_you_are_sharing_a_screen">Delite ekran.</string>
     <string name="mm_stop_sharing_screen"><u>Zaustavite deljenje ekrana</u></string>
-    <string name="mm_connection_problems">Poziv je prekinut. Pokušavam da se ponovo povežem…</string>
+    <string name="mm_connection_problems">Poziv je prekinut. Pokušaj ponovnog povezivanja…</string>
 </resources>

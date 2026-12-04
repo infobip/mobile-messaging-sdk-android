@@ -13,5 +13,26 @@
     <string name="mm_button_open">Buka</string>
     <string name="mm_button_settings">Tetapan</string>
     <string name="mm_post_notifications_settings_title">Kemas kini tetapan pemberitahuan</string>
-    <string name="mm_post_notifications_settings_message">Benarkan aplikasi menghantar pemberitahuan tolak sepanjang masa untuk membiarkannya mencetuskan pemberitahuan walaupun apabila apl ditutup atau tidak digunakan</string>
+    <string name="mm_post_notifications_settings_message">Benarkan aplikasi menghantar pemberitahuan push pada bila-bila masa, walaupun aplikasi ditutup atau tidak digunakan.</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Getaran</string>
+    <string name="mm_notification_channel_sound">%1$s Bunyi</string>
+    <string name="mm_notification_channel_quiet">%1$s Senyap</string>
+    <string name="mm_notification_channel_high_priority">%1$s Keutamaan tinggi</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Keutamaan tinggi, Getaran</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Keutamaan tinggi, Bunyi</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Keutamaan tinggi, Senyap</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Getaran</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Keutamaan tinggi</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Keutamaan tinggi, Getaran</string>
+    <string name="mm_notification_channel_fallback">%1$s Pemberitahuan</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Pemberitahuan, Getaran</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Pemberitahuan, Bunyi</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Pemberitahuan, Senyap</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Pemberitahuan, Keutamaan tinggi</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Pemberitahuan, Keutamaan tinggi, Getaran</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Pemberitahuan, Keutamaan tinggi, Bunyi</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Pemberitahuan, Keutamaan tinggi, Senyap</string>
 </resources>

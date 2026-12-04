@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings.xml
+  Mobile Messaging SDK
+
+  Copyright (c) 2016-2026 Infobip Limited
+  Licensed under the Apache License, Version 2.0
+-->
+<resources>
+    <string name="mm_button_accept">Pieņemt</string>
+    <string name="mm_button_decline">Noraidīt</string>
+    <string name="mm_button_open">Atvērt</string>
+    <string name="mm_button_cancel">Atcelt</string>
+    <string name="mm_button_settings">Iestatījumi</string>
+    <string name="mm_post_notifications_settings_title">Atjaunināt paziņojumu iestatījumus</string>
+    <string name="mm_post_notifications_settings_message">Atļaujiet lietotnei jebkurā laikā sūtīt pašpiegādes paziņojumus, pat ja tā ir aizvērta vai netiek izmantota.</string>
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Vibrācija</string>
+    <string name="mm_notification_channel_sound">%1$s Skaņa</string>
+    <string name="mm_notification_channel_quiet">%1$s Klusums</string>
+    <string name="mm_notification_channel_high_priority">%1$s Augsta prioritāte</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Augsta prioritāte, Vibrācija</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Augsta prioritāte, Skaņa</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Augsta prioritāte, Klusums</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Vibrācija</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Augsta prioritāte</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Augsta prioritāte, Vibrācija</string>
+    <string name="mm_notification_channel_fallback">%1$s Paziņojumi</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Paziņojumi, Vibrācija</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Paziņojumi, Skaņa</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Paziņojumi, Klusums</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Paziņojumi, Augsta prioritāte</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Paziņojumi, Augsta prioritāte, Vibrācija</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Paziņojumi, Augsta prioritāte, Skaņa</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Paziņojumi, Augsta prioritāte, Klusums</string>
+</resources>

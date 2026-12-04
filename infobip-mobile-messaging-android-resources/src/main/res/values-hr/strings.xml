@@ -14,4 +14,25 @@
     <string name="mm_button_settings">Postavke</string>
     <string name="mm_post_notifications_settings_title">Ažurirajte postavke obavijesti</string>
     <string name="mm_post_notifications_settings_message">Dopusti aplikaciji slanje push obavijesti cijelo vrijeme kako bi pokrenula obavijesti čak i kada je aplikacija zatvorena ili nije u upotrebi</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Vibracija</string>
+    <string name="mm_notification_channel_sound">%1$s Zvuk</string>
+    <string name="mm_notification_channel_quiet">%1$s Tiho</string>
+    <string name="mm_notification_channel_high_priority">%1$s Visoki prioritet</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Visoki prioritet, Vibracija</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Visoki prioritet, Zvuk</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Visoki prioritet, Tiho</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Vibracija</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Visoki prioritet</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Visoki prioritet, Vibracija</string>
+    <string name="mm_notification_channel_fallback">%1$s Obavijesti</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Obavijesti, Vibracija</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Obavijesti, Zvuk</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Obavijesti, Tiho</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Obavijesti, Visoki prioritet</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Obavijesti, Visoki prioritet, Vibracija</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Obavijesti, Visoki prioritet, Zvuk</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Obavijesti, Visoki prioritet, Tiho</string>
 </resources>

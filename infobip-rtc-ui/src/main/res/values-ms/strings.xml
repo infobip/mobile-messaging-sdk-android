@@ -21,7 +21,7 @@
     <string name="mm_incoming_call">Panggilan masuk</string>
     <string name="mm_microphone">Mikrofon</string>
     <string name="mm_microphone_muted">Disenyapkan</string>
-    <string name="mm_mute">bisu</string>
+    <string name="mm_mute">Redam</string>
     <string name="mm_notification_permission_required_declining_call">Kebenaran pemberitahuan tiada. Menolak panggilan masuk.</string>
     <string name="mm_read_phone_state_permission_required_declining_call">Kebenaran keadaan telefon hilang. Menolak panggilan masuk.</string>
     <string name="mm_ongoing_cellular_call_declining_call">Terdapat panggilan selular yang sedang berjalan. Menolak panggilan masuk.</string>
@@ -32,7 +32,7 @@
     <string name="mm_screen_share">Perkongsian skrin</string>
     <string name="mm_screen_sharing">Perkongsian skrin</string>
     <string name="mm_screen_sharing_description">Skrin anda dikongsi</string>
-    <string name="mm_speaker">Penceramah</string>
+    <string name="mm_speaker">Pembesar suara</string>
     <string name="mm_unknown">Tidak diketahui</string>
     <string name="mm_unknown_error">Ralat tidak diketahui</string>
     <string name="mm_unmute">Nyahredam</string>

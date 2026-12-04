@@ -8,10 +8,31 @@
 -->
 <resources>
     <string name="mm_button_accept">Acceptă</string>
-    <string name="mm_button_decline">Refiză</string>
+    <string name="mm_button_decline">Refuză</string>
     <string name="mm_button_cancel">Anulează</string>
     <string name="mm_button_open">Deschide</string>
     <string name="mm_button_settings">Setări</string>
     <string name="mm_post_notifications_settings_title">Actualizați setările de notificări</string>
-    <string name="mm_post_notifications_settings_message">Permite aplicației să trimită notificări push tot timpul pentru a le permite să declanșeze notificări chiar și atunci când aplicația este închisă sau nu este utilizată</string>
+    <string name="mm_post_notifications_settings_message">Permiteți aplicației să trimită notificări push în orice moment, chiar și atunci când este închisă sau nu este utilizată.</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Vibrații</string>
+    <string name="mm_notification_channel_sound">%1$s Sunet</string>
+    <string name="mm_notification_channel_quiet">%1$s Silențios</string>
+    <string name="mm_notification_channel_high_priority">%1$s Prioritate ridicată</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Prioritate ridicată, Vibrații</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Prioritate ridicată, Sunet</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Prioritate ridicată, Silențios</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Vibrații</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Prioritate ridicată</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Prioritate ridicată, Vibrații</string>
+    <string name="mm_notification_channel_fallback">%1$s Notificări</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Notificări, Vibrații</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Notificări, Sunet</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Notificări, Silențios</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Notificări, Prioritate ridicată</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Notificări, Prioritate ridicată, Vibrații</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Notificări, Prioritate ridicată, Sunet</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Notificări, Prioritate ridicată, Silențios</string>
 </resources>

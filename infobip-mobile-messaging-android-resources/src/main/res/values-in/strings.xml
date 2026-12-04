@@ -14,4 +14,25 @@
     <string name="mm_button_settings">Pengaturan</string>
     <string name="mm_post_notifications_settings_title">Perbarui pengaturan notifikasi</string>
     <string name="mm_post_notifications_settings_message">Izinkan aplikasi untuk mengirim pemberitahuan push setiap saat untuk membiarkannya memicu pemberitahuan bahkan saat aplikasi ditutup atau tidak digunakan</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Getaran</string>
+    <string name="mm_notification_channel_sound">%1$s Suara</string>
+    <string name="mm_notification_channel_quiet">%1$s Senyap</string>
+    <string name="mm_notification_channel_high_priority">%1$s Prioritas tinggi</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Prioritas tinggi, Getaran</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Prioritas tinggi, Suara</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Prioritas tinggi, Senyap</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Getaran</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Prioritas tinggi</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Prioritas tinggi, Getaran</string>
+    <string name="mm_notification_channel_fallback">%1$s Notifikasi</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Notifikasi, Getaran</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Notifikasi, Suara</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Notifikasi, Senyap</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Notifikasi, Prioritas tinggi</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Notifikasi, Prioritas tinggi, Getaran</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Notifikasi, Prioritas tinggi, Suara</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Notifikasi, Prioritas tinggi, Senyap</string>
 </resources>

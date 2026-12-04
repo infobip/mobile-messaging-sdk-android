@@ -20,7 +20,7 @@
     <string name="ib_chat_error">Er is iets misgegaan</string>
     <string name="ib_chat_error_title">De chat kon niet worden geladen</string>
     <string name="ib_chat_error_code">Foutcode: %1$s.</string>
-    <string name="ib_chat_save">Redden</string>
+    <string name="ib_chat_save">Opslaan</string>
     <string name="ib_chat_attachments_take_a_photo">Maak een foto</string>
     <string name="ib_chat_attachments_record_video">Video opnemen</string>
     <string name="ib_chat_attachments_select_file">Selecteer Bestand</string>

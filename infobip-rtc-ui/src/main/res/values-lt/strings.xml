@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings.xml
+  Infobip RTC UI
+
+  Copyright (c) 2016-2026 Infobip Limited
+  Licensed under the Apache License, Version 2.0
+-->
+<resources>
+    <string name="mm_audio_permission_required">Norint valdyti skambučius, reikalingas leidimas naudoti mikrofoną.</string>
+    <string name="mm_bt_connect_permission_required">Norint skambučiams naudoti „Bluetooth“ ryšiu prijungtą įrenginį, reikalingas leidimas prisijungti per „Bluetooth“.</string>
+    <string name="mm_read_phone_state_permission_required">Kad būtų išvengta vienu metu vykstančių „WebRTC“ ir mobiliojo ryšio skambučių, reikalingas leidimas pasiekti telefono būseną.</string>
+    <string name="mm_call_finished">Skambutis baigtas</string>
+    <string name="mm_call_weak_internet_connection">Dėl jūsų tinklo skambučio kokybė yra prasta</string>
+    <string name="mm_calls_notification_channel">Skambučiai</string>
+    <string name="mm_cancel">Atšaukti</string>
+    <string name="mm_flip_camera">Perjungti kamerą</string>
+    <string name="mm_hangup">Baigti skambutį</string>
+    <string name="mm_in_call">Vyksta skambutis</string>
+    <string name="mm_in_call_notification_channel">Vyksta skambutis</string>
+    <string name="mm_incoming_call">Gaunamas skambutis</string>
+    <string name="mm_microphone">Mikrofonas</string>
+    <string name="mm_microphone_muted">Nutildyta</string>
+    <string name="mm_mute">Nutildyti</string>
+    <string name="mm_notification_permission_required_declining_call">Nesuteiktas leidimas siųsti pranešimus. Gaunamas skambutis atmetamas.</string>
+    <string name="mm_read_phone_state_permission_required_declining_call">Nesuteiktas leidimas pasiekti telefono būseną. Gaunamas skambutis atmetamas.</string>
+    <string name="mm_ongoing_cellular_call_declining_call">Vyksta mobiliojo ryšio skambutis. Gaunamas skambutis atmetamas.</string>
+    <string name="mm_ongoing_cellular_call_call_finished">Vyksta mobiliojo ryšio skambutis. Skambutis baigtas.</string>
+    <string name="mm_ok">Gerai</string>
+    <string name="mm_call_registration_notification_channel">Registracija skambučių paslaugoje</string>
+    <string name="mm_call_registration_notification_description">Vyksta registracija skambučių paslaugoje</string>
+    <string name="mm_screen_share">Bendrinti ekraną</string>
+    <string name="mm_screen_sharing">Ekrano bendrinimas</string>
+    <string name="mm_screen_sharing_description">Jūsų ekranas bendrinamas</string>
+    <string name="mm_speaker">Garsiakalbis</string>
+    <string name="mm_unknown">Nežinomas</string>
+    <string name="mm_unknown_error">Nežinoma klaida</string>
+    <string name="mm_unmute">Įjungti garsą</string>
+    <string name="mm_video">Vaizdas</string>
+    <string name="mm_video_call">Vaizdo skambutis</string>
+    <string name="mm_video_permission_required">Vaizdo skambučiams reikalingas leidimas naudoti kamerą.</string>
+    <string name="mm_your_microphone_is_muted">Jūsų mikrofonas nutildytas</string>
+    <string name="mm_you_are_sharing_a_screen">Bendrinate ekraną.</string>
+    <string name="mm_stop_sharing_screen"><u>Nebebendrinti ekrano</u></string>
+    <string name="mm_connection_problems">Skambutis nutrūko. Bandoma prisijungti iš naujo…</string>
+</resources>

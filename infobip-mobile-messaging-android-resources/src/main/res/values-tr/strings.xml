@@ -14,4 +14,25 @@
     <string name="mm_button_settings">Ayarlar</string>
     <string name="mm_post_notifications_settings_title">Bildirim ayarlarını güncelle</string>
     <string name="mm_post_notifications_settings_message">Uygulamanın, uygulama kapalıyken veya kullanımda değilken bile bildirimleri tetiklemesine izin vermek için her zaman push bildirimleri göndermesine izin verin</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Titreşim</string>
+    <string name="mm_notification_channel_sound">%1$s Ses</string>
+    <string name="mm_notification_channel_quiet">%1$s Sessiz</string>
+    <string name="mm_notification_channel_high_priority">%1$s Yüksek öncelik</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Yüksek öncelik, Titreşim</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Yüksek öncelik, Ses</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Yüksek öncelik, Sessiz</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Titreşim</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Yüksek öncelik</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Yüksek öncelik, Titreşim</string>
+    <string name="mm_notification_channel_fallback">%1$s Bildirimler</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Bildirimler, Titreşim</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Bildirimler, Ses</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Bildirimler, Sessiz</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Bildirimler, Yüksek öncelik</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Bildirimler, Yüksek öncelik, Titreşim</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Bildirimler, Yüksek öncelik, Ses</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Bildirimler, Yüksek öncelik, Sessiz</string>
 </resources>

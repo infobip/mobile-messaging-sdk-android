@@ -7,26 +7,26 @@
   Licensed under the Apache License, Version 2.0
 -->
 <resources>
-    <string name="ib_chat_message_hint">Epistulam mitte…</string>
-    <string name="ib_chat_no_connection">No connection</string>
-    <string name="ib_iv_btn_send_desc">Mitte chat nuntium</string>
-    <string name="ib_iv_btn_send_attachment_desc">Mitte affectum</string>
-    <string name="ib_iv_input_border_desc">Top terminus</string>
-    <string name="ib_chat_allowed_attachment_size_exceeded">Maximum amplitudo concessa affectum exceditur</string>
-    <string name="ib_chat_permissions_not_granted_message">Vos can det illis per applicationem occasus.</string>
-    <string name="ib_chat_permissions_not_granted_title">Quae non permissiones</string>
-    <string name="ib_chat_cant_create_attachment">Non potest creare affectum ex lectus file</string>
+    <string name="ib_chat_message_hint">Nuntium mitte…</string>
+    <string name="ib_chat_no_connection">Nulla connexio interretialis.</string>
+    <string name="ib_iv_btn_send_desc">Mitte nuntium colloquii</string>
+    <string name="ib_iv_btn_send_attachment_desc">Mitte adiunctum</string>
+    <string name="ib_iv_input_border_desc">Margo superior</string>
+    <string name="ib_chat_allowed_attachment_size_exceeded">Magnitudo maxima adiuncti concessa excessa est</string>
+    <string name="ib_chat_permissions_not_granted_message">Eas in applicationis configuratione concedere potes.</string>
+    <string name="ib_chat_permissions_not_granted_title">Permissiones non concessae</string>
+    <string name="ib_chat_cant_create_attachment">Adiunctum e fasciculo selecto creari non potest</string>
     <string name="ib_chat_ok">OK</string>
     <string name="ib_chat_error">Aliquid erravit</string>
     <string name="ib_chat_error_title">Colloquium onerari non potuit</string>
-    <string name="ib_chat_error_code">Error code: %1$s.</string>
-    <string name="ib_chat_save">salvare</string>
-    <string name="ib_chat_attachments_take_a_photo">Accipies photo</string>
-    <string name="ib_chat_attachments_record_video">Recordum video</string>
-    <string name="ib_chat_attachments_select_file">Lego File</string>
-    <string name="ib_chat_attachments_select_from_gallery">Eligere de Gallery</string>
-    <string name="ib_chat_error_description">Denuo conare vel ad auxilium clientium referre.</string>
-    <string name="ib_chat_refresh">Repete</string>
+    <string name="ib_chat_error_code">Codex erroris: %1$s.</string>
+    <string name="ib_chat_save">Serva</string>
+    <string name="ib_chat_attachments_take_a_photo">Photographiam fac</string>
+    <string name="ib_chat_attachments_record_video">Pelliculam fac</string>
+    <string name="ib_chat_attachments_select_file">Fasciculum elige</string>
+    <string name="ib_chat_attachments_select_from_gallery">Ex imaginum collectione elige</string>
+    <string name="ib_chat_error_description">Postea iterum conare aut auxilium clientium pete.</string>
+    <string name="ib_chat_refresh">Renova</string>
     <string name="ib_chat_attachment_pdf_page_desc">Pagina documenti</string>
     <string name="ib_chat_attachment_preview_failed">Praevisio huic adiuncto non praesto est</string>
     <string name="ib_chat_back">Retro</string>

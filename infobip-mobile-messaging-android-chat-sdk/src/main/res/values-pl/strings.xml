@@ -10,7 +10,7 @@
     <string name="ib_chat_no_connection">Brak połączenia</string>
     <string name="ib_iv_btn_send_desc">Wyślij wiadomość na czacie</string>
     <string name="ib_iv_btn_send_attachment_desc">Wyślij załącznik</string>
-    <string name="ib_iv_input_border_desc">Górna granica</string>
+    <string name="ib_iv_input_border_desc">Górna krawędź</string>
     <string name="ib_chat_allowed_attachment_size_exceeded">Przekroczono maksymalny dozwolony rozmiar załącznika</string>
     <string name="ib_chat_permissions_not_granted_message">Możesz je przyznać w ustawieniach aplikacji.</string>
     <string name="ib_chat_permissions_not_granted_title">Nie przyznano uprawnień</string>
@@ -20,9 +20,9 @@
     <string name="ib_chat_error">Coś poszło nie tak</string>
     <string name="ib_chat_error_title">Nie udało się załadować czatu</string>
     <string name="ib_chat_error_code">Kod błędu: %1$s.</string>
-    <string name="ib_chat_save">Ratować</string>
+    <string name="ib_chat_save">Zapisz</string>
     <string name="ib_chat_attachments_take_a_photo">Zrób zdjęcie</string>
-    <string name="ib_chat_attachments_record_video">Nagrywać wideo</string>
+    <string name="ib_chat_attachments_record_video">Nagraj wideo</string>
     <string name="ib_chat_attachments_select_file">Wybierz plik</string>
     <string name="ib_chat_attachments_select_from_gallery">Wybierz z galerii</string>
     <string name="ib_chat_error_description">Spróbuj ponownie później lub skontaktuj się z obsługą klienta.</string>

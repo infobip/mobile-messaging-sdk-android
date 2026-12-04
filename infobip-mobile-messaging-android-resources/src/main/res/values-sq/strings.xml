@@ -9,9 +9,30 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="mm_button_accept">Pranoje</string>
     <string name="mm_button_cancel">Anulo</string>
-    <string name="mm_button_decline">Rënia</string>
-    <string name="mm_button_open">Hapur</string>
+    <string name="mm_button_decline">Refuzoje</string>
+    <string name="mm_button_open">Hap</string>
     <string name="mm_button_settings">Cilësimet</string>
     <string name="mm_post_notifications_settings_message">Lejo aplikacionin të dërgojë njoftime shtytëse gjatë gjithë kohës për ta lejuar atë të aktivizojë njoftime edhe kur aplikacioni është i mbyllur ose jo në përdorim</string>
     <string name="mm_post_notifications_settings_title">Përditëso cilësimet e njoftimeve</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Dridhje</string>
+    <string name="mm_notification_channel_sound">%1$s Tingull</string>
+    <string name="mm_notification_channel_quiet">%1$s Pa zë</string>
+    <string name="mm_notification_channel_high_priority">%1$s Prioritet i lartë</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Prioritet i lartë, Dridhje</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Prioritet i lartë, Tingull</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Prioritet i lartë, Pa zë</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Dridhje</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Prioritet i lartë</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Prioritet i lartë, Dridhje</string>
+    <string name="mm_notification_channel_fallback">%1$s Njoftime</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Njoftime, Dridhje</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Njoftime, Tingull</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Njoftime, Pa zë</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Njoftime, Prioritet i lartë</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Njoftime, Prioritet i lartë, Dridhje</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Njoftime, Prioritet i lartë, Tingull</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Njoftime, Prioritet i lartë, Pa zë</string>
 </resources>

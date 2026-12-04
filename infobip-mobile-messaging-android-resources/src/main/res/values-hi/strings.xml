@@ -8,10 +8,31 @@
 -->
 <resources>
     <string name="mm_button_accept">स्वीकार करें</string>
-    <string name="mm_button_decline">अस्वीकारें</string>
+    <string name="mm_button_decline">अस्वीकार करें</string>
     <string name="mm_button_cancel">रद्द करें</string>
     <string name="mm_button_open">खोलें</string>
-    <string name="mm_button_settings">समायोजन</string>
+    <string name="mm_button_settings">सेटिंग</string>
     <string name="mm_post_notifications_settings_title">नोटिफिकेशन सेटिंग अपडेट करें</string>
     <string name="mm_post_notifications_settings_message">एप्लिकेशन को हर समय पुश नोटिफिकेशन भेजने की अनुमति दें ताकि ऐप बंद होने या उपयोग में न होने पर भी नोटिफिकेशन ट्रिगर हो सके</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s कंपन</string>
+    <string name="mm_notification_channel_sound">%1$s ध्वनि</string>
+    <string name="mm_notification_channel_quiet">%1$s साइलेंट</string>
+    <string name="mm_notification_channel_high_priority">%1$s उच्च प्राथमिकता</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s उच्च प्राथमिकता, कंपन</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s उच्च प्राथमिकता, ध्वनि</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s उच्च प्राथमिकता, साइलेंट</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s कंपन</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s उच्च प्राथमिकता</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s उच्च प्राथमिकता, कंपन</string>
+    <string name="mm_notification_channel_fallback">%1$s सूचनाएँ</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s सूचनाएँ, कंपन</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s सूचनाएँ, ध्वनि</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s सूचनाएँ, साइलेंट</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s सूचनाएँ, उच्च प्राथमिकता</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s सूचनाएँ, उच्च प्राथमिकता, कंपन</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s सूचनाएँ, उच्च प्राथमिकता, ध्वनि</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s सूचनाएँ, उच्च प्राथमिकता, साइलेंट</string>
 </resources>

@@ -7,11 +7,32 @@
   Licensed under the Apache License, Version 2.0
 -->
 <resources>
-    <string name="mm_button_accept">אשר</string>
+    <string name="mm_button_accept">קבל</string>
     <string name="mm_button_decline">דחה</string>
     <string name="mm_button_cancel">ביטול</string>
     <string name="mm_button_open">פתח</string>
     <string name="mm_button_settings">הגדרות</string>
     <string name="mm_post_notifications_settings_title">עדכן את הגדרות ההתראות</string>
     <string name="mm_post_notifications_settings_message">אפשר לאפליקציה לשלוח הודעות דחיפה כל הזמן כדי לאפשר לה להפעיל התראות גם כשהאפליקציה סגורה או לא בשימוש</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s רטט</string>
+    <string name="mm_notification_channel_sound">%1$s צליל</string>
+    <string name="mm_notification_channel_quiet">%1$s שקט</string>
+    <string name="mm_notification_channel_high_priority">%1$s עדיפות גבוהה</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s עדיפות גבוהה, רטט</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s עדיפות גבוהה, צליל</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s עדיפות גבוהה, שקט</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s רטט</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s עדיפות גבוהה</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s עדיפות גבוהה, רטט</string>
+    <string name="mm_notification_channel_fallback">%1$s התראות</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s התראות, רטט</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s התראות, צליל</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s התראות, שקט</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s התראות, עדיפות גבוהה</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s התראות, עדיפות גבוהה, רטט</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s התראות, עדיפות גבוהה, צליל</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s התראות, עדיפות גבוהה, שקט</string>
 </resources>

@@ -14,4 +14,25 @@
     <string name="mm_button_settings">Indstillinger</string>
     <string name="mm_post_notifications_settings_title">Opdater indstillinger for notifikationer</string>
     <string name="mm_post_notifications_settings_message">Tillad applikationen at sende push-beskeder hele tiden for at lade den udløse meddelelser, selv når appen er lukket eller ikke er i brug</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Vibration</string>
+    <string name="mm_notification_channel_sound">%1$s Lyd</string>
+    <string name="mm_notification_channel_quiet">%1$s Lydløs</string>
+    <string name="mm_notification_channel_high_priority">%1$s Høj prioritet</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Høj prioritet, Vibration</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Høj prioritet, Lyd</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Høj prioritet, Lydløs</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Vibration</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Høj prioritet</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Høj prioritet, Vibration</string>
+    <string name="mm_notification_channel_fallback">%1$s Notifikationer</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Notifikationer, Vibration</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Notifikationer, Lyd</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Notifikationer, Lydløs</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Notifikationer, Høj prioritet</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Notifikationer, Høj prioritet, Vibration</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Notifikationer, Høj prioritet, Lyd</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Notifikationer, Høj prioritet, Lydløs</string>
 </resources>

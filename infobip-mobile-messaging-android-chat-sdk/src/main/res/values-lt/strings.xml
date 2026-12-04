@@ -20,11 +20,11 @@
     <string name="ib_chat_error">Kažkas ne taip</string>
     <string name="ib_chat_error_title">Nepavyko įkelti pokalbio</string>
     <string name="ib_chat_error_code">Klaidos kodas: %1$s.</string>
-    <string name="ib_chat_save">Sutaupyti</string>
+    <string name="ib_chat_save">Išsaugoti</string>
     <string name="ib_chat_attachments_take_a_photo">Nufotografuoti</string>
-    <string name="ib_chat_attachments_record_video">įrašyti vaizdo įrašą</string>
-    <string name="ib_chat_attachments_select_file">pasirinkti failą</string>
-    <string name="ib_chat_attachments_select_from_gallery">pasirinkti iš galerijos</string>
+    <string name="ib_chat_attachments_record_video">Įrašyti vaizdo įrašą</string>
+    <string name="ib_chat_attachments_select_file">Pasirinkti failą</string>
+    <string name="ib_chat_attachments_select_from_gallery">Pasirinkti iš galerijos</string>
     <string name="ib_chat_error_description">Bandykite vėliau arba susisiekite su klientų pagalba.</string>
     <string name="ib_chat_refresh">Atnaujinti</string>
     <string name="ib_chat_attachment_pdf_page_desc">Dokumento puslapis</string>

@@ -11,7 +11,28 @@
     <string name="mm_button_decline">Neka</string>
     <string name="mm_button_cancel">Avbryt</string>
     <string name="mm_button_open">Öppna</string>
-    <string name="mm_button_settings">inställningar</string>
+    <string name="mm_button_settings">Inställningar</string>
     <string name="mm_post_notifications_settings_title">Uppdatera aviseringsinställningar</string>
     <string name="mm_post_notifications_settings_message">Tillåt appen att skicka push-meddelanden hela tiden för att låta den utlösa aviseringar även när appen är stängd eller inte används</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Vibration</string>
+    <string name="mm_notification_channel_sound">%1$s Ljud</string>
+    <string name="mm_notification_channel_quiet">%1$s Tyst</string>
+    <string name="mm_notification_channel_high_priority">%1$s Hög prioritet</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Hög prioritet, Vibration</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Hög prioritet, Ljud</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Hög prioritet, Tyst</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Vibration</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Hög prioritet</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Hög prioritet, Vibration</string>
+    <string name="mm_notification_channel_fallback">%1$s Aviseringar</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Aviseringar, Vibration</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Aviseringar, Ljud</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Aviseringar, Tyst</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Aviseringar, Hög prioritet</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Aviseringar, Hög prioritet, Vibration</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Aviseringar, Hög prioritet, Ljud</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Aviseringar, Hög prioritet, Tyst</string>
 </resources>

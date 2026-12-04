@@ -11,7 +11,28 @@
     <string name="mm_button_decline">Ablehnen</string>
     <string name="mm_button_open">Öffnen</string>
     <string name="mm_button_cancel">Abbrechen</string>
-    <string name="mm_button_settings">die Einstellungen</string>
+    <string name="mm_button_settings">Einstellungen</string>
     <string name="mm_post_notifications_settings_title">Benachrichtigungseinstellungen aktualisieren</string>
     <string name="mm_post_notifications_settings_message">Erlauben Sie der Anwendung, ständig Push-Benachrichtigungen zu senden, damit sie Benachrichtigungen auslöst, auch wenn die App geschlossen oder nicht verwendet wird</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Vibration</string>
+    <string name="mm_notification_channel_sound">%1$s Ton</string>
+    <string name="mm_notification_channel_quiet">%1$s Lautlos</string>
+    <string name="mm_notification_channel_high_priority">%1$s Hohe Priorität</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Hohe Priorität, Vibration</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Hohe Priorität, Ton</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Hohe Priorität, Lautlos</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Vibration</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Hohe Priorität</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Hohe Priorität, Vibration</string>
+    <string name="mm_notification_channel_fallback">%1$s Benachrichtigungen</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Benachrichtigungen, Vibration</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Benachrichtigungen, Ton</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Benachrichtigungen, Lautlos</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Benachrichtigungen, Hohe Priorität</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Benachrichtigungen, Hohe Priorität, Vibration</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Benachrichtigungen, Hohe Priorität, Ton</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Benachrichtigungen, Hohe Priorität, Lautlos</string>
 </resources>

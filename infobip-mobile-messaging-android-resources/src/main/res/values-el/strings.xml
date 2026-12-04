@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings.xml
+  Mobile Messaging SDK
+
+  Copyright (c) 2016-2026 Infobip Limited
+  Licensed under the Apache License, Version 2.0
+-->
+<resources>
+    <string name="mm_button_accept">Αποδοχή</string>
+    <string name="mm_button_decline">Απόρριψη</string>
+    <string name="mm_button_open">Άνοιγμα</string>
+    <string name="mm_button_cancel">Ακύρωση</string>
+    <string name="mm_button_settings">Ρυθμίσεις</string>
+    <string name="mm_post_notifications_settings_title">Ενημέρωση ρυθμίσεων ειδοποιήσεων</string>
+    <string name="mm_post_notifications_settings_message">Επιτρέψτε στην εφαρμογή να στέλνει ειδοποιήσεις push οποιαδήποτε στιγμή, ακόμη και όταν είναι κλειστή ή δεν χρησιμοποιείται.</string>
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Δόνηση</string>
+    <string name="mm_notification_channel_sound">%1$s Ήχος</string>
+    <string name="mm_notification_channel_quiet">%1$s Αθόρυβο</string>
+    <string name="mm_notification_channel_high_priority">%1$s Υψηλή προτεραιότητα</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Υψηλή προτεραιότητα, Δόνηση</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Υψηλή προτεραιότητα, Ήχος</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Υψηλή προτεραιότητα, Αθόρυβο</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Δόνηση</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Υψηλή προτεραιότητα</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Υψηλή προτεραιότητα, Δόνηση</string>
+    <string name="mm_notification_channel_fallback">%1$s Ειδοποιήσεις</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Ειδοποιήσεις, Δόνηση</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Ειδοποιήσεις, Ήχος</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Ειδοποιήσεις, Αθόρυβο</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Ειδοποιήσεις, Υψηλή προτεραιότητα</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Ειδοποιήσεις, Υψηλή προτεραιότητα, Δόνηση</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Ειδοποιήσεις, Υψηλή προτεραιότητα, Ήχος</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Ειδοποιήσεις, Υψηλή προτεραιότητα, Αθόρυβο</string>
+</resources>

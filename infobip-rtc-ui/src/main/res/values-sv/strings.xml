@@ -21,14 +21,14 @@
     <string name="mm_incoming_call">Inkommande samtal</string>
     <string name="mm_microphone">Mikrofon</string>
     <string name="mm_microphone_muted">Dämpad</string>
-    <string name="mm_mute">Stum</string>
+    <string name="mm_mute">Stäng av ljudet</string>
     <string name="mm_notification_permission_required_declining_call">Aviseringsbehörighet saknas. Avvisar inkommande samtal.</string>
     <string name="mm_read_phone_state_permission_required_declining_call">Tillstånd för telefonstatus saknas. Avvisar inkommande samtal.</string>
     <string name="mm_ongoing_cellular_call_declining_call">Det pågår mobilsamtal. Avvisar inkommande samtal.</string>
     <string name="mm_ongoing_cellular_call_call_finished">Det pågår mobilsamtal. Samtalet avslutat.</string>
     <string name="mm_ok">Ok</string>
-    <string name="mm_call_registration_notification_channel">Ring registrering</string>
-    <string name="mm_call_registration_notification_description">Samtalsregistrering pågår</string>
+    <string name="mm_call_registration_notification_channel">Registrering för samtal</string>
+    <string name="mm_call_registration_notification_description">Registrering för samtal pågår</string>
     <string name="mm_screen_share">Skärmdelning</string>
     <string name="mm_screen_sharing">Skärmdelning</string>
     <string name="mm_screen_sharing_description">Din skärm är delad</string>

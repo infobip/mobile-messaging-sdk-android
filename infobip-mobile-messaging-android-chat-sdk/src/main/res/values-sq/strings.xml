@@ -9,20 +9,20 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="ib_chat_allowed_attachment_size_exceeded">Është tejkaluar madhësia maksimale e lejuar e bashkëngjitjes</string>
     <string name="ib_chat_cant_create_attachment">Nuk mund të krijohet bashkëngjitje nga skedari i zgjedhur</string>
-    <string name="ib_chat_error">Dicka shkoi keq</string>
+    <string name="ib_chat_error">Diçka shkoi keq</string>
+    <string name="ib_chat_message_hint">Dërgo një mesazh…</string>
+    <string name="ib_chat_no_connection">Nuk ka lidhje interneti.</string>
     <string name="ib_chat_error_title">Biseda nuk mund të ngarkohej</string>
-    <string name="ib_chat_message_hint">Dergo nje mesazh</string>
-    <string name="ib_chat_no_connection">NUK KA LIDHJE</string>
     <string name="ib_chat_ok">OK</string>
     <string name="ib_chat_permissions_not_granted_message">Ju mund t\'i jepni ato në cilësimet e aplikacionit.</string>
-    <string name="ib_chat_permissions_not_granted_title">Lejet nuk jepen</string>
+    <string name="ib_chat_permissions_not_granted_title">Lejet nuk janë dhënë</string>
     <string name="ib_iv_btn_send_attachment_desc">Dërgo bashkëngjitjen</string>
     <string name="ib_iv_btn_send_desc">Dërgo mesazh chat</string>
     <string name="ib_iv_input_border_desc">Kufiri i sipërm</string>
     <string name="ib_chat_error_code">Kodi i gabimit: %1$s.</string>
     <string name="ib_chat_save">Ruaj</string>
     <string name="ib_chat_attachments_take_a_photo">Bëj një foto</string>
-    <string name="ib_chat_attachments_record_video">Video Regjistro</string>
+    <string name="ib_chat_attachments_record_video">Regjistro video</string>
     <string name="ib_chat_attachments_select_file">Zgjidhni skedarin</string>
     <string name="ib_chat_attachments_select_from_gallery">Zgjidhni nga Galeria</string>
     <string name="ib_chat_error_description">Provoni përsëri më vonë ose kontaktoni mbështetjen e klientit.</string>

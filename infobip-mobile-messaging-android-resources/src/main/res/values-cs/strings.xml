@@ -14,4 +14,25 @@
     <string name="mm_button_settings">Nastavení</string>
     <string name="mm_post_notifications_settings_title">Aktualizujte nastavení oznámení</string>
     <string name="mm_post_notifications_settings_message">Povolte aplikaci neustále odesílat oznámení push, aby mohla spouštět oznámení, i když je aplikace zavřená nebo se nepoužívá</string>
+
+    <string name="mm_notification_channel_default">%1$s</string>
+    <string name="mm_notification_channel_vibration">%1$s Vibrace</string>
+    <string name="mm_notification_channel_sound">%1$s Zvuk</string>
+    <string name="mm_notification_channel_quiet">%1$s Bez zvuku</string>
+    <string name="mm_notification_channel_high_priority">%1$s Vysoká priorita</string>
+    <string name="mm_notification_channel_high_priority_vibration">%1$s Vysoká priorita, Vibrace</string>
+    <string name="mm_notification_channel_high_priority_sound">%1$s Vysoká priorita, Zvuk</string>
+    <string name="mm_notification_channel_high_priority_quiet">%1$s Vysoká priorita, Bez zvuku</string>
+    <string name="mm_notification_channel_custom">%1$s</string>
+    <string name="mm_notification_channel_custom_vibration">%1$s Vibrace</string>
+    <string name="mm_notification_channel_custom_high_priority">%1$s Vysoká priorita</string>
+    <string name="mm_notification_channel_custom_high_priority_vibration">%1$s Vysoká priorita, Vibrace</string>
+    <string name="mm_notification_channel_fallback">%1$s Oznámení</string>
+    <string name="mm_notification_channel_fallback_vibration">%1$s Oznámení, Vibrace</string>
+    <string name="mm_notification_channel_fallback_sound">%1$s Oznámení, Zvuk</string>
+    <string name="mm_notification_channel_fallback_quiet">%1$s Oznámení, Bez zvuku</string>
+    <string name="mm_notification_channel_fallback_high_priority">%1$s Oznámení, Vysoká priorita</string>
+    <string name="mm_notification_channel_fallback_high_priority_vibration">%1$s Oznámení, Vysoká priorita, Vibrace</string>
+    <string name="mm_notification_channel_fallback_high_priority_sound">%1$s Oznámení, Vysoká priorita, Zvuk</string>
+    <string name="mm_notification_channel_fallback_high_priority_quiet">%1$s Oznámení, Vysoká priorita, Bez zvuku</string>
 </resources>
