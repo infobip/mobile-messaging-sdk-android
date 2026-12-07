@@ -21,6 +21,7 @@ import com.infobip.webrtc.sdk.api.model.RemoteVideo
 import com.infobip.webrtc.sdk.api.model.video.RTCVideoTrack
 import com.infobip.webrtc.sdk.api.model.video.ScreenCapturer
 import com.infobip.webrtc.sdk.api.options.VideoOptions
+import com.infobip.webrtc.sdk.api.options.WebrtcCallOptions
 import com.infobip.webrtc.ui.R
 import com.infobip.webrtc.ui.internal.listener.RtcUiCallEventListener
 import com.infobip.webrtc.ui.internal.listener.toWebRtcCallEventListener
@@ -135,10 +136,21 @@ internal class RtcUiIncomingWebrtcCallImpl(private val activeCall: IncomingWebrt
     }
 
     override fun accept(callOptions: RtcUiCallOptions?) {
-        if (callOptions is RtcUiCallOptions.WebRtcCall)
-            activeCall.accept(callOptions.options)
-        else
-            activeCall.accept()
+        val options = (callOptions as? RtcUiCallOptions.WebRtcCall)?.options
+            ?: activeCall.options()
+            ?: WebrtcCallOptions.builder().build()
+        activeCall.accept(
+            WebrtcCallOptions.builder()
+                .audio(options.isAudio)
+                .audioOptions(options.audioOptions)
+                .recordingOptions(options.recordingOptions)
+                .video(options.isVideo)
+                .videoOptions(options.videoOptions)
+                .customData(options.customData)
+                .dataChannel(options.isDataChannel)
+                .autoReconnect(true)
+                .build()
+        )
     }
 
     override fun decline() {

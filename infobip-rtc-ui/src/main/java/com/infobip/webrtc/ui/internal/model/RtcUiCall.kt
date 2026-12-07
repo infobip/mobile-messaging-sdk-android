@@ -19,7 +19,7 @@ import com.infobip.webrtc.sdk.api.model.video.RTCVideoTrack
 import com.infobip.webrtc.sdk.api.model.video.ScreenCapturer
 import com.infobip.webrtc.sdk.api.options.VideoOptions
 import com.infobip.webrtc.ui.internal.listener.RtcUiCallEventListener
-import java.util.*
+import java.util.Date
 
 internal interface RtcUiCall {
     fun id(): String?
