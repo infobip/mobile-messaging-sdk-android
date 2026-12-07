@@ -108,8 +108,10 @@ subprojects {
 
     extensions.configure<SpotlessExtension>("spotless") {
         java {
-            target("src/**/*.java")
-            targetExclude("**/build/**", "**/generated/**", "**/intermediates/**", "**/tmp/**", "**/DebugServer.java")
+            target(fileTree("src") {
+                include("**/*.java")
+                exclude("**/build/**", "**/generated/**", "**/intermediates/**", "**/tmp/**", "**/DebugServer.java")
+            })
 
             if (project.name == "infobip-rtc-ui") {
                 licenseHeaderFile(rootProject.file("spotless/copyright-header-rtc.txt"))
@@ -119,8 +121,10 @@ subprojects {
         }
 
         kotlin {
-            target("src/**/*.kt")
-            targetExclude("**/build/**", "**/generated/**", "**/intermediates/**", "**/tmp/**")
+            target(fileTree("src") {
+                include("**/*.kt")
+                exclude("**/build/**", "**/generated/**", "**/intermediates/**", "**/tmp/**")
+            })
 
             if (project.name == "infobip-rtc-ui") {
                 licenseHeaderFile(rootProject.file("spotless/copyright-header-rtc.txt"))
@@ -130,8 +134,10 @@ subprojects {
         }
 
         format("xml") {
-            target("src/**/*.xml")
-            targetExclude("**/build/**", "**/generated/**", "**/intermediates/**", "**/tmp/**")
+            target(fileTree("src") {
+                include("**/*.xml")
+                exclude("**/build/**", "**/generated/**", "**/intermediates/**", "**/tmp/**")
+            })
 
             //<[a-zA-Z] matching the beginning of the XML root tag, everything before that will be replaced with the license header
             if (project.name == "infobip-rtc-ui") {
