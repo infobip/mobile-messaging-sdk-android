@@ -1658,8 +1658,12 @@ public class MobileMessagingCore
         ComponentUtil.setSynchronizationReceiverStateEnabled(context, mobileMessagingSynchronizationReceiver, false);
         ComponentUtil.setConnectivityComponentsStateEnabled(context, false);
 
-        //it's needed for MobileMessagingCore.Build, when user uses different appCode
-        MobileMessagingCloudService.enqueueTokenCleanup(context, mmCore.firebaseAppProvider);
+        if (mmCore.isAppManagedFcmTokenLifecycle()) {
+            MobileMessagingLogger.d("Skipping cloud token cleanup, FCM token lifecycle is managed by the app");
+        } else {
+            //it's needed for MobileMessagingCore.Build, when user uses different appCode
+            MobileMessagingCloudService.enqueueTokenCleanup(context, mmCore.firebaseAppProvider);
+        }
     }
 
     public void resetCloudToken(boolean force) {
@@ -2496,8 +2500,9 @@ public class MobileMessagingCore
             mobileMessagingCore.setJwtSupplier(jwtSupplier);
             mobileMessagingCore.setTrustedDomains(trustedDomains);
 
-            // do the force invalidation of old push cloud tokens
-            boolean shouldResetToken = mobileMessagingCore.isPushServiceTypeChanged() && mobileMessagingCore.getPushRegistrationId() != null;
+            // do the force invalidation of old push cloud tokens, unless FCM token lifecycle is managed by the app
+            boolean shouldResetToken = !mobileMessagingCore.isAppManagedFcmTokenLifecycle()
+                    && mobileMessagingCore.isPushServiceTypeChanged() && mobileMessagingCore.getPushRegistrationId() != null;
             mobileMessagingCore.playServicesSupport.checkPlayServicesAndTryToAcquireToken(applicationContext, shouldResetToken, initListener, mobileMessagingCore.firebaseAppProvider);
 
             Platform.reset(mobileMessagingCore);

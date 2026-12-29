@@ -26,6 +26,7 @@ import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.work.Constraints;
 import androidx.work.Data;
+import androidx.work.ExistingWorkPolicy;
 import androidx.work.NetworkType;
 import androidx.work.OneTimeWorkRequest;
 import androidx.work.WorkManager;
@@ -46,6 +47,8 @@ import static org.infobip.mobile.messaging.platform.Platform.mobileMessagingClou
  * @since 03/09/2018.
  */
 public class MobileMessagingCloudService extends Worker {
+
+    private static final String TOKEN_WORK_NAME = "org.infobip.mobile.messaging.cloud.TOKEN_WORK";
 
     public MobileMessagingCloudService(@NonNull Context context, @NonNull WorkerParameters workerParams) {
         super(context, workerParams);
@@ -92,19 +95,25 @@ public class MobileMessagingCloudService extends Worker {
 
     private static void enqueueWorkOrBackground(Context context, String action) {
         if (shouldEnqueueViaWorker(context)) {
-            enqueueWork(context, inputData(action));
+            enqueueTokenWork(context, inputData(action));
         } else {
             enqueueInBackground(context, new Intent(action));
         }
     }
 
     private static void enqueueWork(Context context, Data inputData) {
-        OneTimeWorkRequest workRequest = new OneTimeWorkRequest.Builder(MobileMessagingCloudService.class)
+        WorkManager.getInstance(context).enqueue(workRequest(inputData));
+    }
+
+    private static void enqueueTokenWork(Context context, Data inputData) {
+        WorkManager.getInstance(context).enqueueUniqueWork(TOKEN_WORK_NAME, ExistingWorkPolicy.APPEND_OR_REPLACE, workRequest(inputData));
+    }
+
+    private static OneTimeWorkRequest workRequest(Data inputData) {
+        return new OneTimeWorkRequest.Builder(MobileMessagingCloudService.class)
                 .setInputData(inputData)
                 .setConstraints(setConstraints())
                 .build();
-
-        WorkManager.getInstance(context).enqueue(workRequest);
     }
 
     static Data inputData(String action) {

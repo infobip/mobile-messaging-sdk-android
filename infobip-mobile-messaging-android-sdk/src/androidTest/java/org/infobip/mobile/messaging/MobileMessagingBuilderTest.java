@@ -8,15 +8,21 @@
 package org.infobip.mobile.messaging;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.timeout;
+import static org.mockito.Mockito.verify;
 
 import android.app.Application;
 import android.content.Context;
 
 import com.google.firebase.FirebaseOptions;
 
+import org.infobip.mobile.messaging.api.appinstance.AppInstance;
 import org.infobip.mobile.messaging.cloud.MobileMessagingCloudHandler;
 import org.infobip.mobile.messaging.platform.Lazy;
 import org.infobip.mobile.messaging.platform.Platform;
@@ -26,6 +32,7 @@ import org.infobip.mobile.messaging.util.PreferenceHelper;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.ArgumentCaptor;
 
 import java.util.HashSet;
 import java.util.concurrent.atomic.AtomicReference;
@@ -81,6 +88,24 @@ public class MobileMessagingBuilderTest extends MobileMessagingTestCase {
         MobileMessagingCore core = build(givenBuilder());
 
         assertFalse(core.isAppManagedFcmTokenLifecycle());
+    }
+
+    @Test
+    public void test_same_token_is_registered_after_app_code_change_with_app_managed_fcm_token_lifecycle() {
+        given(mobileApiAppInstance.createInstance(any(AppInstance.class))).willReturn(new AppInstance("NewDeviceRegId"));
+        String existingToken = mobileMessagingCore.getCloudToken();
+        build(givenBuilder().withApplicationCode("NewApplicationCode").withAppManagedFcmTokenLifecycle(true));
+        mobileMessagingCore = MobileMessagingTestable.create(context, broadcaster, mobileApiResourceProvider, firebaseAppProvider);
+
+        // the token wasn't deleted, so Firebase provides the same one again
+        mobileMessagingCore.setCloudToken(existingToken);
+        mobileMessagingCore.syncInstallation();
+
+        ArgumentCaptor<AppInstance> captor = ArgumentCaptor.forClass(AppInstance.class);
+        verify(mobileApiAppInstance, timeout(1000)).createInstance(captor.capture());
+        assertEquals(existingToken, captor.getValue().getPushServiceToken());
+        verify(broadcaster, timeout(1000)).registrationCreated(existingToken, "NewDeviceRegId");
+        assertEquals("NewDeviceRegId", mobileMessagingCore.getPushRegistrationId());
     }
 
     @Test

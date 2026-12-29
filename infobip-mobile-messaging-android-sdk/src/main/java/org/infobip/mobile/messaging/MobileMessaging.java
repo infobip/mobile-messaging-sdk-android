@@ -512,6 +512,9 @@ public abstract class MobileMessaging {
      * the SDK won't detect the Application Code changes, thus won't cleanup the old Application Code related data.
      * In this case you should manually invoke cleanup() prior to {@link Builder#build()} otherwise the SDK will not
      * detect Application Code changes.
+     * The FCM token is deleted as well, unless {@link Builder#withAppManagedFcmTokenLifecycle(boolean)} is enabled.
+     * That setting is stored by {@link Builder#build()}, so cleanup() uses the value from the last build() call. If build()
+     * was never called with the setting enabled on this installation, cleanup() still deletes the token.
      */
     public abstract void cleanup();
 
@@ -1268,9 +1271,10 @@ public abstract class MobileMessaging {
         /**
          * Lets the application manage the FCM token lifecycle by itself.
          * <p>
-         * When enabled, SDK will not delete ({@code FirebaseMessaging.deleteToken()}) nor force regeneration
-         * ({@code FirebaseMessaging.getToken()}) of the FCM token as part of depersonalization or repersonalization.
-         * SDK still performs its internal depersonalization cleanup, and keeps processing new tokens provided via
+         * When enabled, SDK will never delete ({@code FirebaseMessaging.deleteToken()}) nor force regeneration of the FCM token:
+         * not on depersonalization or repersonalization, not when the application code or push service type changes,
+         * and not on {@link MobileMessaging#cleanup()}.
+         * SDK still performs its internal cleanup in these cases, and keeps processing new tokens provided via
          * {@link org.infobip.mobile.messaging.cloud.firebase.MobileMessagingFirebaseService#onNewToken(Context, String)}.
          * <p>
          * <b>Note:</b> the application is then responsible for renewing the FCM token if it is required after depersonalization.
@@ -1279,14 +1283,17 @@ public abstract class MobileMessaging {
          * {@link org.infobip.mobile.messaging.cloud.firebase.MobileMessagingFirebaseService#onNewToken(Context, String)}.
          * When the push registration is invalidated on the server side, the SDK will not force a new token on repersonalization,
          * and the installation stays unregistered for push until a new token is provided (the same token won't restore it).
-         * The token is still reset when the application code or push service type changes.
+         * <p>
+         * When the application code changes, the existing FCM token is registered under the new application code.
+         * Since the token stays valid, the installation registered under the previous application code can still receive
+         * push notifications on this device, until that installation is deleted or expires.
          * <pre>
          * {@code new MobileMessaging.Builder(application)
          *       .withAppManagedFcmTokenLifecycle(true)
          *       .build();}
          * </pre>
          *
-         * @param appManagedFcmTokenLifecycle set to true to prevent SDK from deleting and reissuing FCM token on depersonalization or repersonalization
+         * @param appManagedFcmTokenLifecycle set to true to prevent SDK from deleting and reissuing FCM token
          * @return {@link Builder}
          */
         public Builder withAppManagedFcmTokenLifecycle(boolean appManagedFcmTokenLifecycle) {

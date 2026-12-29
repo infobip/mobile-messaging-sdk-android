@@ -24,8 +24,20 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mockito;
 
-import androidx.test.ext.junit.runners.AndroidJUnit4;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
+import androidx.test.core.app.ApplicationProvider;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.work.Data;
+import androidx.work.WorkManager;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.doReturn;
 
 /**
@@ -96,6 +108,30 @@ public class MobileMessagingCloudServiceTest extends PlatformTestCase {
         MobileMessagingCloudService.enqueueTokenAcquisition(context, firebaseAppProviderSpy);
         Mockito.verify(firebaseAppProviderSpy, Mockito.times(1)).getFirebaseApp();
         Mockito.verify(handler, Mockito.times(1)).handleWork(Mockito.any(Context.class), Mockito.any(Intent.class));
+    }
+
+    @Test
+    public void test_shouldAcquireTokenOnlyAfterTokenCleanupIsFinished() throws Exception {
+        Context realContext = ApplicationProvider.getApplicationContext();
+        WorkManager.getInstance(realContext).cancelAllWork().getResult().get(15, TimeUnit.SECONDS);
+        List<String> finishedActions = Collections.synchronizedList(new ArrayList<>());
+        CountDownLatch latch = new CountDownLatch(2);
+        Mockito.doAnswer(invocation -> {
+            String action = ((Data) invocation.getArgument(1)).getString(MobileMessagingCloudHandler.MM_ACTION);
+            if (MobileMessagingCloudHandler.ACTION_TOKEN_CLEANUP.equals(action)) {
+                Thread.sleep(1000);
+            }
+            finishedActions.add(action);
+            latch.countDown();
+            return null;
+        }).when(handler).handleWork(Mockito.any(Context.class), Mockito.any(Data.class));
+        resetSdkVersion(Build.VERSION_CODES.O);
+
+        MobileMessagingCloudService.enqueueTokenCleanup(realContext, firebaseAppProviderSpy);
+        MobileMessagingCloudService.enqueueTokenAcquisition(realContext, firebaseAppProviderSpy);
+
+        assertTrue(latch.await(15, TimeUnit.SECONDS));
+        assertEquals(Arrays.asList(MobileMessagingCloudHandler.ACTION_TOKEN_CLEANUP, MobileMessagingCloudHandler.ACTION_TOKEN_ACQUIRE), finishedActions);
     }
 
     private static Intent intentWith(final Message message) {

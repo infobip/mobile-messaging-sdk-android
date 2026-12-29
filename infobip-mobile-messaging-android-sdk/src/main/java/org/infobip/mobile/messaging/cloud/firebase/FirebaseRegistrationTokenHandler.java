@@ -9,6 +9,8 @@ package org.infobip.mobile.messaging.cloud.firebase;
 
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.messaging.FirebaseMessaging;
 
 import org.infobip.mobile.messaging.MobileMessagingCore;
@@ -16,6 +18,10 @@ import org.infobip.mobile.messaging.cloud.RegistrationTokenHandler;
 import org.infobip.mobile.messaging.logging.MobileMessagingLogger;
 import org.infobip.mobile.messaging.platform.Broadcaster;
 import org.infobip.mobile.messaging.util.StringUtils;
+
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 import androidx.annotation.NonNull;
 
@@ -26,6 +32,7 @@ import androidx.annotation.NonNull;
 public class FirebaseRegistrationTokenHandler extends RegistrationTokenHandler {
 
     private static final String TAG = FirebaseRegistrationTokenHandler.class.getSimpleName();
+    private static final long TOKEN_DELETION_TIMEOUT_SECONDS = 90;
 
     private final Broadcaster broadcaster;
 
@@ -46,7 +53,7 @@ public class FirebaseRegistrationTokenHandler extends RegistrationTokenHandler {
 
     public void cleanupToken() {
         try {
-            FirebaseMessaging.getInstance().deleteToken();
+            awaitTokenDeletion(FirebaseMessaging.getInstance().deleteToken());
         } catch (Exception e) {
             MobileMessagingLogger.e(TAG, "Error while deleting token", e);
         }
@@ -68,14 +75,23 @@ public class FirebaseRegistrationTokenHandler extends RegistrationTokenHandler {
 
     public void reissueToken() {
         try {
-            FirebaseMessaging.getInstance().deleteToken().addOnSuccessListener(new OnSuccessListener<Void>() {
+            awaitTokenDeletion(FirebaseMessaging.getInstance().deleteToken().addOnSuccessListener(new OnSuccessListener<Void>() {
                 @Override
                 public void onSuccess(Void unused) {
                     acquireNewToken();
                 }
-            });
+            }));
         } catch (Exception e) {
             MobileMessagingLogger.e(TAG, "Error while deleting token", e);
+        }
+    }
+
+    private void awaitTokenDeletion(Task<Void> tokenDeletion) throws ExecutionException, TimeoutException {
+        try {
+            Tasks.await(tokenDeletion, TOKEN_DELETION_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            MobileMessagingLogger.e(TAG, "Interrupted while deleting token", e);
         }
     }
 }
